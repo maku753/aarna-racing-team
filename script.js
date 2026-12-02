@@ -141,6 +141,12 @@ if (joinForm) {
         submitBtn.disabled = true;
         setStatus('Saadan...', '');
 
+        // Pärast tavalist saatmist suunatakse tagasi siia lehele
+        const nextInput = joinForm.querySelector('input[name="_next"]');
+        if (nextInput) {
+            nextInput.value = window.location.origin + window.location.pathname + '?liitumine=ok#join';
+        }
+
         try {
             const response = await fetch(joinForm.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
                 method: 'POST',
@@ -149,16 +155,31 @@ if (joinForm) {
             });
             const data = await response.json().catch(() => ({}));
 
-            if (!response.ok || data.success === 'false' || data.success === false) {
-                throw new Error(data.message || 'Saatmine ebaõnnestus');
+            if (response.ok && (data.success === 'true' || data.success === true)) {
+                joinForm.reset();
+                setStatus('Aitäh! Sinu liitumissoov on saadetud. Võtame sinuga peagi ühendust.', 'success');
+                submitBtn.disabled = false;
+                return;
             }
 
-            joinForm.reset();
-            setStatus('Aitäh! Sinu liitumissoov on saadetud. Võtame sinuga peagi ühendust.', 'success');
+            // Nt "vorm vajab aktiveerimist" – näita teenuse enda teadet
+            if (data.message) {
+                setStatus(data.message, 'error');
+                submitBtn.disabled = false;
+                return;
+            }
+
+            throw new Error('Tundmatu vastus');
         } catch (error) {
-            setStatus('Midagi läks valesti. Proovi uuesti või kirjuta markenjarv@gmail.com.', 'error');
-        } finally {
-            submitBtn.disabled = false;
+            // Varuvariant: saada vorm tavalisel viisil
+            HTMLFormElement.prototype.submit.call(joinForm);
         }
     });
+}
+
+// Teade pärast tavalist vormi saatmist
+if (joinForm && new URLSearchParams(window.location.search).get('liitumine') === 'ok') {
+    const statusEl = joinForm.querySelector('.form-status');
+    statusEl.textContent = 'Aitäh! Sinu liitumissoov on saadetud. Võtame sinuga peagi ühendust.';
+    statusEl.className = 'form-status success';
 }
