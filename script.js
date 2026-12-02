@@ -105,3 +105,60 @@ if (lightbox && galleryLinks.length) {
         if (event.key === 'ArrowRight') show(current + 1);
     });
 }
+
+// Liitu klubiga vorm
+const joinForm = document.getElementById('join-form');
+
+if (joinForm) {
+    const statusEl = joinForm.querySelector('.form-status');
+    const submitBtn = joinForm.querySelector('.join-submit');
+
+    const setStatus = (text, type) => {
+        statusEl.textContent = text;
+        statusEl.className = 'form-status' + (type ? ' ' + type : '');
+    };
+
+    joinForm.querySelectorAll('input[required]').forEach((input) => {
+        input.addEventListener('input', () => input.classList.remove('invalid'));
+    });
+
+    joinForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        let valid = true;
+        joinForm.querySelectorAll('input[required]').forEach((input) => {
+            input.value = input.value.trim();
+            const ok = input.checkValidity();
+            input.classList.toggle('invalid', !ok);
+            if (!ok) valid = false;
+        });
+
+        if (!valid) {
+            setStatus('Palun täida kõik väljad korrektselt.', 'error');
+            return;
+        }
+
+        submitBtn.disabled = true;
+        setStatus('Saadan...', '');
+
+        try {
+            const response = await fetch(joinForm.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+                method: 'POST',
+                headers: { Accept: 'application/json' },
+                body: new FormData(joinForm),
+            });
+            const data = await response.json().catch(() => ({}));
+
+            if (!response.ok || data.success === 'false' || data.success === false) {
+                throw new Error(data.message || 'Saatmine ebaõnnestus');
+            }
+
+            joinForm.reset();
+            setStatus('Aitäh! Sinu liitumissoov on saadetud. Võtame sinuga peagi ühendust.', 'success');
+        } catch (error) {
+            setStatus('Midagi läks valesti. Proovi uuesti või kirjuta markenjarv@gmail.com.', 'error');
+        } finally {
+            submitBtn.disabled = false;
+        }
+    });
+}

@@ -27,6 +27,7 @@
                 <a href="#track">Krossirada</a>
                 <a href="#merch">Merch</a>
                 <a href="#gallery">Galerii</a>
+                <a href="#join">Liitu</a>
                 <a href="#contact">Kontakt</a>
             </nav>
             <a href="https://instagram.com/aarnaracingteam" class="social-link" target="_blank" rel="noreferrer" aria-label="Aarna Racing Team Instagram">
@@ -46,7 +47,7 @@
                     <h1>LOOME<br>MOTOKROSSI<br>UUT<br>GENERATSIOONI</h1>
                     <p class="hero-text">Aarna Racing Team ühendab motokrossihuvilisi, toetab noori sõitjaid ning aitab kasvatada Eesti motokrossi uut generatsiooni professionaalse treeningu ja tugeva kogukonna kaudu.</p>
                     <div class="hero-actions">
-                        <a href="#contact" class="btn btn-gold">Liitu klubiga</a>
+                        <a href="#join" class="btn btn-gold">Liitu klubiga</a>
                         <a href="#merch" class="btn btn-dark">Merch</a>
                     </div>
                 </div>
@@ -185,6 +186,42 @@
                         </a>
                     </figure>
                 </div>
+            </div>
+        </section>
+
+        <section id="join" class="section join">
+            <div class="container contact-card join-card">
+                <div>
+                    <p class="eyebrow">Liitu klubiga</p>
+                    <h2>Tule sõitma koos meiega.</h2>
+                    <p>Täida vorm ja võtame sinuga peagi ühendust. Ootame klubisse nii algajaid kui ka kogenud sõitjaid, suuri ja väikseid.</p>
+                </div>
+                <form class="join-form" id="join-form" action="https://formsubmit.co/markenjarv@gmail.com" method="POST" novalidate>
+                    <input type="hidden" name="_subject" value="Uus liitumissoov - Aarna Racing Team">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                    <label class="form-field">
+                        <span>Nimi *</span>
+                        <input type="text" name="Nimi" autocomplete="name" placeholder="Ees- ja perekonnanimi" required>
+                    </label>
+                    <label class="form-field">
+                        <span>E-maili aadress *</span>
+                        <input type="email" name="E-mail" autocomplete="email" placeholder="nimi@näide.ee" required>
+                    </label>
+                    <label class="form-field">
+                        <span>Mis kandi mees/naine oled? *</span>
+                        <input type="text" name="Kust pärit" autocomplete="address-level2" placeholder="Nt Põlva, Tartu, Võru" required>
+                    </label>
+                    <label class="form-field">
+                        <span>Telefoninumber *</span>
+                        <input type="tel" name="Telefon" autocomplete="tel" placeholder="+372 5xxx xxxx" pattern="[0-9+ ()-]{7,}" required>
+                    </label>
+
+                    <button type="submit" class="btn btn-gold join-submit">Saada liitumissoov</button>
+                    <p class="form-status" role="status" aria-live="polite"></p>
+                </form>
             </div>
         </section>
 

@@ -865,3 +865,87 @@ h3 {
     .lightbox { padding: 0.8rem; }
     .lightbox-nav { top: auto; bottom: 1.2rem; transform: none; }
 }
+
+/* Liitu klubiga vorm */
+.join-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    align-content: start;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.form-field span {
+    color: var(--gold);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.form-field input {
+    width: 100%;
+    padding: 0.95rem 1rem;
+    border-radius: 0.9rem;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--white);
+    font: inherit;
+    font-size: 1rem;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.form-field input::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.form-field input:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: rgba(199, 163, 91, 0.06);
+}
+
+.form-field input.invalid {
+    border-color: #e0675b;
+}
+
+.form-honey {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.join-submit {
+    grid-column: 1 / -1;
+    justify-self: start;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+.join-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+.form-status {
+    grid-column: 1 / -1;
+    margin: 0;
+    min-height: 1.4em;
+}
+
+.join-card .form-status.success { color: #8fd18f; }
+.join-card .form-status.error { color: #e0675b; }
+
+@media (max-width: 760px) {
+    .join-form { grid-template-columns: 1fr; }
+    .join-submit { justify-self: stretch; }
+}
