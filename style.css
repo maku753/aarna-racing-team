@@ -1044,3 +1044,54 @@ h3 {
     .contact-card { padding: 1.5rem 1.25rem; }
     .about-subtitle { letter-spacing: 0.1em; }
 }
+
+/* Toetajad */
+.sponsors-heading { text-align: center; margin-left: auto; margin-right: auto; }
+
+.sponsor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.sponsor-card {
+    display: grid;
+    place-items: center;
+    min-height: 140px;
+    padding: 1.5rem;
+    border-radius: 1.3rem;
+    border: 1px solid var(--border);
+    background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.sponsor-card:hover,
+.sponsor-card:focus-visible {
+    transform: translateY(-4px);
+    border-color: rgba(199,163,91,0.6);
+}
+
+.sponsor-name {
+    font-size: clamp(1.4rem, 2.4vw, 2rem);
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+}
+
+.sponsor-card img {
+    max-height: 70px;
+    max-width: 80%;
+    object-fit: contain;
+    filter: grayscale(1) brightness(1.6);
+    opacity: 0.85;
+    transition: filter 0.25s ease, opacity 0.25s ease;
+}
+
+.sponsor-card:hover img { filter: none; opacity: 1; }
+
+@media (max-width: 760px) {
+    .sponsor-grid { grid-template-columns: 1fr; }
+    .sponsor-card { min-height: 100px; }
+}
+.sponsors-heading .eyebrow { margin-left: auto; margin-right: auto; }
