@@ -59,7 +59,7 @@ window.ART_RESULTS = {
         },
         {
             name: 'Janno Kuus / Marken Järv',
-            number: '',
+            number: '76',
             type: 'kv',
             class: 'Külgvankrid · Eesti karikavõistlused',
             results: [
@@ -97,6 +97,20 @@ window.ART_RESULTS = {
                 { date: '1.05.2026', event: 'EMV 1. etapp, Põlva (MX Hobi)', result: '19. koht', source: 'https://speedhive.mylaps.com/events/3485517' },
                 { date: '19.04.2026', event: 'Vilaski kestvuskross (Enduro)', result: '7. koht', source: 'https://speedhive.mylaps.com/events/3470400' },
                 { date: '18.04.2026', event: 'Mulgikross, MX Liiga 1. etapp', result: '4. koht', source: 'https://speedhive.mylaps.com/events/3466377' }
+            ]
+        },
+        {
+            name: 'Oliver Sebastian Lamp',
+            number: '2',
+            type: 'solo',
+            class: 'MX Liiga Hobi E · EHK2 MX Zero',
+            results: [
+                { date: 'Sept 2026', event: 'EHK2 karikasari MX Zero, üldarvestus', result: '12. koht, 77 p', source: 'https://speedhive.mylaps.com/organizations/21235/championships' },
+                { date: 'Sept 2026', event: 'Eesti karikavõistlused (MX Liiga) Hobi E, üldarvestus', result: '29. koht, 78 p', source: 'https://speedhive.mylaps.com/organizations/23942/championships' },
+                { date: '26.09.2026', event: 'Saku Tankodroomi Motokross (MX E)', result: '5. koht', source: 'https://speedhive.mylaps.com/events/3724988' },
+                { date: '8.08.2026', event: 'EHK2 Võnnu Motokross (MX Zero)', result: '6. koht', source: 'https://speedhive.mylaps.com/events/3645519' },
+                { date: '18.04.2026', event: 'Mulgikross, MX Liiga 1. etapp', result: '6. koht', source: 'https://speedhive.mylaps.com/events/3466377' },
+                { date: '11.04.2026', event: 'Eesti Liivakuningas, Saku (MX Zero)', result: '2. koht', source: 'https://speedhive.mylaps.com/events/3456168' }
             ]
         },
         {
