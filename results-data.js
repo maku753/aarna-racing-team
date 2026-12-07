@@ -36,12 +36,23 @@ window.ART_RESULTS = {
             type: 'solo',
             class: 'MX Open · Husqvarna',
             results: [
-                { date: 'Okt 2026', event: 'Rahvuste Motokross, Ernée (Prantsusmaa)', result: 'Eesti koondises, MX Open klass', source: 'https://msport.ee/en/2026/09/24/rahvuste-motokrossi-koondises-asendab-harri-kullast-kaarel-tilk/' },
+                { date: '13.–14.11.2026', event: 'Tallinna Supercross, Saku Suurhall', result: 'Reedese finaali 9., laupäevase finaali 11.', source: 'https://speedhive.mylaps.com/events/3780558' },
+                { date: '17.10.2026', event: 'Väike-Maarja Müüriku Sügiskross (MX Open)', result: '2. koht (sõidud 4. ja 2.)', source: 'https://speedhive.mylaps.com/events/3752390' },
+                { date: '10.10.2026', event: 'EHK2 Saku Staadionikross (MX Pro)', result: '2. koht (sõidud 1., 3., 2. ja 1.)', source: 'https://speedhive.mylaps.com/events/3749390' },
                 { date: 'Okt 2026', event: 'EHK2 karikasari MX Pro, üldarvestus', result: '2. koht, 212 p', source: 'https://speedhive.mylaps.com/organizations/21235/championships' },
-                { date: 'Sept 2026', event: 'Motokrossi Eesti meistrivõistlused MX Open, üldarvestus', result: '3. koht', top: true, source: 'https://msport.ee/en/2026/09/19/1130533/' },
-                { date: '1.05.2026', event: 'EMV 1. etapp, Põlva', result: '2. koht, 59 p (1. sõidu võit)', source: 'https://mx1onboard.com/race-results-estonia-mx-masters-round-1-2026/' },
-                { date: '18.04.2026', event: 'Mulgikross (MX Liiga 1. etapp), Mehed 500cc', result: '2. koht, 106 p (2. sõidu võit)', source: 'https://msport.ee/en/2026/04/20/harri-kullas-voitis-40-juubelit-tahistanud-mulgikrossi/' },
-                { date: '11.04.2026', event: 'Eesti Liivakuningas, Saku', result: '1. koht – Eesti Liivakuningas 2026', top: true, source: 'https://www.ehkk.ee/liivakuningas/' }
+                { date: '3.–4.10.2026', event: 'Rahvuste Motokross, Ernée (Prantsusmaa)', result: 'Eesti koondis 12.; Tilk kvalifikatsioonis 17., 3. sõidus 29.', source: 'https://msport.ee/en/2026/10/04/eesti-lopetas-rahvuste-motokrossi-12-kohaga/' },
+                { date: 'Sept 2026', event: 'ADAC MX Masters (Saksamaa), hooaja lõppseis', result: '15. koht, 115 p', source: 'https://crossmagazin.de/rennergebnisse/adac-mx-masters-2026/das-adac-mx-masters-in-fuerstlich-drehna-in-zahlen-6' },
+                { date: 'Sept 2026', event: 'Motokrossi Eesti meistrivõistlused MX Open, üldarvestus', result: '3. koht, 247 p', top: true, source: 'https://msport.ee/en/2026/09/19/1130533/' },
+                { date: '19.09.2026', event: 'EMV 5. etapp, Maardu', result: '5. koht (sõidud 5., 3. ja 5.)', source: 'https://speedhive.mylaps.com/events/3713225' },
+                { date: '12.09.2026', event: 'EHK2 Rakvere Motokross (MX Pro)', result: '1. koht – võitis mõlemad sõidud', source: 'https://speedhive.mylaps.com/events/3701457' },
+                { date: '5.09.2026', event: 'EMV 4. etapp, Lange', result: '4. koht (sõidud 2. ja 5.)', source: 'https://speedhive.mylaps.com/events/3689715' },
+                { date: '20.08.2026', event: 'EMV 3. etapp, Pärnu', result: '1. koht – võitis mõlemad sõidud, superfinaalis 2.', source: 'https://speedhive.mylaps.com/events/3664647' },
+                { date: '2026', event: 'Motokrossi Euroopa meistrivõistlused EMX Open', result: '8. koht, 23 p', source: 'https://mxgpresults.com/emxopen/standings' },
+                { date: '1.07.2026', event: 'Kolmapäevakross, 4. etapp', result: '1. koht – võitis mõlemad sõidud', source: 'https://speedhive.mylaps.com/events/3586674' },
+                { date: '20.06.2026', event: 'EMV 2. etapp, Tihemetsa', result: '6. koht (sõidud 7. ja 5.)', source: 'https://speedhive.mylaps.com/events/3572268' },
+                { date: '1.05.2026', event: 'EMV 1. etapp, Põlva', result: '2. koht, 59 p (sõidud 1., 4. ja 5.)', source: 'https://speedhive.mylaps.com/events/3485517' },
+                { date: '18.04.2026', event: 'Mulgikross, MX Liiga 1. etapp (Mehed 500cc)', result: '2. koht, 106 p (sõidud 4. ja 1.)', source: 'https://speedhive.mylaps.com/events/3466377' },
+                { date: '11.04.2026', event: 'Eesti Liivakuningas, Saku', result: '1. koht – Eesti Liivakuningas 2026 (sõidud 3., 1. ja 1.)', top: true, source: 'https://speedhive.mylaps.com/events/3456168' }
             ]
         },
         {
