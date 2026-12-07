@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tulemused 2026 | Aarna Racing Team</title>
+    <meta name="description" content="Aarna Racing Teami sõitjate 2026. aasta motokrossi tulemused: Eesti meistrivõistlused, MX Liiga, EHK2 karikasari, külgvankrite MM-sari ja kestvuskross.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://aarnaracingteam.com/tulemused.html">
+    <meta name="theme-color" content="#0d0d0d">
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="apple-touch-icon" href="assets/logo.png">
+
+    <!-- Jagamise eelvaade (Facebook, Messenger, WhatsApp) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="et_EE">
+    <meta property="og:site_name" content="Aarna Racing Team">
+    <meta property="og:title" content="Tulemused 2026 | Aarna Racing Team">
+    <meta property="og:description" content="Meie sõitjate 2026. aasta tulemused motokrossis ja külgvankrites.">
+    <meta property="og:url" content="https://aarnaracingteam.com/tulemused.html">
+    <meta property="og:image" content="https://aarnaracingteam.com/assets/gallery/galerii-1.jpg">
+    <meta property="og:image:alt" content="Aarna Racing Teami külgvankrimeeskond krossirajal">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="subpage">
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a href="index.html#top" class="brand" aria-label="Aarna Racing Team avaleht">
+                <img src="assets/logo.png" alt="Aarna Racing Team logo" class="logo" width="66" height="44">
+            </a>
+            <button class="nav-toggle" aria-label="Ava menüü" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="site-nav" aria-label="Peamine navigatsioon">
+                <a href="index.html#top">Avaleht</a>
+                <a href="index.html#about">Meist</a>
+                <a href="index.html#track">Krossirada</a>
+                <a href="index.html#merch">Merch</a>
+                <a href="index.html#gallery">Galerii</a>
+                <a href="tulemused.html" aria-current="page">Tulemused</a>
+                <a href="index.html#join">Liitu</a>
+                <a href="index.html#contact">Kontakt</a>
+            </nav>
+            <a href="https://www.instagram.com/aarnaracingteam/" class="social-link" target="_blank" rel="noreferrer" aria-label="Aarna Racing Team Instagram">
+                <span class="social-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+                <span class="social-text">@aarnaracingteam</span>
+            </a>
+        </div>
+    </header>
+
+    <main id="top">
+        <section id="results" class="section results results-page">
+            <div class="container">
+                <div class="section-heading section-heading-wide">
+                    <p class="eyebrow"><a href="index.html" class="back-link">← Avaleht</a> · Tulemused</p>
+                    <h1 class="page-title">Tulemused <span data-season>2026</span></h1>
+                    <p>Meie sõitjate tähtsamad tulemused Eesti meistrivõistlustelt, karikasarjadest ja külgvankrite MM-sarjast.</p>
+                </div>
+
+                <div class="results-highlights" id="results-highlights"></div>
+
+                <div class="results-filter" role="group" aria-label="Filtreeri tulemusi">
+                    <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Kõik</button>
+                    <button type="button" class="filter-btn" data-filter="kv" aria-pressed="false">Külgvankrid</button>
+                    <button type="button" class="filter-btn" data-filter="solo" aria-pressed="false">Soolo</button>
+                </div>
+
+                <div class="results-grid" id="results-grid"></div>
+
+                <div class="results-pending" id="results-pending-wrap">
+                    <h3>Hooajal sõitsid ka</h3>
+                    <ul class="pending-list" id="results-pending"></ul>
+                </div>
+
+                <p class="results-more">Kõigi võistluste täielikud tulemused leiad <a href="https://msport.ee/tulemused/" target="_blank" rel="noreferrer">Eesti Mootorrattaspordi Föderatsiooni lehelt</a> ja <a href="https://speedhive.mylaps.com/" target="_blank" rel="noreferrer">Speedhive'ist</a>.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-wrap">
+            <a href="index.html"><img src="assets/logo.png" alt="Aarna Racing Team logo" class="footer-logo" loading="lazy"></a>
+            <p>© <span id="year"></span> Aarna Racing Team. Kõik õigused kaitstud.</p>
+        </div>
+    </footer>
+
+    <script src="results-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

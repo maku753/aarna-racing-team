@@ -38,6 +38,8 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 
 document.querySelectorAll('section').forEach((section) => {
+    // Väga pikad jaotised (nt tulemuste leht telefonis) ei jõua kunagi 12% nähtavuseni – need näitame kohe
+    if (section.classList.contains('results-page') || section.offsetHeight > window.innerHeight * 3) return;
     section.classList.add('hidden');
     observer.observe(section);
 });
@@ -188,7 +190,7 @@ if (joinForm && new URLSearchParams(window.location.search).get('liitumine') ===
 (() => {
     const data = window.ART_RESULTS;
     const grid = document.getElementById('results-grid');
-    if (!data || !grid) return;
+    if (!data) return;
 
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -207,6 +209,8 @@ if (joinForm && new URLSearchParams(window.location.search).get('liitumine') ===
             </article>`).join('');
         if (!tops.length) hl.remove();
     }
+
+    if (!grid) return; // avalehel on ainult esiletõstetud tulemused
 
     // Sõitjate kaardid
     grid.innerHTML = data.riders.map((r) => `
