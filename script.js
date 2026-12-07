@@ -183,3 +183,65 @@ if (joinForm && new URLSearchParams(window.location.search).get('liitumine') ===
     statusEl.textContent = 'Aitäh! Sinu liitumissoov on saadetud. Võtame sinuga peagi ühendust.';
     statusEl.className = 'form-status success';
 }
+
+// Tulemused (andmed failis results-data.js)
+(() => {
+    const data = window.ART_RESULTS;
+    const grid = document.getElementById('results-grid');
+    if (!data || !grid) return;
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    document.querySelectorAll('[data-season]').forEach((el) => { el.textContent = data.season; });
+
+    // Esiletõstetud tulemused
+    const hl = document.getElementById('results-highlights');
+    const tops = [];
+    data.riders.forEach((r) => r.results.forEach((res) => { if (res.top) tops.push({ r, res }); }));
+    if (hl) {
+        hl.innerHTML = tops.slice(0, 4).map(({ r, res }) => `
+            <article class="highlight-card">
+                <span class="hl-result">${esc(res.result.split(/[–,(]/)[0].trim())}</span>
+                <span class="hl-event">${esc(res.event)}</span>
+                <span class="hl-name">${esc(r.name)}</span>
+            </article>`).join('');
+        if (!tops.length) hl.remove();
+    }
+
+    // Sõitjate kaardid
+    grid.innerHTML = data.riders.map((r) => `
+        <article class="rider-card" data-type="${esc(r.type)}">
+            <div class="rider-head">
+                <div class="rider-num">${r.number ? '#' + esc(r.number) : '–'}</div>
+                <div><h3>${esc(r.name)}</h3><span>${esc(r.class)}</span></div>
+            </div>
+            <ul class="result-list">
+                ${r.results.map((res) => `
+                <li>
+                    <time>${esc(res.date)}</time>
+                    <div>
+                        <strong>${esc(res.result)}</strong>
+                        <span class="r-event">${esc(res.event)}</span>
+                        ${res.source ? `<a class="r-src" href="${esc(res.source)}" target="_blank" rel="noreferrer">Allikas</a>` : ''}
+                    </div>
+                </li>`).join('')}
+            </ul>
+        </article>`).join('');
+
+    // Filter
+    const btns = document.querySelectorAll('.filter-btn');
+    btns.forEach((btn) => btn.addEventListener('click', () => {
+        const f = btn.dataset.filter;
+        btns.forEach((b) => { const on = b === btn; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
+        grid.querySelectorAll('.rider-card').forEach((card) => { card.hidden = f !== 'all' && card.dataset.type !== f; });
+    }));
+
+    // Ootel sõitjad
+    const pend = document.getElementById('results-pending');
+    const wrap = document.getElementById('results-pending-wrap');
+    if (pend && data.pending && data.pending.length) {
+        pend.innerHTML = data.pending.map((p) => `<li>${p.number ? `<b>#${esc(p.number)}</b>` : ''}${esc(p.name)}${p.class ? `<small>${esc(p.class)}</small>` : ''}</li>`).join('');
+    } else if (wrap) {
+        wrap.remove();
+    }
+})();

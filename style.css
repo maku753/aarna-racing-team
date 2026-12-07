@@ -1102,3 +1102,191 @@ h3 {
     .sponsor-card { min-height: 100px; }
 }
 .sponsors-heading .eyebrow { margin-left: auto; margin-right: auto; }
+
+/* ===== Tulemused ===== */
+.results-highlights {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 2.4rem;
+}
+
+.highlight-card {
+    position: relative;
+    padding: 1.4rem 1.3rem 1.3rem;
+    border-radius: 1.4rem;
+    border: 1px solid var(--border);
+    background: linear-gradient(160deg, rgba(199,163,91,0.16), rgba(255,255,255,0.02) 60%);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.24);
+    overflow: hidden;
+}
+
+.highlight-card .hl-result {
+    display: block;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+}
+
+.highlight-card .hl-event {
+    display: block;
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.35;
+}
+
+.highlight-card .hl-name {
+    display: block;
+    margin-top: 0.55rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.results-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1.4rem;
+}
+
+.filter-btn {
+    font: 600 0.78rem 'Barlow', sans-serif;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.7rem 1.15rem;
+    min-height: 44px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.filter-btn:hover { background: rgba(199,163,91,0.12); }
+.filter-btn.active { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+.filter-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+    align-items: start;
+}
+
+.rider-card {
+    background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+    border: 1px solid var(--border);
+    border-radius: 1.5rem;
+    padding: 1.4rem 1.4rem 0.8rem;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.24);
+}
+
+.rider-card[hidden] { display: none; }
+
+.rider-head {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.rider-num {
+    flex: none;
+    min-width: 3.4rem;
+    height: 3.4rem;
+    padding: 0 0.5rem;
+    display: grid;
+    place-items: center;
+    border-radius: 0.9rem;
+    background: var(--gold);
+    color: var(--bg);
+    font-weight: 800;
+    font-size: 1.25rem;
+}
+
+.rider-head h3 { margin: 0 0 0.15rem; font-size: 1.1rem; line-height: 1.25; }
+.rider-head span { color: var(--text-muted); font-size: 0.9rem; }
+
+.result-list { list-style: none; margin: 0; padding: 0; }
+
+.result-list li {
+    display: grid;
+    grid-template-columns: 6.6rem minmax(0, 1fr);
+    gap: 0.8rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid rgba(255,255,255,0.07);
+}
+
+.result-list time {
+    color: var(--gold);
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    padding-top: 0.1rem;
+}
+
+.result-list strong { display: block; font-size: 1rem; line-height: 1.3; }
+.result-list .r-event { display: block; color: var(--text-muted); font-size: 0.9rem; line-height: 1.4; }
+.result-list a.r-src { color: var(--text-muted); font-size: 0.78rem; text-decoration: underline; text-underline-offset: 2px; }
+.result-list a.r-src:hover { color: var(--gold); }
+
+.results-pending {
+    margin-top: 2rem;
+    padding: 1.4rem;
+    border: 1px dashed var(--border);
+    border-radius: 1.5rem;
+}
+
+.results-pending h3 { font-size: 0.95rem; margin-bottom: 0.9rem; }
+
+.pending-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.pending-list li {
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.05);
+    font-size: 0.92rem;
+}
+
+.pending-list li b { color: var(--gold); margin-right: 0.35rem; }
+.pending-list li small { color: var(--text-muted); margin-left: 0.35rem; }
+
+.results-more { margin-top: 1.6rem; font-size: 0.95rem !important; }
+.results-more a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 1000px) {
+    .results-highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .results-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+    .results-highlights { grid-template-columns: 1fr; }
+    .rider-card { padding: 1.1rem 1.1rem 0.6rem; }
+    .result-list li { grid-template-columns: 1fr; gap: 0.2rem; }
+}
+
+/* Menüüs on 8 linki – kitsamatel laiemustel tihendame */
+@media (max-width: 1440px) and (min-width: 761px) {
+    .site-nav a { padding: 0.72rem 0.7rem; letter-spacing: 0.12em; }
+}
+@media (max-width: 1320px) and (min-width: 761px) {
+    .social-text { display: none; }
+}
+@media (max-width: 1100px) and (min-width: 761px) {
+    .site-nav a { padding: 0.6rem 0.45rem; font-size: 0.76rem; letter-spacing: 0.08em; }
+}
+@media (max-width: 920px) and (min-width: 761px) {
+    .site-nav a[href="#top"] { display: none; }
+    .site-nav a { padding: 0.55rem 0.4rem; font-size: 0.72rem; letter-spacing: 0.06em; }
+}

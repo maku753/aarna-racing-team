@@ -64,6 +64,7 @@
                 <a href="#track">Krossirada</a>
                 <a href="#merch">Merch</a>
                 <a href="#gallery">Galerii</a>
+                <a href="#results">Tulemused</a>
                 <a href="#join">Liitu</a>
                 <a href="#contact">Kontakt</a>
             </nav>
@@ -231,6 +232,33 @@
             </div>
         </section>
 
+        <section id="results" class="section results">
+            <div class="container">
+                <div class="section-heading section-heading-wide">
+                    <p class="eyebrow">Tulemused</p>
+                    <h2>Hooaeg <span data-season>2026</span></h2>
+                    <p>Meie sõitjate tähtsamad tulemused Eesti meistrivõistlustelt, karikasarjadest ja külgvankrite MM-sarjast.</p>
+                </div>
+
+                <div class="results-highlights" id="results-highlights"></div>
+
+                <div class="results-filter" role="group" aria-label="Filtreeri tulemusi">
+                    <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Kõik</button>
+                    <button type="button" class="filter-btn" data-filter="kv" aria-pressed="false">Külgvankrid</button>
+                    <button type="button" class="filter-btn" data-filter="solo" aria-pressed="false">Soolo</button>
+                </div>
+
+                <div class="results-grid" id="results-grid"></div>
+
+                <div class="results-pending" id="results-pending-wrap">
+                    <h3>Hooajal sõitsid ka</h3>
+                    <ul class="pending-list" id="results-pending"></ul>
+                </div>
+
+                <p class="results-more">Kõigi võistluste täielikud tulemused leiad <a href="https://msport.ee/tulemused/" target="_blank" rel="noreferrer">Eesti Mootorrattaspordi Föderatsiooni lehelt</a> ja <a href="https://speedhive.mylaps.com/" target="_blank" rel="noreferrer">Speedhive'ist</a>.</p>
+            </div>
+        </section>
+
         <section id="join" class="section join">
             <div class="container contact-card join-card">
                 <div>
@@ -330,6 +358,7 @@
         <img class="lightbox-img" src="" alt="">
         <button class="lightbox-nav lightbox-next" type="button" aria-label="Järgmine">&#8250;</button>
     </div>
+    <script src="results-data.js"></script>
     <script src="script.js"></script>
 </body>
 </html> 
