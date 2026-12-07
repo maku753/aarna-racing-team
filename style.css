@@ -1007,6 +1007,13 @@ h3 {
     min-height: 1.4em;
 }
 
+.form-note {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 0.85rem;
+    opacity: 0.65;
+}
+
 .join-card .form-status.success { color: #8fd18f; }
 .join-card .form-status.error { color: #e0675b; }
 
