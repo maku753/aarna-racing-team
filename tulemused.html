@@ -69,7 +69,14 @@
                     <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Kõik</button>
                     <button type="button" class="filter-btn" data-filter="kv" aria-pressed="false">Külgvankrid</button>
                     <button type="button" class="filter-btn" data-filter="solo" aria-pressed="false">Soolo</button>
+                    <label class="rider-select">
+                        <span class="visually-hidden">Vali sõitja</span>
+                        <select id="rider-filter">
+                            <option value="">Kõik sõitjad</option>
+                        </select>
+                    </label>
                 </div>
+                <p class="results-empty" id="results-empty" hidden>Valitud filtritega tulemusi ei ole.</p>
 
                 <div class="results-grid" id="results-grid"></div>
 

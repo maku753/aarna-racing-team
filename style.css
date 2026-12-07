@@ -1299,3 +1299,27 @@ h3 {
 .site-nav a[aria-current="page"] { color: var(--gold); background: rgba(199,163,91,0.12); }
 #results .btn { margin-top: 0.4rem; }
 @media (max-width: 760px) { .results-page { padding-top: 7rem; } }
+
+/* Sõitja valik */
+.results-filter { align-items: center; }
+.rider-select { margin-left: auto; }
+.rider-select select {
+    font: 600 0.9rem 'Barlow', sans-serif;
+    color: var(--white);
+    background: rgba(255,255,255,0.04) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23C7A35B' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 1rem center;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.7rem 2.6rem 0.7rem 1.15rem;
+    min-height: 44px;
+    min-width: 230px;
+    appearance: none;
+    cursor: pointer;
+}
+.rider-select select:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.rider-select option { background: #111; color: #fff; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.results-empty { color: var(--text-muted); margin: 1rem 0; }
+@media (max-width: 620px) {
+    .rider-select { margin-left: 0; width: 100%; }
+    .rider-select select { width: 100%; }
+}

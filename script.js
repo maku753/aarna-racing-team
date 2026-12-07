@@ -232,13 +232,47 @@ if (joinForm && new URLSearchParams(window.location.search).get('liitumine') ===
             </ul>
         </article>`).join('');
 
-    // Filter
+    // Filtrid: tüüp (kõik / külgvankrid / soolo) ja sõitja nimi
     const btns = document.querySelectorAll('.filter-btn');
+    const sel = document.getElementById('rider-filter');
+    const empty = document.getElementById('results-empty');
+    const cards = [...grid.querySelectorAll('.rider-card')];
+    let typeF = 'all';
+
+    // Iga inimene eraldi – ka ekipaažide liikmed ("Janno Kuus / Cheron Lukk" → kaks nime)
+    const people = [...new Set(data.riders.flatMap((r) => r.name.split('/').map((n) => n.trim())))]
+        .sort((a, b) => a.localeCompare(b, 'et'));
+    if (sel) {
+        sel.insertAdjacentHTML('beforeend', people.map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join(''));
+    }
+    cards.forEach((card, i) => { card.dataset.people = data.riders[i].name.split('/').map((n) => n.trim()).join('|'); });
+
+    const apply = () => {
+        const who = sel ? sel.value : '';
+        let shown = 0;
+        cards.forEach((card) => {
+            const okType = typeF === 'all' || card.dataset.type === typeF;
+            const okName = !who || card.dataset.people.split('|').includes(who);
+            card.hidden = !(okType && okName);
+            if (!card.hidden) shown++;
+        });
+        if (empty) empty.hidden = shown > 0;
+        try { if (who) history.replaceState(null, '', '#' + encodeURIComponent(who.replace(/\s+/g, '-'))); else history.replaceState(null, '', location.pathname); } catch (e) {}
+    };
+
     btns.forEach((btn) => btn.addEventListener('click', () => {
-        const f = btn.dataset.filter;
+        typeF = btn.dataset.filter;
         btns.forEach((b) => { const on = b === btn; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
-        grid.querySelectorAll('.rider-card').forEach((card) => { card.hidden = f !== 'all' && card.dataset.type !== f; });
+        apply();
     }));
+    if (sel) sel.addEventListener('change', apply);
+
+    // Otselink konkreetse sõitja tulemustele, nt tulemused.html#Kaarel-Tilk
+    if (sel && location.hash) {
+        const want = decodeURIComponent(location.hash.slice(1)).replace(/-/g, ' ');
+        const match = people.find((n) => n.toLowerCase() === want.toLowerCase());
+        if (match) { sel.value = match; apply(); }
+    }
 
     // Ootel sõitjad
     const pend = document.getElementById('results-pending');
