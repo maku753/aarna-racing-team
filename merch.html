@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merch | Aarna Racing Team</title>
+    <meta name="description" content="Aarna Racing Teami pusad, T-särgid, vestid ja mütsid. Vali toode, värv, suurus ja kogus ning saada tellimus.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://aarnaracingteam.com/merch.html">
+    <meta name="theme-color" content="#0d0d0d">
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="apple-touch-icon" href="assets/logo.png">
+
+    <!-- Jagamise eelvaade (Facebook, Messenger, WhatsApp) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="et_EE">
+    <meta property="og:site_name" content="Aarna Racing Team">
+    <meta property="og:title" content="Merch | Aarna Racing Team">
+    <meta property="og:description" content="Pusad, T-särgid, vestid ja mütsid. Vali suurus ja kogus ning telli.">
+    <meta property="og:url" content="https://aarnaracingteam.com/merch.html">
+    <meta property="og:image" content="https://aarnaracingteam.com/assets/merch/jagamine.jpg">
+    <meta property="og:image:alt" content="Aarna Racing Teami pusa eest ja tagant">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="subpage">
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a href="index.html#top" class="brand" aria-label="Aarna Racing Team avaleht">
+                <img src="assets/logo.png" alt="Aarna Racing Team logo" class="logo" width="66" height="44">
+            </a>
+            <button class="nav-toggle" aria-label="Ava menüü" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="site-nav" aria-label="Peamine navigatsioon">
+                <a href="index.html#top">Avaleht</a>
+                <a href="index.html#about">Meist</a>
+                <a href="index.html#track">Krossirada</a>
+                <a href="index.html#game">Mäng</a>
+                <a href="merch.html" aria-current="page">Merch</a>
+                <a href="index.html#gallery">Galerii</a>
+                <a href="tulemused.html">Tulemused</a>
+                <a href="index.html#join">Liitu</a>
+                <a href="index.html#contact">Kontakt</a>
+            </nav>
+            <a href="https://www.instagram.com/aarnaracingteam/" class="social-link" target="_blank" rel="noreferrer" aria-label="Aarna Racing Team Instagram">
+                <span class="social-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+                <span class="social-text">@aarnaracingteam</span>
+            </a>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="section results-page shop">
+            <div class="container">
+                <div class="section-heading section-heading-wide">
+                    <p class="eyebrow"><a href="index.html" class="back-link">← Avaleht</a> · Merch</p>
+                    <h1 class="page-title">Tiimi kollektsioon</h1>
+                    <p>Vali toode, värv, suurus ja kogus ning lisa ostukorvi. Hinna saad pärast tellimuse saatmist otse Markenilt.</p>
+                </div>
+
+                <div class="shop-grid">
+                    <div class="shop-list" id="shop-list">
+                        <noscript><p>Tellimiseks kirjuta markenjarv@gmail.com või helista +372 5308 7855.</p></noscript>
+                    </div>
+
+                    <aside class="cart" id="ostukorv" aria-labelledby="cart-title">
+                        <h2 id="cart-title">Ostukorv <span class="cart-count" data-cart-count>0</span></h2>
+                        <p class="cart-empty" id="cart-empty">Ostukorv on tühi. Vali toode ja vajuta „Lisa ostukorvi“.</p>
+                        <ul class="cart-list" id="cart-list"></ul>
+
+                        <form class="order-form" id="order-form" novalidate hidden>
+                            <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+                            <label class="form-field">
+                                <span>Nimi *</span>
+                                <input type="text" name="Nimi" autocomplete="name" placeholder="Ees- ja perekonnanimi" required>
+                            </label>
+                            <label class="form-field">
+                                <span>E-maili aadress *</span>
+                                <input type="email" name="E-mail" autocomplete="email" placeholder="nimi@näide.ee" required>
+                            </label>
+                            <label class="form-field">
+                                <span>Telefoninumber *</span>
+                                <input type="tel" name="Telefon" autocomplete="tel" placeholder="+372 5xxx xxxx" pattern="[0-9+ \(\)\-]{7,}" required>
+                            </label>
+                            <label class="form-field">
+                                <span>Märkused</span>
+                                <textarea name="Märkused" rows="2" placeholder="Nt vajad 4XL või 5XL suurust"></textarea>
+                            </label>
+                            <button type="submit" class="btn btn-gold join-submit">Saada tellimus</button>
+                            <p class="form-status" role="status" aria-live="polite"></p>
+                            <p class="form-note">Hinna saadab sulle Marken isiklikult. Sinu andmeid kasutame ainult tellimuse jaoks.</p>
+                        </form>
+
+                        <div class="order-done" id="order-done" role="status" hidden>
+                            <strong>Aitäh, tellimus on saadetud!</strong>
+                            <p>Tellimuse number on <b data-order></b>. Marken võtab sinuga ühendust ja ütleb hinna.</p>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-wrap">
+            <a href="index.html"><img src="assets/logo.png" alt="Aarna Racing Team logo" class="footer-logo" loading="lazy"></a>
+            <p>© <span id="year"></span> Aarna Racing Team. Kõik õigused kaitstud.</p>
+        </div>
+    </footer>
+
+    <a class="cart-bar" id="cart-bar" href="#ostukorv" hidden>Vaata ostukorvi <span class="cart-count" data-cart-count>0</span></a>
+
+    <script src="merch.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
