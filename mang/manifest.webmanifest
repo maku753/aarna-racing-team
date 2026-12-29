@@ -1,0 +1,37 @@
+{
+ "name": "Järve krossirada – sõida Aarnas",
+ "short_name": "Järve rada",
+ "description": "Eksklusiivne võimalus sõita Aarnas.",
+ "lang": "et",
+ "id": "/mang/",
+ "start_url": "/mang/",
+ "scope": "/mang/",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "landscape",
+ "background_color": "#0b0a08",
+ "theme_color": "#0b0a08",
+ "icons": [
+  {
+   "src": "ikoon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "ikoon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "ikoon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

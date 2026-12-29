@@ -1323,3 +1323,8 @@ h3 {
     .rider-select { margin-left: 0; width: 100%; }
     .rider-select select { width: 100%; }
 }
+
+/* Krossimäng */
+#game .track-media { display: block; }
+#game .track-image { display: block; height: 420px; object-position: 64% 50%; }
+@media (max-width: 760px) { #game .track-image { height: 260px; min-height: 0; } }
