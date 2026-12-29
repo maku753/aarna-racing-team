@@ -58,6 +58,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0;font-size:1
 #la{position:absolute;left:0;top:0;width:62px;height:62px;opacity:0}#la line{stroke-width:5;stroke-linecap:round}#la circle{fill:#0b0a0859}#laB{stroke:#fff}#laG{stroke:#4be37a}
 @media(min-width:900px){#menu>div{max-width:880px}#menu dl{grid-template-columns:auto auto auto 1fr;gap:4px 18px}}
 #tune{position:fixed;left:14px;top:92px;width:290px;max-height:calc(100% - 106px);overflow:auto;background:#0b0a08e8;border:1px solid #ffffff2e;border-radius:14px;padding:14px;font-size:14px;z-index:3;touch-action:pan-y}#tune h2{font-size:18px;margin:0 0 8px}#tune label{display:grid;grid-template-columns:1fr auto;padding:5px 0}#tune output{font-weight:800;font-variant-numeric:tabular-nums}#tune .ch output{color:var(--gold)}#tune input{grid-column:1/-1;width:100%;height:26px;margin:0;accent-color:#d0ab5c}#tune code{grid-column:1/-1;font-size:13px;color:#b3aa99;line-height:1.1}#tune div.b{display:flex;gap:8px;margin-top:10px}#tune button{flex:1;background:#ffffff1f;border-radius:10px;padding:0 8px;font-weight:600}#tune textarea{width:100%;height:120px;margin-top:8px;background:#000;color:#fff;border:1px solid #fff4;font-size:16px}
+.veh{display:inline-flex;gap:4px;margin:0 0 14px;padding:4px;background:#ffffff1c;border:1px solid #ffffff2e;border-radius:30px}.veh button{min-height:44px;padding:0 20px;border-radius:24px;background:none;font-weight:700;font-size:16px;color:#fff}.veh button[aria-checked=true]{background:#fff;color:#14120e}#menu.sk .kr,#menu:not(.sk) .skt{display:none}@media(max-height:480px){.veh{margin-bottom:10px}}
 :root{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
 .rot{--sl:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-bottom,0px);--sb:env(safe-area-inset-left,0px);--st:env(safe-area-inset-right,0px)}
 body.touch{position:fixed;left:0;top:0;transform-origin:0 0;overscroll-behavior:none}
@@ -95,9 +96,10 @@ body.touch{position:fixed;left:0;top:0;transform-origin:0 0;overscroll-behavior:
 <div id="menu"><div>
   <h1>Järve krossirada</h1>
   <p id="intro">Eksklusiivne võimalus sõita Aarnas.</p>
+  <div class="veh" role="radiogroup" aria-label="Vali sõiduk"><button role="radio" id="v0">Krossikas</button><button role="radio" id="v1">Külgvanker</button></div>
   <div class="row"><button class="go" id="bGo">Sõida</button><button class="opt" id="bRest" hidden>Alusta uuesti</button><button class="opt no-t" id="bTune">Häälesta</button><button class="opt only-t" id="bAG">Gaas: nupuga</button><button class="opt" id="bGfx">Graafika</button></div>
-  <p class="only-t">Vasak pöial juhib: lohista vasakule või paremale. Parem pöial: gaas ja pidur. Hoia telefoni külili.</p>
-  <dl><dt>W</dt><dd>gaas</dd><dt>A D</dt><dd>pööra; whip: hoia juba hüppe nõlval</dd><dt>A/D + ↑</dt><dd>scrub: keera enne serva</dd><dt>A/D + ↓</dt><dd>kõrge whip</dd><dt>Tühik</dt><dd>pidur</dd><dt>Nooled</dt><dd>sõitja keha: ette, taha, külgedele</dd><dt>↓ + W</dt><dd>nokk üles; ↑ või pidur toob alla</dd><dt>↓ hüppel</dt><dd>seat bounce: hoia koos gaasiga üle serva</dd><dt>↓, siis ↑</dt><dd>eellaadimine: ↑ täpselt serval</dd><dt>Shift</dt><dd>sidur: hoia gaasiga, lase lahti</dd><dt>T</dt><dd>füüsika häälestus sõidu ajal</dd><dt>C</dt><dd>vaheta vaadet (tagant või kiivrist)</dd><dt>R</dt><dd>tagasi rajale</dd></dl>
+  <p class="only-t">Vasak pöial juhib: lohista vasakule või paremale. Parem pöial: gaas ja pidur. <span class="skt">Hüppes õgvendab vasak pöial korvi. </span>Hoia telefoni külili.</p>
+  <dl><dt>W</dt><dd>gaas</dd><dt>A D</dt><dd id="dA">pööra; whip: hoia juba hüppe nõlval</dd><dt class="kr">A/D + ↑</dt><dd class="kr">scrub: keera enne serva</dd><dt class="kr">A/D + ↓</dt><dd class="kr">kõrge whip</dd><dt>Tühik</dt><dd>pidur</dd><dt>Nooled</dt><dd id="dK">sõitja keha: ette, taha, külgedele</dd><dt>↓ + W</dt><dd>nokk üles; ↑ või pidur toob alla</dd><dt>↓ hüppel</dt><dd>seat bounce: hoia koos gaasiga üle serva</dd><dt>↓, siis ↑</dt><dd>eellaadimine: ↑ täpselt serval</dd><dt>Shift</dt><dd>sidur: hoia gaasiga, lase lahti</dd><dt>T</dt><dd>füüsika häälestus sõidu ajal</dd><dt>C</dt><dd>vaheta vaadet (tagant või kiivrist)</dd><dt>R</dt><dd>tagasi rajale</dd></dl>
   <p class="only-t" id="ios" hidden>Täisekraan iPhone’is: vajuta Safaris Jaga-nuppu, vali „Lisa avakuvale“ ja ava mäng sealt.</p>
   <div class="foot"><a class="lnk" href="/">Aarna Racing Team</a><button class="lnk" id="bCred" aria-expanded="false" aria-controls="cred">Autorid</button></div>
   <p class="cred" id="cred" hidden style="font-size:13px;margin:4px 0 0">Kõrgusandmed ja ortofoto: Maa- ja Ruumiamet 2026. Tsikli mudel: <a href="https://sketchfab.com/3d-models/52e80afbdd06484a94836156be960429" target="_blank" rel="noopener" style="color:inherit">„Honda CRF250R 2022 (fan model)“</a>, autor Dorik, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 4.0</a>, muudetud.</p>
@@ -625,19 +627,103 @@ const SURF=k=>k==='halloy'||k==='hdec'?['','(vn(vec2(lp.z*60.+lp.x*30.,lp.y*2400
  :/rubber|grip|hose|black/.test(k)?['','(vn(lp.zy*260.+lp.xx*200.)-.5)*.10','(vn(lp.zy*700.+lp.xx*500.)-.5)*.00020']:['','0.','0.'];
 /* Riie lehvib tuules: lained jooksevad mööda kangast tahapoole. vLo = kui lõdvalt riie selles kohas on (tuleb riidesimulatsioonist), uW = tuul kiiruse järgi. */
 const FLT=`varying float vLo;uniform float uT,uW;float flt(vec3 p){float g=.78+.22*sin(uT*2.7+p.x*3.);return g*(sin(p.z*36.+p.y*15.+p.x*8.+uT*23.)*.50+sin(p.z*64.-p.x*29.+p.y*38.+uT*37.)*.30+sin(p.x*21.+p.y*9.+uT*15.)*.28);}\n`;
-function makeBike(ghost){
-  const root=new T3.Group(),G={};const add=(k,p)=>(G[k]=new T3.Group(),p.add(G[k]),G[k]);add('c',root);add('w',root);add('sp',root);add('wr',root);add('s',root);add('f',G.s);add('wf',G.f);G.wf.position.copy(FAX);G.wr.position.copy(RAX);const rider=add('r',root);
+const SKW=V3(-1.03,.305,-.68),SRX=V3(0,.3315,-.9015),SRZ=(-SRX.z+SWP.z)/(-RAX.z+SWP.z); // külgratta kese
+/* ============ KÜLGVANKER ============
+   Sama sõitja ja mootor, aga kolm ratast: paremal külgratas, platvorm, käepidemed, hoobkahvel ja korvimees. Vasak = +x, parem (korv) = -x. */
+const SN='76',SRED='#d8262c',SYEL='#f2d31b';
+const SDIRT=(g,w,h,n,a)=>{let q=77;const R=()=>(q=(q*16807)%2147483647)/2147483647;for(let i=0;i<n;i++){g.fillStyle=`rgba(118,84,52,${R()*a})`;g.beginPath();g.arc(R()*w,h-R()*R()*h,1+R()*R()*w*.004,0,7);g.fill()}};
+const SNUM=(g,x,y,s,c,o,it=1)=>{g.save();g.translate(x,y);g.scale(1.04,1);fnt(g,s,it);g.lineJoin='round';if(o){g.lineWidth=s*.16;g.strokeStyle=o;g.strokeText(SN,0,s*.03)}g.lineWidth=s*.035;g.strokeStyle=g.fillStyle=c;g.fillText(SN,0,s*.03);g.strokeText(SN,0,s*.03);g.restore()};
+// küljepaneel: u 0 = külgratta pool, 1 = tsikli pool. Oma kujundus foto stiilis: valge, punased killud, meie nimed
+const SCT=canvas(2048,1280,(g,w,h)=>{const P=polyF(g,x=>x*w,y=>(1-y)*h),L=(...p)=>{g.strokeStyle=SRED;g.lineWidth=7;g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0]*w,(1-q[1])*h):g.moveTo(q[0]*w,(1-q[1])*h));g.stroke()};g.fillStyle='#f4f4f2';g.fillRect(0,0,w,h);
+  P('#dfe1e2',[0,.30],[.30,.62],[.62,.40],[1,.62],[1,.50],[.60,.28],[.30,.50],[0,.16]);
+  P(SRED,[0,.74],[.27,1],[.20,.86],[.10,.77],[.21,.80],[.13,.70],[0,.58]);P(SRED,[0,.52],[.16,.68],[.10,.56],[0,.46]);
+  P(SRED,[.24,0],[.46,.24],[.40,.12],[.58,.30],[.55,.20],[.74,.36],[.70,.24],[1,.46],[1,.16],[.80,.14],[.86,.08],[.62,.06],[.50,0]);P('#f4f4f2',[.60,.02],[.76,.13],[.70,.03]);
+  L([.05,.40],[.18,.50],[.24,.50]);L([.24,.74],[.34,.84],[.46,.84]);L([.76,.52],[.99,.66]);P(SRED,[.665,.815],[.875,.815],[.905,.875],[.695,.875]);
+  g.fillStyle='#fff';fnt(g,62);g.fillText('JÄRVE',w*.785,h*.157);
+  g.fillStyle='#141517';fnt(g,250);g.fillText('AARNA',w*.49,h*.335);g.fillStyle='#15171b';g.fillRect(w*.325,h*.445,w*.33,h*.066);g.fillStyle='#fff';fnt(g,66,0);g.fillText('RACING TEAM',w*.49,h*.481);
+  g.fillStyle='#fff';g.strokeStyle='#c9cbcd';g.lineWidth=4;g.beginPath();g.rect(w*.345,h*.545,w*.29,h*.115);g.fill();g.stroke();tiki(g,w*.49,h*.606,104,1);
+  g.fillStyle=SRED;fnt(g,120);g.fillText('AARNA',w*.20,h*.80);g.fillStyle='#141517';fnt(g,62);g.fillText('SIDECARCROSS',w*.215,h*.872);
+  SNUM(g,w*.80,h*.66,300,'#fff','#141517');SDIRT(g,w,h,1700,.34)});
+const SPL=canvas(512,512,(g,w,h)=>{g.fillStyle=SYEL;g.fillRect(0,0,w,h);const P=polyF(g,x=>x*w,y=>(1-y)*h);P(SRED,[0,0],[1,0],[1,.05],[.72,.13],[.28,.13],[0,.05]);P('#141517',[0,.05],[.28,.13],[.72,.13],[1,.05],[1,.07],[.73,.155],[.27,.155],[0,.07]);SNUM(g,w*.5,h*.47,300,'#141517','#fff');tiki(g,w*.5,h*.94,40,1,0,'#fff');SDIRT(g,w,h,420,.34)});
+// külgratta silt: kollane uim, 76 ja AARNA, punane alumine ots
+const SPW=canvas(1024,1024,(g,w,h)=>{g.fillStyle=SYEL;g.fillRect(0,0,w,h);const P=polyF(g,x=>x*w,y=>(1-y)*h);P(SRED,[.55,.0],[1,.0],[1,.36],[.78,.235],[.60,.27]);P('#f4f4f2',[.55,.0],[1,.0],[1,.10],[.70,.13]);P(SRED,[1,.40],[.86,.42],[1,.50]);g.save();g.translate(w*.600,h*.478);g.rotate(.30);SNUM(g,0,0,222,'#141517','#fff');g.restore();g.save();g.translate(w*.800,h*.700);g.rotate(.62);g.fillStyle='#141517';g.beginPath();g.rect(-92,-32,184,64);g.fill();g.fillStyle='#fff';fnt(g,58);g.fillText('AARNA',0,3);g.restore();g.save();g.translate(w*.335,h*.325);g.rotate(.02);tiki(g,0,0,56,1);g.restore();SDIRT(g,w,h,600,.26)});
+const STL_=canvas(1024,512,(g,w,h)=>{g.fillStyle='#f4f4f2';g.fillRect(0,0,w,h);const P=polyF(g,x=>x*w,y=>(1-y)*h);P(SRED,[0,.10],[.40,.0],[1,.0],[1,.16],[.45,.14],[.0,.30]);P(SRED,[0,.92],[.24,.78],[.16,.95],[.5,1],[0,1]);P(SRED,[1,.70],[.84,.80],[.90,1],[1,1]);SNUM(g,w*.5,h*.47,300,'#141517',0);SDIRT(g,w,h,420,.30)}); // tagumine külg, u 0 = taga
+const SFD=canvas(256,1024,(g,w,h)=>{g.fillStyle='#f4f4f2';g.fillRect(0,0,w,h);const P=polyF(g,x=>x*w,y=>(1-y)*h);P(SRED,[0,.0],[1,.0],[1,.10],[.5,.05],[0,.16]);P(SRED,[0,1],[1,1],[1,.90],[.4,.95],[0,.86]);g.save();g.translate(w*.5,h*.50);g.rotate(Math.PI/2);g.fillStyle='#141517';fnt(g,120);g.fillText('AARNA RACING',0,4,h*.72);g.restore();SDIRT(g,w,h,420,.34)});
+const SDC=canvas(512,512,(g,w,h)=>{g.fillStyle='#e9eaea';g.fillRect(0,0,w,h);g.save();g.translate(w/2,h/2);for(let i=0;i<3;i++){g.save();g.rotate(i*2.0944+.25);g.fillStyle='#17181b';g.beginPath();g.moveTo(-118,-150);g.lineTo(118,-150);g.lineTo(96,-122);g.lineTo(-96,-122);g.fill();g.fillStyle='#c9cbcd';g.fillRect(-46,-146,92,16);g.restore()}g.strokeStyle='#17181b';g.lineWidth=9;g.beginPath();g.arc(0,0,247,0,7);g.stroke();g.fillStyle='#17181b';g.beginPath();g.arc(0,0,58,0,7);g.fill();g.fillStyle='#2f7fd0';g.beginPath();g.arc(0,0,42,0,7);g.fill();g.fillStyle='#17181b';g.beginPath();g.arc(0,0,20,0,7);g.fill();for(let i=0;i<8;i++){g.fillStyle='#8b9096';g.beginPath();g.arc(Math.cos(i*.785)*86,Math.sin(i*.785)*86,7,0,7);g.fill()}g.restore();SDIRT(g,w,h,420,.42)});
+const JER76=canvas(1024,2048,(g,w,H2)=>{g.drawImage(JER.image,0,0,w,H2);const y=H2*(1-(.02+.36*.60/1.45));g.fillStyle=WHT;g.fillRect(w*.20,y-H2*.098,w*.60,H2*.196);g.save();g.translate(w/2,y);g.scale(-1.0,1);g.fillStyle=g.strokeStyle=NAVY;fnt(g,290);g.lineWidth=8;g.fillText(SN,0,8);g.strokeText(SN,0,8);g.restore()});
+Object.assign(MM,{splast:[0xffffff,.36,0,SCT],splastf:[0xffffff,.36,0,SFD],splastn:[0xffffff,.36,0,SPL],splastw:[0xffffff,.36,0,SPW],splastt:[0xffffff,.36,0,STL_],splastd:[0xffffff,.40,0,SDC],sgrip:[0x202226,.95,0],stube:[0x3c3f43,.46,.55],swrap:[0x151517,.88,0]});
+const SKG=(()=>{ // geomeetria materjalide kaupa: k = kere, s = lenksuga pöörduv, f = kahvli alumine osa, d = külgratta kate (pöörleb)
+  const V=(x,y,z)=>new T3.Vector3(x,y,z),L={};const put=(g,k,geo,ao=1)=>{const t=geo.index?geo.toNonIndexed():geo;(L[g+':'+k]=L[g+':'+k]||[]).push([t,ao])};
+  const pipe=(p,r,R=.07,closed)=>{const q=p.map(a=>V(...a)),c=new T3.CurvePath(),n=q.length,cut=(a,b)=>b.clone().sub(a).setLength(Math.min(R,a.distanceTo(b)*.48));let s0=closed?q[0].clone().add(cut(q[0],q[1])):q[0];const st=s0;
+    for(let i=1;i<(closed?n+1:n);i++){const a=q[i%n],b=q[(i+1)%n];if(!closed&&i===n-1){c.add(new T3.LineCurve3(s0,a));break}const e=a.clone().add(cut(a,q[i-1])),o=closed&&i===n?st:a.clone().add(cut(a,b));c.add(new T3.LineCurve3(s0,e));c.add(new T3.QuadraticBezierCurve3(e,a,o));s0=o}
+    return new T3.TubeGeometry(c,Math.max(6,Math.ceil(c.getLength()/.030)),r,touch?6:10,false)};
+  const box=(x,y,z,a,b,c)=>{const g=new T3.BoxGeometry(a,b,c);g.translate(x,y,z);return g},cyl=(a,b,r,r2=r,n=14)=>{const A=V(...a),B_=V(...b),g=new T3.CylinderGeometry(r2,r,A.distanceTo(B_),n);g.applyQuaternion(new T3.Quaternion().setFromUnitVectors(V(0,1,0),B_.clone().sub(A).normalize()));g.translate((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);return g};
+  const grid=(nu,nv,F,N,uv,flip)=>{const p=[],n=[],t=[],ix=[];for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++){const u=i/nu,v=j/nv,a=F(u,v),b=N(u,v);p.push(a.x,a.y,a.z);n.push(b.x,b.y,b.z);t.push(...uv(u,v,a))}for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=i*(nv+1)+j,b=a+nv+1;flip?ix.push(a,b,a+1,a+1,b,b+1):ix.push(a,a+1,b,a+1,b+1,b)}const g=new T3.BufferGeometry();g.setAttribute('position',new T3.Float32BufferAttribute(p,3));g.setAttribute('normal',new T3.Float32BufferAttribute(n,3));g.setAttribute('uv',new T3.Float32BufferAttribute(t,2));g.setIndex(ix);return g};
+  /* raam: tumedad torud. Mõõdud videote järgi: paneel ees risti, külgratas tagarattast ~20 cm eespool */
+  const T='stube';put('k',T,pipe([[-.15,.262,.20],[-.24,.262,.17],[-.835,.262,-.125],[-.855,.262,-1.06],[-.34,.262,-1.10],[-.15,.262,-.60]],.019,.09,true));
+  put('k',T,pipe([[-.840,.262,-.15],[-.862,.60,-.155],[-.868,.745,-.165]],.019,.05));
+  put('k',T,pipe([[-.86,.262,-.17],[-.885,.44,-.26],[-.885,.655,-.50],[-.880,.62,-.88],[-.86,.40,-1.04],[-.85,.262,-1.05]],.017,.13));
+  put('k',T,cyl([-.10,.80,.28],[-.26,.275,.17],.016));put('k',T,cyl([-.10,.36,.22],[-.15,.262,.17],.02));put('k',T,cyl([-.12,.44,-.18],[-.40,.262,-.20],.018));put('k',T,cyl([-.12,.66,-.50],[-.34,.262,-.98],.016));put('k',T,cyl([-.13,.70,.16],[-.60,.275,-.04],.015));
+  for(const z of[-.16,-.40,-.66,-.90])put('k',T,cyl([z<-.6?-.26:-.15,.248,z],[-.86,.248,z],.014));
+  /* väike jalatugi raami välisnurgas: paremkurvis astub korvimees üle toru selle peale */
+  put('k',T,cyl([-.855,.266,-.20],[-1.005,.272,-.20],.012));put('k','sgrip',box(-.955,.283,-.205,.105,.010,.062));
+  /* summuti korvi põrandal */
+  put('k','pipe',pipe([[-.13,.44,.02],[-.30,.37,-.14],[-.66,.345,-.34],[-.70,.345,-.52]],.021,.09));put('k','sil',cyl([-.70,.345,-.50],[-.70,.352,-.99],.056,.056,20));put('k','blk2',cyl([-.70,.345,-.485],[-.70,.345,-.525],.050,.058,20));put('k','blk2',cyl([-.70,.352,-.985],[-.70,.353,-1.03],.058,.030,20));
+  /* korvimehe kaar: mustaks mähitud toru korvi eesnurgast taha üles sadula kõrvale ja alla */
+  put('k','swrap',pipe([[-.868,.735,-.15],[-.905,.745,-.34],[-.905,.875,-.43],[-.54,1.235,-.47],[-.355,1.275,-.45],[-.325,1.15,-.405],[-.300,.86,-.27],[-.17,.66,-.14]],.0195,.085));
+  put('k','swrap',cyl([-.327,1.165,-.410],[-.304,.90,-.290],.029));put('k','swrap',cyl([-.302,.88,-.280],[-.285,.80,-.235],.026,.033));
+  /* platvorm */
+  {const sh=new T3.Shape();[[.16,.19],[.23,.165],[.82,-.13],[.84,-1.05],[.35,-1.085],[.16,-.58]].forEach((p,i)=>i?sh.lineTo(p[0],p[1]):sh.moveTo(p[0],p[1]));const g=new T3.ExtrudeGeometry(sh,{depth:.012,bevelEnabled:false});g.applyMatrix4(new T3.Matrix4().makeBasis(V(-1,0,0),V(0,0,1),V(0,1,0)));g.translate(0,.262,0);put('k','sgrip',g);
+    for(let i=0;i<9;i++)for(let j=0;j<18;j++){const x=-.20-i*.078-(j%2)*.034,z=.10-j*.066;if(x<-.82||z<-1.04||z<-.58-(-.16-x)*2.4||z>.12+(x+.22)*.5)continue;const b=box(0,0,0,.030,.005,.008);b.rotateY(j%2?.8:-.8);b.translate(x,.2765,z);put('k','alu',b)}}
+  /* küljepaneel: tsikli esiosast korvi välimisse nurka */
+  {const A=V(-.895,0,-.135),B_=V(-.205,0,.215),d=B_.clone().sub(A),Ln=d.length();d.normalize();const nr=V(-d.z,0,d.x),pt=[[.0,.285],[.0,.70],[.12,.80],[.48,.835],[Ln*.93,.80],[Ln,.71],[Ln,.43],[Ln*.93,.37],[.36,.28],[.05,.235]],sh=new T3.Shape(),R=.035,q=pt.map(p=>new T3.Vector2(...p)),n=q.length;
+    q.forEach((c,i)=>{const a=q[(i+n-1)%n],b=q[(i+1)%n],s=c.clone().add(a.clone().sub(c).setLength(R)),e=c.clone().add(b.clone().sub(c).setLength(R));i?sh.lineTo(s.x,s.y):sh.moveTo(s.x,s.y);sh.quadraticCurveTo(c.x,c.y,e.x,e.y)});sh.closePath();
+    const M=new T3.Matrix4().makeBasis(d,V(0,1,0),nr).setPosition(A.clone().addScaledVector(nr,.020));const g=new T3.ShapeGeometry(sh,6);{const p=g.attributes.position,u=g.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,p.getX(i)/Ln,(p.getY(i)-.235)/.60)}g.applyMatrix4(M);put('k','splast',g);
+    const e=new T3.ExtrudeGeometry(sh,{depth:.007,bevelEnabled:false,curveSegments:6});e.applyMatrix4(M.clone().multiply(new T3.Matrix4().makeTranslation(0,0,-.0085)));put('k','plast2',e,.85);
+    for(const[a,b]of[[.05,.68],[.16,.765],[.05,.30],[.36,.32],[.54,.79],[Ln-.05,.72],[Ln-.05,.44]]){const c=A.clone().addScaledVector(d,a).add(V(0,b,0)),o=c.clone().addScaledVector(nr,.018),k=c.clone().addScaledVector(nr,.025);put('k','alu',cyl(o.toArray(),k.toArray(),.0085,.006,10))}}
+  /* külgratta porilaud: kitsas valge laud ja selle küljel suur kollane uim numbriga */
+  {const W=SKW,R=.352,a0=-.10,a1=2.02,at=v=>a0+v*(a1-a0),X=u=>(.5-u)*.215,rr=u=>R+.016-.05*Math.pow(Math.abs(u-.5)*2,4);
+    const F=(u,v)=>V(W.x+X(u),W.y+Math.sin(at(v))*rr(u),W.z+Math.cos(at(v))*rr(u)),N=(u,v)=>{const t=-(u-.5)*Math.pow(Math.abs(u-.5)*2,3)*2.6;return V(t,Math.sin(at(v)),Math.cos(at(v))).normalize()};
+    put('k','splastf',grid(10,30,F,N,(u,v)=>[1-u,v],false));put('k','plast2',grid(10,30,(u,v)=>F(u,v).addScaledVector(N(u,v),-.005),(u,v)=>N(u,v).negate(),(u,v)=>[u,v],true),.6);
+    const fin=(o,s,g_)=>grid(26,6,(u,v)=>{const a=lerp(a0+g_,a1-g_*.6,u),ro=.350-g_*.30,ri=lerp(ro-.004,.178+g_*.35,Math.pow(Math.sin(Math.PI*u),.62)),r=lerp(ri,ro,v);return V(W.x-.1085+o-.010*Math.sin(Math.PI*v),W.y+Math.sin(a)*r,W.z+Math.cos(a)*r)},()=>V(s,0,0),(u,v,p)=>[(p.z-(W.z-.17))/.54,(p.y-(W.y-.06))/.54],s>0);
+    put('k','plastg',fin(0,-1,0));put('k','splastw',fin(-.003,-1,.045));put('k','plast2',fin(.004,1,0),.7);
+    put('k',T,cyl([W.x+.145,.63,W.z+.15],[W.x+.02,.655,W.z+.12],.010));put('k',T,cyl([W.x+.145,.64,W.z-.10],[W.x+.02,.66,W.z-.12],.010))}
+  {const g=new T3.CircleGeometry(.226,40),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,.016*(1-(p.getX(i)**2+p.getY(i)**2)/.0511));g.computeVertexNormals();g.rotateY(-Math.PI/2);g.translate(-.052,0,0);put('d','splastd',g);const b=new T3.CircleGeometry(.226,32);b.rotateY(Math.PI/2);b.translate(-.050,0,0);put('d','plast2',b,.6)}
+  /* käekaitsmed ja sinised teljeklambrid */
+  for(const x of[-1,1]){const c=new T3.CatmullRomCurve3([V(x*.405,1.232,.185),V(x*.385,1.224,.262),V(x*.300,1.214,.300),V(x*.205,1.222,.292)]);const G=(o,s)=>grid(12,4,(u,v)=>{const p=c.getPointAt(u),h=.052*(1-.55*Math.pow(Math.abs(u-.45)*1.9,2));p.y+=(v-.5)*2*h;p.z+=o-.02*Math.pow((v-.5)*2,2);return p},(u)=>{const t=c.getTangentAt(u);return V(-t.z*-x*s*-1,0,Math.abs(t.x)*s).normalize()},(u,v)=>[u,v],x*s<0);put('s','sgrip',G(0,1));put('s','sgrip',G(-.004,-1),.7);
+    const st=grid(8,1,(u,v)=>{const p=c.getPointAt(.22+u*.5);p.y+=-.022+u*.034+(v-.5)*.017;p.z+=.0035;return p},()=>V(0,0,1),(u,v)=>[u,v],x<0);put('s','plastg',st);put('s','stube',pipe([[x*.40,1.232,.16],[x*.402,1.228,.20],[x*.37,1.220,.262]],.007,.03));
+    put('f','cap',cyl([x*.092,.3565,.7385],[x*.128,.3565,.7385],.024));put('f','cap',box(x*.112,.372,.705,.026,.060,.050))}
+  const O={};for(const k in L){let n=0;for(const[g]of L[k])n+=g.attributes.position.count;const p=new Float32Array(n*3),q=new Float32Array(n*3),u=new Float32Array(n*2),c=new Float32Array(n*4).fill(1);let o=0;for(const[g,ao]of L[k]){const m=g.attributes.position.count;p.set(g.attributes.position.array,o*3);q.set(g.attributes.normal.array,o*3);if(g.attributes.uv)u.set(g.attributes.uv.array,o*2);for(let i=0;i<m;i++)c[(o+i)*4+3]=ao;o+=m}
+    const g=new T3.BufferGeometry();g.setAttribute('position',new T3.BufferAttribute(p,3));g.setAttribute('normal',new T3.BufferAttribute(q,3));g.setAttribute('uv',new T3.BufferAttribute(u,2));g.setAttribute('color',new T3.BufferAttribute(c,4));O[k]=g}
+  /* kleepsud, mis võtavad mudeli pinna kuju: kiired tuuakse vastu tsikli plasti */
+  const decal=(gr,bx,F,dir,nu,nv,key,fl)=>{const tri=[];MODEL.parts.forEach((p,i)=>{if(p.g!==gr)return;const a=GEO[i].attributes.position,ix=GEO[i].index.array;for(let k=0;k<ix.length;k+=3){const c=[0,1,2].map(j=>V(a.getX(ix[k+j]),a.getY(ix[k+j]),a.getZ(ix[k+j])));if(c.some(q=>bx.containsPoint(q)))tri.push(c)}});
+    const ray=new T3.Ray(),h=V(0,0,0),D=dir.clone().normalize(),p=[],ok=[],t=[],ix=[];for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++){const o=F(i/nu,j/nv);ray.set(o,D);let b=9;for(const c of tri)if(ray.intersectTriangle(c[0],c[1],c[2],false,h)){const d=h.distanceTo(o);if(d<b)b=d}ok.push(b<9);const q=o.clone().addScaledVector(D,(b<9?b:0)-.0035);p.push(q.x,q.y,q.z);t.push(i/nu,j/nv)}
+    for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=i*(nv+1)+j,b=a+nv+1;if(ok[a]&&ok[b]&&ok[a+1]&&ok[b+1])fl?ix.push(a,b,a+1,a+1,b,b+1):ix.push(a,a+1,b,a+1,b+1,b)}
+    const g=new T3.BufferGeometry();g.setAttribute('position',new T3.Float32BufferAttribute(p,3));g.setAttribute('uv',new T3.Float32BufferAttribute(t,2));g.setAttribute('color',new T3.Float32BufferAttribute(new Float32Array(p.length/3*4).fill(1),4));g.setIndex(ix);g.computeVertexNormals();O[key]=g};
+  const BX=(a,b)=>new T3.Box3(V(...a),V(...b));
+  decal('s',BX([-.16,.88,.25],[.16,1.30,.62]),(u,v)=>{const w=lerp(.078,.112,Math.min(1,v*1.7))*(v>.88?1-(v-.88)*1.5:1);return V((u-.5)*2*w,.970+v*.235,.62-v*.120).add(V(0,.136,.267))},V(0,-.454,-.891),16,14,'s:splastn',true);
+  for(const x of[-1,1])decal('c',BX([-.24,.55,-.80],[.24,1.0,-.20]),(u,v)=>{const z=lerp(-.690,-.330,u),yb=lerp(.800,.690,u),yt=lerp(.925,.915,u);return V(x*.40,lerp(yb,yt,v),z)},V(-x,0,0),18,10,x<0?'c:splastt':'e:splastt',x<0);
+  { const u=O['e:splastt'].attributes.uv;for(let i=0;i<u.count;i++)u.setX(i,1-u.getX(i)) }
+  const one=g=>{const n=g.attributes.position.count;g.setAttribute('color',new T3.BufferAttribute(new Float32Array(n*4).fill(1),4));return g},rod=r=>{const g=new T3.CylinderGeometry(r,r,1,12);g.translate(0,.5,0);return one(g)};
+  class Hx extends T3.Curve{getPoint(t,o=new T3.Vector3()){const a=t*Math.PI*2*7;return o.set(Math.cos(a)*.031,.16+t*.68,Math.sin(a)*.031)}}
+  O.rod=rod(.018);O.rodT=rod(.011);O.damp=rod(.021);O.coil=one(new T3.TubeGeometry(new Hx(),touch?70:120,.0062,6));return O})();
+function makeBike(ghost,side){
+  const root=new T3.Group(),G={};const add=(k,p)=>(G[k]=new T3.Group(),p.add(G[k]),G[k]);add('c',root);add('w',root);add('sp',root);add('wr',root);add('s',root);add('f',G.s);add('wf',G.f);G.wf.position.copy(FAX);G.wr.position.copy(side?SRX:RAX);const rider=add('r',root);
   const bones=MODEL.bones.map(()=>{const b=new T3.Bone();b.matrixAutoUpdate=false;rider.add(b);return b}),fpHide=[];let fpOn=false;const INVIS=new T3.MeshBasicMaterial({colorWrite:false,depthWrite:false}); // kiivrivaates pead ei joonistata, aga vari jääb alles
 
-  const cache={};const mat=k=>{if(cache[k])return cache[k];const[c,r,m,map]=MM[k];const M=ghost?new T3.MeshStandardMaterial({color:0xe6e8ea,roughness:.6,transparent:true,opacity:.16,depthWrite:false}):new(/^(helm|peak|lens|jersey|pants)$|plast|fend|hfact/.test(k)?T3.MeshPhysicalMaterial:T3.MeshStandardMaterial)({color:c,roughness:r,metalness:m,map:map||null,vertexColors:true});
+  const cache={};const mat=(k,pp)=>{const ck=pp?k+'#':k;if(cache[ck])return cache[ck];const[c,r,m,map0]=MM[k],map=side&&k==='jersey'?JER76:map0;const M=ghost?new T3.MeshStandardMaterial({color:0xe6e8ea,roughness:.6,transparent:true,opacity:.16,depthWrite:false}):new(/^(helm|peak|lens|jersey|pants)$|plast|fend|hfact/.test(k)?T3.MeshPhysicalMaterial:T3.MeshStandardMaterial)({color:c,roughness:r,metalness:m,map:map||null,vertexColors:true});
     if(!ghost){if(k==='helm'||k==='peak')M.clearcoat=.55,M.clearcoatRoughness=.16;if(/jersey|pants/.test(k)){M.sheen=.10;M.sheenRoughness=.8;M.sheenColor=new T3.Color(0xffffff)}if(/plast$|fend|hfact/.test(k))M.clearcoat=.35,M.clearcoatRoughness=.3;if(k==='lens'){M.iridescence=1;M.iridescenceIOR=1.8}
-      const mud=/rubber|boot|sole|w$|frame|engine|pipe|sil|alu|steel|swing|plast|fend|buck|pants|rim|chain|magnes|disc|fork/.test(k)?1:.25;M.onBeforeCompile=s=>{s.uniforms.uFP=U.fp;if(BMP[k])s.uniforms.bT={value:BMP[k][0]};const cl=k==='jersey';if(cl){s.uniforms.uT=U.time;s.uniforms.uW=U.wind}s.vertexShader=`varying vec3 lp;${cl?FLT:''}\n`+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nlp=position;'+(cl?'vLo=color.r;transformed+=objectNormal*vLo*uW*(.008+.010*flt(position));':''));s.fragmentShader=`varying vec3 lp;${cl?FLT:''}uniform float uFP;uniform sampler2D bT;float mudk=0.;${NOISE}\n`+s.fragmentShader.replace('#include <color_fragment>',`${k==='jersey'?'if(uFP>.5&&abs(lp.x)<.235)discard;':''}diffuseColor.rgb*=${k==='jersey'?'vec3(1.)':'vColor.rgb'}*mix(.74,1.,vColor.a);${SURF(k)[0]}{float n=fb(lp.zy*9.+lp.x*5.)*.6+fb(lp.zy*37.+lp.xx*21.)*.4;${/^h(plast|fact|poly|alloy|dec)$/.test(k)?`mudk=smoothstep(.56,.80,n+clamp((.55-lp.y)*.25,-.2,.10)+(1.-vColor.a)*.10-.05)*${k==='hpoly'?'.50':/halloy|hdec/.test(k)?'.30':'.26'}`:`mudk=smoothstep(.50,.72,n+(.62-lp.y)*.34*${mud.toFixed(2)}+(1.-vColor.a)*.12-.10)*${(mud*(/plast|fend/.test(k)?.38:/rubber/.test(k)?.44:/chrome|pipe|sil|disc|fork|swing/.test(k)?.45:.60)).toFixed(2)}`};diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.215,.138,.083)*(.55+.9*n),mudk);}`).replace('#include <aomap_fragment>','reflectedLight.indirectDiffuse*=vColor.a;reflectedLight.indirectSpecular*=vColor.a*vColor.a;').replace('#include <roughnessmap_fragment>',`float roughnessFactor=mix(clamp(roughness+(fb(lp.zy*vec2(70.,9.)+lp.xx*31.)-.45)*.16+(${SURF(k)[1]}),.05,1.),.97,mudk);`).replace('#include <metalnessmap_fragment>','float metalnessFactor=metalness*(1.-mudk);').replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+      const mud=/rubber|boot|sole|w$|frame|engine|pipe|sil|alu|steel|swing|plast|fend|buck|pants|rim|chain|magnes|disc|fork/.test(k)?1:.25;M.onBeforeCompile=s=>{s.uniforms.uFP=pp?{value:0}:U.fp;if(BMP[k])s.uniforms.bT={value:BMP[k][0]};const cl=k==='jersey';if(cl){s.uniforms.uT=U.time;s.uniforms.uW=U.wind}s.vertexShader=`varying vec3 lp;${cl?FLT:''}\n`+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nlp=position;'+(cl?'vLo=color.r;transformed+=objectNormal*vLo*uW*(.008+.010*flt(position));':''));s.fragmentShader=`varying vec3 lp;${cl?FLT:''}uniform float uFP;uniform sampler2D bT;float mudk=0.;${NOISE}\n`+s.fragmentShader.replace('#include <color_fragment>',`${k==='jersey'?'if(uFP>.5&&abs(lp.x)<.235)discard;':''}diffuseColor.rgb*=${k==='jersey'?'vec3(1.)':'vColor.rgb'}*mix(.74,1.,vColor.a);${SURF(k)[0]}{float n=fb(lp.zy*9.+lp.x*5.)*.6+fb(lp.zy*37.+lp.xx*21.)*.4;${/^h(plast|fact|poly|alloy|dec)$/.test(k)?`mudk=smoothstep(.56,.80,n+clamp((.55-lp.y)*.25,-.2,.10)+(1.-vColor.a)*.10-.05)*${k==='hpoly'?'.50':/halloy|hdec/.test(k)?'.30':'.26'}`:`mudk=smoothstep(.50,.72,n+(.62-lp.y)*.34*${mud.toFixed(2)}+(1.-vColor.a)*.12-.10)*${(mud*(/plast|fend/.test(k)?.38:/rubber/.test(k)?.44:/chrome|pipe|sil|disc|fork|swing/.test(k)?.45:.60)).toFixed(2)}`};diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.215,.138,.083)*(.55+.9*n),mudk);}`).replace('#include <aomap_fragment>','reflectedLight.indirectDiffuse*=vColor.a;reflectedLight.indirectSpecular*=vColor.a*vColor.a;').replace('#include <roughnessmap_fragment>',`float roughnessFactor=mix(clamp(roughness+(fb(lp.zy*vec2(70.,9.)+lp.xx*31.)-.45)*.16+(${SURF(k)[1]}),.05,1.),.97,mudk);`).replace('#include <metalnessmap_fragment>','float metalnessFactor=metalness*(1.-mudk);').replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
         {${/jersey|pants|glove/.test(k)?`float a1=vn(vec2(lp.x*5.+lp.z*6.,lp.y*15.)+vn(lp.xy*4.+lp.z*5.)*1.6),a2=vn(vec2(lp.x*11.-lp.z*9.,lp.y*21.+lp.z*8.)+7.);float hh=(1.-sqrt((a1*2.-1.)*(a1*2.-1.)+.05))*.0024+smoothstep(0.,1.,a2)*.0012;${k==='jersey'?'hh+=vLo*uW*.010*flt(lp);':''}${BMP[k]?`hh+=(texture2D(bT,vMapUv).r-.5)*${BMP[k][1]};`:''}float wv=(sin(lp.x*2600.+lp.z*2600.)*sin(lp.y*2600.))*.00006*smoothstep(1.6,.7,vViewPosition.z);hh+=wv;`
         :/boot|seat|brace|grip/.test(k)?`float hh=${BMP[k]?`(texture2D(bT,vMapUv).r-.5)*${BMP[k][1]}+`:''}(fb(lp.zy*60.+lp.xx*40.)-.5)*.0007+mudk*.0016*fb(lp.zy*140.)+(${SURF(k)[2]})*smoothstep(4.,1.4,vViewPosition.z);`:`float hh=mudk*.0022*fb(lp.zy*120.+lp.xx*70.)+(${SURF(k)[2]})*smoothstep(4.,1.4,vViewPosition.z);`}
         vec3 dX=dFdx(-vViewPosition),dY=dFdy(-vViewPosition),r1=cross(dY,normal),r2=cross(normal,dX);float dt=dot(dX,r1);vec3 gr=sign(dt)*(dFdx(hh)*r1+dFdy(hh)*r2);normal=normalize(abs(dt)*normal-gr*smoothstep(26.,9.,vViewPosition.z));}`)};M.customProgramCacheKey=()=>'mud'+mud+k}
-    if(!ghost&&/halloy|hdec/.test(k))M.color.setRGB(1.45,1.45,1.45);return cache[k]=M};
+    if(!ghost&&/halloy|hdec/.test(k))M.color.setRGB(1.45,1.45,1.45);return cache[ck]=M};
   const sk=new T3.Skeleton(bones,bones.map(()=>new T3.Matrix4()));
   MODEL.parts.forEach((p,i)=>{let o;if(ghost&&!/^(hplast|hfact|hpoly|plast|ffend|rfend|plastw|numb|seat|rubber|fork|chrome|bar|swing|pants|jersey|boot|helm|peak|glove)$/.test(p.m))return;if(p.g==='r'){o=new T3.SkinnedMesh(GEO[i],mat(p.m));o.bind(sk,new T3.Matrix4());o.frustumCulled=false;if(/helm|peak|lens|strap|gogf/.test(p.m)||p.m==='black')fpHide.push(o)}else o=new T3.Mesh(GEO[i],mat(p.m));o.castShadow=!ghost&&!/^(chain|kill|cap|buckb?|disc|rad|lens|strap|glovek|bootw|hose)$/.test(p.m);o.receiveShadow=!ghost;G[p.g].add(o)});
+  const SK=side?{}:null;if(side){for(const m of G.w.children){m.scale.z=SRZ;m.position.z=SWP.z*(1-SRZ)}G.wr.scale.x=1.55;G.wf.scale.x=1.15;const dc=new T3.Group();
+    for(const k in SKG){const[g,m]=k.split(':');if(!m)continue;const o=new T3.Mesh(SKG[k],mat(m));o.castShadow=!ghost;o.receiveShadow=!ghost;(g==='s'?G.s:g==='f'?G.f:g==='d'?dc:root).add(o)}
+    const sw=SK.sw=new T3.Group();sw.position.copy(SKW);root.add(sw);const wh=SK.wh=new T3.Group();wh.scale.set(1.45,.85,.85);sw.add(wh);for(const m of G.wf.children){const o=new T3.Mesh(m.geometry,m.material);o.castShadow=m.castShadow;o.receiveShadow=m.receiveShadow;wh.add(o)}SK.dc=dc;sw.add(dc);
+    const add=(p,g,m)=>{const o=new T3.Mesh(g,mat(m));o.castShadow=!ghost;o.receiveShadow=!ghost;o.matrixAutoUpdate=false;p.add(o);return o};SK.sa=[add(root,SKG.rod,'steel'),add(root,SKG.rod,'steel')];SK.sd=[add(root,SKG.rodT,'chrome'),add(root,SKG.damp,'black'),add(root,SKG.coil,'spring')]}
   const frame=(m,a,b,xr)=>{const y=b.clone().sub(a).normalize(),z=new T3.Vector3().crossVectors(xr,y).normalize(),x=new T3.Vector3().crossVectors(y,z);return m.makeBasis(x,y,z).setPosition(a)};
   const mid=(a,b,l1,l2,pole)=>{const d=b.clone().sub(a),L=d.length(),D=Math.min(L,l1+l2-.001);d.divideScalar(L);const t=(l1*l1-l2*l2+D*D)/(2*D),h=Math.sqrt(Math.max(0,l1*l1-t*t)),o=pole.clone().addScaledVector(d,-pole.dot(d)).normalize();return a.clone().addScaledVector(d,t).addScaledVector(o,h)};
   const BI={};MODEL.bones.forEach((b,i)=>BI[b]=i);const XX=V3(1,0,0),KP={L:V3(.35,.2,1),R:V3(-.35,.2,1)},EP={L:V3(1,.35,-.45),R:V3(-1,.35,-.45)},KD={L:V3(.30,.2,1),R:V3(-.30,.2,1)},ED={L:V3(1,.34,-.62),R:V3(-1,.34,-.62)};
@@ -657,19 +743,68 @@ function makeBike(ghost){
       const sh=JT['s'+n].clone().sub(JT.ch).applyQuaternion(Q).add(ch),w=rot(JT['w'+n],STP,sq),gp=rot(JT['g'+n],STP,sq);const ep=(inv?EP:ED)[n].clone();if(!inv){const o_=clamp(sg*s.L,-.8,.8);ep.y+=(s.eu||0)+(o_>0?o_*.95:o_*.35);ep.z+=Math.max(0,o_)*.25}const el=mid(sh,w,.30,.27,ep.clone().applyQuaternion(Q)),ex=new T3.Vector3().crossVectors(w.clone().sub(sh),ep.clone().applyQuaternion(inv?new T3.Quaternion():Q)).normalize();set('ua'+n,frame(M4,sh,el,ex));set('fa'+n,frame(M4,el,w,ex));set('hn'+n,frame(M4,w,gp,XX.clone().applyQuaternion(sq)))}
     root.userData.hd=hd}
   const REST={hx:0,hy:0,hz:0,tp:0,ty:0,tl:0,hp:0,hyaw:0,hl:0,st:0,oL:0,oR:0,L:0};solve(REST,true);
+  /* KORVIMEES: sama keha teise luustikuga, asendid all (SP). */
+  let pas=null;if(side){const g2=add('p',root),b2=MODEL.bones.map(()=>{const b=new T3.Bone();b.matrixAutoUpdate=false;g2.add(b);return b}),s2=new T3.Skeleton(b2,sk.boneInverses.map(m=>m.clone()));MODEL.parts.forEach((p,i)=>{if(p.g!=='r'||ghost&&!/^(pants|jersey|boot|helm|peak|glove)$/.test(p.m))return;const o=new T3.SkinnedMesh(GEO[i],mat(p.m,p.m==='jersey'));o.bind(s2,new T3.Matrix4());o.frustumCulled=false;o.castShadow=!ghost&&/^(pants|jersey|boot|helm|peak|glove)$/.test(p.m);o.receiveShadow=!ghost;g2.add(o)});pas={g:g2,b:b2}}
+  const HD={n:0,v:new T3.Vector3()},sub=new T3.Vector3(),sgd=(a,b,c,d)=>{const u=b.clone().sub(a),v=d.clone().sub(c),w=a.clone().sub(c),A=u.dot(u)+1e-9,B=u.dot(v),C=v.dot(v)+1e-9,E_=u.dot(w),F=v.dot(w);let p=clamp((B*F-C*E_)/(A*C-B*B+1e-9),0,1);const q=clamp((B*p+F)/C,0,1);p=clamp((B*q-E_)/A,0,1);return w.addScaledVector(u,p).addScaledVector(v,-q).length()},bp=n=>V3(0,0,0).setFromMatrixPosition(bones[BI[n]].matrix);
+  function solveP(s){const hip=s.hip.clone(),hands=[['L',s.gL,s.yL,s.nL],['R',s.gR,s.yR,s.nR]],feet={L:s.fL,R:s.fR};let ch,nk,hq=new T3.Quaternion();Q.setFromEuler(E.set(s.tp,s.ty,s.tl,'YXZ'));E.order='XYZ';hq.setFromEuler(E.set(s.tp*.45,s.py,s.tl*s.pk,'YXZ'));E.order='XYZ';const wr={},dp=bp('pel'),dc=bp('uaL').add(bp('uaR')).multiplyScalar(.5),dh=bp('hed'),dn=dh.clone().sub(dc).normalize();dh.addScaledVector(dn,.11);dp.lerp(dc,.05);
+    // keha tuleb nii palju järele, et käed ja jalad ulatuksid
+    for(let it=0;it<8;it++){ch=JT.ch.clone().sub(JT.hip).applyQuaternion(Q).add(hip);for(const[n,g,y]of hands){const w=wr[n]=g.clone().addScaledVector(y,-.063),sh=JT['s'+n].clone().sub(JT.ch).applyQuaternion(Q).add(ch);sub.copy(w).sub(sh);const d=sub.length()-.560;if(d>0){hip.addScaledVector(sub.normalize(),d*.8);ch.addScaledVector(sub,d*.8)}}
+      for(const n of['L','R']){const h=JT['h'+n].clone().sub(JT.hip).applyQuaternion(hq).add(hip);sub.copy(feet[n]).sub(h);const d=sub.length()-.845;if(d>0)hip.addScaledVector(sub.normalize(),d*.9)}
+      /* kehad ei lähe üksteisest läbi: selg, vaagen ja kiiver hoiavad sõitjast vahe, korvimees nihkub tahapoole */
+      ch=JT.ch.clone().sub(JT.hip).applyQuaternion(Q).add(hip);const hc=JT.hd.clone().sub(JT.hip).applyQuaternion(Q).add(hip),sl=JT.sL.clone().sub(JT.hip).applyQuaternion(Q).add(hip),sr=JT.sR.clone().sub(JT.hip).applyQuaternion(Q).add(hip),o=Math.max(0,.285-sgd(hip,ch,dp,dc),.300-sgd(hc,hc,dp,dc),.330-sgd(hc,hc,dh,dh),.300-sgd(ch,hc,dc,dh),.235-sgd(sl,sr,dp,dc));if(o>0){hip.z-=o*1.05;hip.x-=o*.12*Math.sign(dp.x-hip.x+.001)}
+      /* istmik libiseb üle porilaua ja üle sadula: kõrgus on pidev funktsioon asukohast, et liikumine kuskil ei seisaks ega hüppaks */
+      {const dz=hip.z-SKW.z,f=.10+(SKW.y+Math.sqrt(Math.max(.001,.2275-dz*dz))-.10)*sst(-1.42,-1.09,hip.x)*(1-sst(-.92,-.70,hip.x)),m=1.065-1.0*sst(.12,.48,Math.abs(hip.x));for(const l of[f,m]){const d=(l-hip.y)/.045;if(d>-6)hip.y+=.045*(d>20?d:Math.log(1+Math.exp(d)))}}}
+    for(const n of['L','R']){const h=JT['h'+n].clone().sub(JT.hip).applyQuaternion(hq).add(hip);sub.copy(feet[n]).sub(h);const d=sub.length()-.852;if(d>0)feet[n].addScaledVector(sub.normalize(),-d)}
+    /* paranduste ajaline silumine: ükski piirang ei anna ühe kaadriga nähtavat jõnksu */
+    sub.copy(hip).sub(s.hip);if(HD.n){if(s.dt>0)HD.v.lerp(sub,1-Math.exp(-20*s.dt))}else{HD.n=1;HD.v.copy(sub)}hip.copy(s.hip).add(HD.v);
+    for(const[n,g,y]of hands){const w=g.clone().addScaledVector(y,-.063),sh=JT['s'+n].clone().sub(JT.hip).applyQuaternion(Q).add(hip);sub.copy(w).sub(sh);const d=sub.length()-.566;if(d>0){g.addScaledVector(sub.normalize(),-d);w.addScaledVector(sub,-d)}wr[n]=w}
+    ch=JT.ch.clone().sub(JT.hip).applyQuaternion(Q).add(hip);nk=JT.nk.clone().sub(JT.hip).applyQuaternion(Q).add(hip);const set=(b,m)=>pas.b[BI[b]].matrix.copy(m);
+    set('pel',M4.makeRotationFromQuaternion(hq).setPosition(hip));set('tor',frame(M4,hip,ch,XX.clone().applyQuaternion(Q)));const hQ=new T3.Quaternion().slerp(Q,.6),hd=nk.clone().add(JT.hd.clone().sub(JT.nk).applyQuaternion(hQ));tq.setFromEuler(E.set(s.hp,s.hy,s.hl,'YXZ'));E.order='XYZ';set('hed',M4.makeRotationFromQuaternion(tq).setPosition(hd));
+    for(const[n,g,y,nn]of hands){const sg=n==='L'?1:-1,h=JT['h'+n].clone().sub(JT.hip).applyQuaternion(hq).add(hip),an=feet[n],ya=n==='L'?s.aL:s.aR,to=an.clone().add(V3(Math.sin(ya)*.17,-.075,Math.cos(ya)*.17)),pl=(n==='L'?s.kL:s.kR),k=mid(h,an,.435,.425,pl),px=new T3.Vector3().crossVectors(an.clone().sub(h),pl).normalize().negate();set('th'+n,frame(M4,h,k,px));set('sh'+n,frame(M4,k,an,px));set('ft'+n,frame(M4,an,to,V3(Math.cos(ya),0,-Math.sin(ya))));
+      const sh=JT['s'+n].clone().sub(JT.ch).applyQuaternion(Q).add(ch),w=wr[n],ep=(n==='L'?s.eL:s.eR),el=mid(sh,w,.30,.27,ep),ex=new T3.Vector3().crossVectors(w.clone().sub(sh),ep).normalize();set('ua'+n,frame(M4,sh,el,ex));set('fa'+n,frame(M4,el,w,ex));set('hn'+n,frame(M4,w,g,new T3.Vector3().crossVectors(y,nn).normalize()))}}
+  /* Asendid (kasutaja kirjeldus ja kaks võistlusvideot; t = pööre, + paremale ehk korvi poole):
+     S sirge – püsti korvis, ülakeha ettepoole, mõlemad käed kaarel; gaasiga kummardub rohkem.
+     L vasakkurv – istub küljega üle sadula sõitja taga, jalad korvis, nägu sõidusuunas, parem käsi kaarel, vasak ümber sõitja.
+     R paremkurv – kummardub ette korvi välisnurka, parem jalg nurgas, parem põlv kõverdatud ja korvist väljas, parem käsi kaare välimises nurgas, vasak sirgelt kaare ülemisel otsal tagaratta kõrval, vasak jalg korvis.
+     J hüpe – püsti, põlved pehmed.
+     X paremkurv lõpuni – istmik madalal külgratta kõrval väljas, selg püsti, vasak käsi ja jalg sirged; Y vasakkurv lõpuni – istmik üle sadula tsikli vasakul küljel, keha tahapoole kaldus. */
+  const v3=(...a)=>V3(...a),SP={
+      S:{hip:v3(-.52,1.125,-.90),tp:-.14,ty:.05,tl:0,gL:v3(-.340,1.235,-.435),yL:v3(-.1,-.10,1),nL:v3(.55,-.8,.1),gR:v3(-.70,1.085,-.468),yR:v3(.10,-.25,1),nR:v3(-.25,-1,-.1),fL:v3(-.36,.372,-.70),fR:v3(-.565,.372,-.88),aL:.10,aR:-.15,kL:v3(.12,.1,1),kR:v3(-.25,.1,1),eL:v3(.10,-.35,-.95),eR:v3(-1,.15,-.5),hp:.05,hy:0,hl:0,py:.05,pk:.45},
+      R:{hip:v3(-1.17,.810,-.58),tp:-.16,ty:.24,tl:.16,gL:v3(-.50,1.245,-.470),yL:v3(.90,.15,.10),nL:v3(.1,-1,.1),gR:v3(-.905,.860,-.425),yR:v3(.60,-.35,.60),nR:v3(.35,-.9,0),fL:v3(-.40,.372,-.46),fR:v3(-.960,.375,-.225),aL:.60,aR:-.22,kL:v3(.05,1,.45),kR:v3(-.55,.9,.60),eL:v3(-.1,-.5,-1),eR:v3(-1,-.35,-.3),hp:.03,hy:.06,hl:.08,py:.10,pk:.45},
+      L:{hip:v3(.12,1.120,-.92),tp:-.46,ty:-.40,tl:-.32,gL:v3(.200,1.200,-.265),yL:v3(-.30,-.15,1),nL:v3(-1,0,-.3),gR:v3(-.44,1.268,-.464),yR:v3(-.70,-.05,.70),nR:v3(-.2,-1,0),fL:v3(-.41,.665,-.74),fR:v3(-.44,.645,-.98),aL:-.95,aR:-1.20,kL:v3(-.50,1,.20),kR:v3(-.50,1,-.05),eL:v3(.9,-.3,-.6),eR:v3(-.5,-.7,-.5),hp:.03,hy:.02,hl:-.14,py:-.95,pk:.8},
+      J:{hip:v3(-.52,1.00,-.98),tp:.16,ty:.05,tl:0,gL:v3(-.340,1.235,-.435),yL:v3(-.1,-.10,1),nL:v3(.55,-.8,.1),gR:v3(-.70,1.085,-.468),yR:v3(.10,-.25,1),nR:v3(-.25,-1,-.1),fL:v3(-.36,.372,-.70),fR:v3(-.565,.372,-.88),aL:.10,aR:-.15,kL:v3(.15,.2,1),kR:v3(-.3,.2,1),eL:v3(.10,-.30,-.95),eR:v3(-1,.25,-.4),hp:.05,hy:0,hl:0,py:.05,pk:.45},
+      X:{hip:v3(-1.35,.630,-.42),tp:-.24,ty:.46,tl:.05,gL:v3(-.57,1.207,-.467),yL:v3(.92,.10,.10),nL:v3(.2,-1,.1),gR:v3(-.900,.744,-.300),yR:v3(.65,-.45,.55),nR:v3(.35,-.9,0),fL:v3(-.53,.372,-.42),fR:v3(-.960,.375,-.225),aL:.80,aR:-.22,kL:v3(0,.95,.45),kR:v3(-.55,.8,.75),eL:v3(-.1,-.5,-1),eR:v3(-1,-.55,-.2),hp:.02,hy:.06,hl:.10,py:.20,pk:.45},
+      Y:{hip:v3(.31,1.100,-.92),tp:-.42,ty:-.28,tl:-.62,gL:v3(.215,1.170,-.265),yL:v3(-.30,-.15,1),nL:v3(-1,0,-.3),gR:v3(-.36,1.274,-.454),yR:v3(-.80,0,.60),nR:v3(-.1,-1,0),fL:v3(-.30,.675,-.74),fR:v3(-.33,.660,-.98),aL:-1.05,aR:-1.30,kL:v3(-.50,1,.15),kR:v3(-.50,1,-.05),eL:v3(.9,-.3,-.6),eR:v3(-.5,-.3,-.8),hp:.02,hy:.02,hl:-.30,py:-.95,pk:.8}};
+  for(const k in SP)for(const q in SP[k])if(/^[yn]/.test(q))SP[k][q].normalize();
+  /* Käed liiguvad mööda korvi kaart, mitte otse läbi õhu: iga asendi haardekoht on koht kaarel (u). */
+  const KP_=[[-.868,.735,-.15],[-.905,.745,-.34],[-.905,.875,-.43],[-.54,1.235,-.47],[-.355,1.275,-.45],[-.325,1.15,-.405],[-.300,.86,-.27]].map(a=>V3(...a)),KL=[];KP_.forEach((q,i)=>{if(!i)return;const p=KP_[i-1],n=16;for(let j=0;j<n;j++)KL.push(p.clone().lerp(q,j/n))});KL.push(KP_[KP_.length-1]);for(let t=0;t<14;t++)for(let i=1;i<KL.length-1;i++)KL[i].lerp(KL[i-1].clone().add(KL[i+1]).multiplyScalar(.5),.5);
+  const KS=[0];for(let i=1;i<KL.length;i++)KS.push(KS[i-1]+KL[i].distanceTo(KL[i-1]));const kaar=u=>{let i=1;while(i<KL.length-1&&KS[i]<u)i++;return KL[i-1].clone().lerp(KL[i],clamp((u-KS[i-1])/(KS[i]-KS[i-1]),0,1))},uOf=v=>{let b=9,u=0;KL.forEach((p,i)=>{const d=p.distanceTo(v);if(d<b)b=d,u=KS[i]});return u};
+  for(const k in SP){SP[k].uR=uOf(SP[k].gR);SP[k].uL=k==='L'||k==='Y'?uOf(SP.S.gL):uOf(SP[k].gL)}
+  const PW={S:1,R:0,L:0,J:0,X:0,Y:0,vy:0,dy:0,g:0,b:0},PV={R:0,L:0,J:0,X:0,Y:0},FS={on:0,t:0},HS={on:0,t:0},wsum=(L,q,out)=>{let n=0;for(const k of L)n+=PW[k];const o=out.set(0,0,0);if(n<.02)return o.copy(SP[L[0]][q]);for(const k of L)o.addScaledVector(SP[k][q],PW[k]/n);return o};
+  function posePas(b,dt){const k=c=>1-Math.exp(-c*dt),t=b.turn||0,air=b.air&&(b.airT||0)>.08,tt=Math.abs(t),ot=t>0?PW.L+PW.Y:PW.R+PW.X,tg_=clamp((.34-ot)/.22,0,1),wX=sst(.20,.46,tt)*(air?.55:1)*tg_,wA=clamp((tt-.05)/.22,0,1)*tg_,wR=t>0?wA-wX:0,wL=t<0?wA-wX:0,wY=t<0?wX:0,wJ=air||D.up>0?1-wA:0,w_=air?7.5:5.6,sp=(q,v)=>{for(let i=0,h=dt/4;i<4;i++){PV[q]+=((v-PW[q])*w_*w_-PV[q]*2*w_)*h;PW[q]+=PV[q]*h}PW[q]=clamp(PW[q],0,1)};sp('R',wR);sp('L',wL);sp('X',t>0?wX:0);sp('Y',t<0?wX:0);sp('J',wJ);{const u=PW.R+PW.L+PW.J+PW.X+PW.Y;if(u>1)for(const q in PV)PW[q]/=u;PW.S=Math.max(0,1-u)}PW.g+=((b.gas||0)-PW.g)*k(3.5);PW.b+=((b.br||0)-PW.b)*k(4);
+    // vedrutav keha: löögil vajub, lennul tõuseb
+    if(dt>0)for(let i=0,h=dt/4;i<4;i++){PW.vy+=(-PW.dy*90-PW.vy*14-clamp(b.ay||0,-24,60)*.38)*h;PW.dy=clamp(PW.dy+PW.vy*h,-.13,.10)}
+    const s={};for(const q in SP.S){const a=SP.S[q];if(a.isVector3){const v=V3(0,0,0);for(const n of'SRLJXY')v.addScaledVector(SP[n][q],PW[n]);if(/^[ynke]/.test(q))v.normalize();s[q]=v}else{let v=0;for(const n of'SRLJXY')v+=SP[n][q]*PW[n];s[q]=v}}
+    /* parem jalg astub kurvis üle korvi toru välisnurka: jalg läheb ENNE keha, tagasi tuleb keha enne jalga */
+    {if(t>0&&wR+wX>.5)FS.on=1;else if(PW.R+PW.X<.40)FS.on=0;if(dt>0)FS.t=clamp(FS.t+dt*(FS.on?1/.50:-1/.52),0,1);const e=sst(0,1,FS.t);let n=0,a=0;for(const q of'SLJY'){a+=SP[q].aR*PW[q];n+=PW[q]}a=n>.02?a/n:SP.S.aR;{ /* tee: korvi põrandalt kaare tagant üle raami toru, siis ette ja alla nurka */ const q=wsum('SLJY','fR',V3(0,0,0)),c=[q,V3(-.86,.80,-.64),V3(-1.03,.72,-.42),SP.X.fR],x=e*3,i=Math.min(2,Math.floor(x)),f=x-i,a_=c[Math.max(0,i-1)],b_=c[i],d_=c[i+1],e_=c[Math.min(3,i+2)];const h=(k)=>.5*(2*b_[k]+(d_[k]-a_[k])*f+(2*a_[k]-5*b_[k]+4*d_[k]-e_[k])*f*f+(3*b_[k]-a_[k]-3*d_[k]+e_[k])*f*f*f);s.fR.set(h('x'),h('y'),h('z'))}s.aR=lerp(a,SP.X.aR,e);wsum('SLJY','kR',s.kR).lerp(wsum('XR','kR',V3(0,0,0)),e);s.kR.addScaledVector(V3(-1.5,.1,-.9),Math.sin(Math.PI*e));s.kR.normalize()}
+    /* parem käsi libiseb mööda kaart; vasak samuti, tsikli poole kurvis viib ta käe sõitja selja tagant ümber piha */
+    s.gR.copy(kaar(s.uR));{if(t<0&&wL+wY>.5)HS.on=1;else if(PW.L+PW.Y<.66)HS.on=0;if(dt>0)HS.t=clamp(HS.t+dt*(HS.on?1:-1)/.46,0,1);const e=sst(0,1,HS.t),p=bp('pel'),c=bp('uaL').add(bp('uaR')).multiplyScalar(.5),x=bp('uaL').sub(bp('uaR')).normalize(),v=V3(0,0,0);s.gL.copy(kaar(s.uL)).lerp(p.lerp(c,.24).addScaledVector(x,.225).add(V3(0,0,.07)),e);s.gL.z-=.21*Math.sin(Math.PI*e);for(const q of['yL','nL','eL'])s[q].copy(wsum('SRJX',q,v)).lerp(wsum('LY',q,V3(0,0,0)),e).normalize()}s.hip.y+=PW.dy*(1-.6*(PW.L+PW.Y));s.hip.z+=PW.g*-.04*PW.S+PW.b*.07*(1-PW.X);s.tp+=PW.g*.20*PW.S;s.tp-=PW.dy*.8;s.tp+=PW.b*-.10*(1-PW.X);s.hl-=(b.lean||0)*.8;s.hp+=clamp(b.pitch||0,-.6,.6)*.5;s.dt=dt;solveP(s)}
+  const st_=(o,a,b)=>{const L=b.distanceTo(a);frame(o.matrix,a,b,XX);o.matrix.scale(sub.set(1,L,1));o.matrixWorldNeedsUpdate=true};
+  function poseSide(b,dt){ // hoobkahvel, külgratta kiik ja vedrud
+    const y=clamp(b.ws||0,-.12,.12);SK.sw.position.y=SKW.y+y;SK.wh.rotation.x=SK.dc.rotation.x=(b.spin||0)*1.17;const ax=SKW.clone();ax.x+=.085;ax.y+=y;const pv=V3(-.87,.29,-.30);st_(SK.sa[0],pv,ax);const bx=ax.clone();bx.x=SKW.x+.02;st_(SK.sa[1],V3(-.86,.262,-.68),bx);const lo=pv.clone().lerp(ax,.8);lo.x=-.905;const up=V3(-.893,.62,-.58);st_(SK.sd[0],lo,up);st_(SK.sd[1],up,up.clone().lerp(lo,.5));st_(SK.sd[2],lo,up);posePas(b,dt)}
   // ülakeha dünaamika
   const D={hy:.12,vy:0,hz:-.12,hx:0,tp:.2,tl:0,ty:0,out:0,hp:0,st:0,seat:0,pl:0,ph:0,ax:0,vf:0,lk:0,br:0,md:1,mt:0,up:0,fs:0,fd:0,sd:1};
   /* Asendid (nihked istumisasendist):
      seistes – puusad taga sadula kohal, selg sirge ~35°, pea lenksu kohal, põlved varvaste taga vastu ratast, küünarnukid üleval;
      pidurdades – puusad taha ja alla; kurvis – istub ette paagi juurde, ratas kaldub rohkem kui keha, sisemine jalg ette ja välja;
      whipis – ratas läheb jalge alt külili, ülakeha ja pea jäävad sõidusuunda. */
-  function pose(b,dt){const k=(c)=>1-Math.exp(-c*dt),air=b.air,L=b.lean,W=b.wh||0,gs=b.gas||0,br=b.br||0;
+  function pose(b0,dt){let b=b0;if(side)b={...b,lean:-clamp(b.turn||0,-.8,.8)*.62,side:1};const k=(c)=>1-Math.exp(-c*dt),air=b.air,L=b.lean,W=b.wh||0,gs=b.gas||0,br=b.br||0;
     /* ASEND (D.md): 1 = sirgel istub, puusad natuke tagapool; 2 = aeglane kurv: ette paagi juurde ja sisemine jalg ette välja;
        3 = kiire kurv: sõiduasend jalgadel, jalg jääb peale; 0 = püsti hüppe nõlval, õhus ja kohe pärast maandumist (või kui keha on nooltega ette viidud). */
     const La=Math.abs(L),v_=b.vf||0;if(!ghost&&dt>0&&b.x!==undefined&&!b.grd){const fx=Math.sin(b.a),fz=Math.cos(b.a),d=clamp(v_*.42,2.2,6.5),h=q=>ground(b.x+fx*q,b.z+fz*q,b.y+.5),sl=(h(d+1.3)-h(d))/1.3;D.fs+=((b.fc||0)-D.fs)*k(1.2);
       if(v_>5&&(sl-D.fs>.17||(b.fc||0)-D.fs>.13))D.up=Math.max(D.up,.55);if(air&&(b.airT||0)>.10)D.up=.42}D.up-=dt;
-    const cr=La>(D.md>1?.22:.32),fast=v_>(D.md===3?10.4:11.4);{const go=!ghost&&!air&&v_<(D.fd>.5?1.5:.7)&&!(b.wt>0);if(go&&D.fd<.02)D.sd=b.lean>.06?-1:1;D.fd=clamp(D.fd+dt*(go?2.6:-5.5),0,1)}const fd=D.fd*D.fd*(3-2*D.fd);
-    const nm=air||D.up>0&&!cr?0:cr?(fast||D.up>0&&v_>9?3:2):(b.by||0)>.35?0:1;D.mt-=dt;if(nm!==D.md&&(D.mt<=0||nm===0&&air)){D.md=nm;D.mt=.36}D.seat=D.md===2?1:0;const sb_=(b.sit||0)>0&&!air,sit=sb_||D.md===1,seat=D.seat||(sit?1:0),fc_=D.md===3;
+    const cr=La>(D.md>1?.22:.32),fast=v_>(D.md===3?10.4:11.4);{const go=!ghost&&!side&&!air&&v_<(D.fd>.5?1.5:.7)&&!(b.wt>0);if(go&&D.fd<.02)D.sd=b.lean>.06?-1:1;D.fd=clamp(D.fd+dt*(go?2.6:-5.5),0,1)}const fd=D.fd*D.fd*(3-2*D.fd);
+    const nm=air||D.up>0&&!cr?0:side?1:cr?(fast||D.up>0&&v_>9?3:2):(b.by||0)>.35?0:1;D.mt-=dt;if(nm!==D.md&&(D.mt<=0||nm===0&&air)){D.md=nm;D.mt=.36}D.seat=D.md===2?1:0;const sb_=(b.sit||0)>0&&!air,sit=sb_||D.md===1,seat=D.seat||(sit?1:0),fc_=D.md===3;
     if(!ghost)U.wind.value+=(clamp((b.vf||0)/17,0,1.15)-U.wind.value)*(dt>0?k(3):0);
     const X=b.bx||0,Yb=b.by||0,pt=b.pitch||0;
     /* Rahulik ülakeha: ratas käib keha all üles-alla, keha tuleb kaasa aeglaselt. ph = nina kiire liikumine, mille käed ja jalad ära võtavad. */
@@ -679,15 +814,15 @@ function makeBike(ghost){
     D.tp+=((sb_?.02:sit?.045-fd*.09+Math.max(0,ga)*.10-Math.max(0,-ga)*.07+D.ph*.5:seat?-.17+gs*.05:.20+gs*.07+Math.max(0,ga)*.13-br*.05-Math.max(0,-ga)*.10-(air?.05:0))+Math.max(0,.10-D.hy)*(seat?0:.85)+D.ph*.75+Math.sin(D.br*1.9)*.010+Yb*(b.wt>.05?.42:.17)-D.tp)*k(8);D.tl+=(-L*(seat?.46:fc_?.42:.35)+D.sd*fd*.10-W*.78+X*.34-D.tl)*k(9);D.ty+=(W*.30-(seat?(b.steer||0)*.10:0)-D.ty)*k(9);
     D.out+=((D.seat?Math.sign(L)*clamp((Math.abs(L)-.24)*4,0,1):0)-D.out)*k(10);D.hp+=(clamp(pt,-.9,1.1)*(b.wt>.05?.92:.72)+.06+(air?.07:0)-D.hp)*k(10);D.lk+=(clamp((b.steer||0)*(air?0:-.40)-L*(air?0:.22)*Math.sign(1),-.62,.62)-D.lk)*k(6);D.st+=((air?clamp((b.wy||0)*.85,-.68,.68):(b.steer||0)*-.28*(1-clamp(b.vf/26,0,.6))+(b.vs||0)*.05)-D.st)*k(12);
     G.s.quaternion.setFromAxisAngle(SAX,D.st);G.s.position.copy(STP).sub(STP.clone().applyQuaternion(G.s.quaternion));
-    const sg0=b.sag||.1,xf=(b.xf===undefined?sg0:b.xf)-sg0,xr=(b.xr===undefined?sg0:b.xr)-sg0;G.f.position.copy(FDIR).multiplyScalar(-xf/ -FDIR.y);const an=Math.asin(clamp(xr/.6,-.4,.4));G.w.rotation.x=an;G.w.position.copy(SWP).sub(SWP.clone().applyEuler(G.w.rotation));{const l=SHL.clone().sub(SWP).applyAxisAngle(XX,an*1.7).add(SWP).sub(SHU),q0=SHL.clone().sub(SHU),k_=l.length()/q0.length();G.sp.matrixAutoUpdate=false;const al=Math.atan2(l.z,-l.y)-Math.atan2(q0.z,-q0.y),b0=Math.atan2(q0.z,-q0.y);const M0=new T3.Matrix4().makeTranslation(SHU.x,SHU.y,SHU.z).multiply(new T3.Matrix4().makeRotationX(-(b0+al))).multiply(new T3.Matrix4().makeScale(1,k_,1)).multiply(new T3.Matrix4().makeRotationX(b0)).multiply(new T3.Matrix4().makeTranslation(-SHU.x,-SHU.y,-SHU.z));G.sp.matrix.copy(M0);G.sp.matrixWorldNeedsUpdate=true}G.wr.position.copy(RAX.clone().sub(SWP).applyEuler(G.w.rotation).add(SWP));G.wf.rotation.x=(b.spin||0)*.930;G.wr.rotation.x=b.spinR===undefined?(b.spin||0):b.spinR;
+    const sg0=b.sag||.1,xf=(b.xf===undefined?sg0:b.xf)-sg0,xr=(b.xr===undefined?sg0:b.xr)-sg0;G.f.position.copy(FDIR).multiplyScalar(-xf/ -FDIR.y);const an=Math.asin(clamp(xr/.6,-.4,.4));G.w.rotation.x=an;G.w.position.copy(SWP).sub(SWP.clone().applyEuler(G.w.rotation));{const l=SHL.clone().sub(SWP).applyAxisAngle(XX,an*1.7).add(SWP).sub(SHU),q0=SHL.clone().sub(SHU),k_=l.length()/q0.length();G.sp.matrixAutoUpdate=false;const al=Math.atan2(l.z,-l.y)-Math.atan2(q0.z,-q0.y),b0=Math.atan2(q0.z,-q0.y);const M0=new T3.Matrix4().makeTranslation(SHU.x,SHU.y,SHU.z).multiply(new T3.Matrix4().makeRotationX(-(b0+al))).multiply(new T3.Matrix4().makeScale(1,k_,1)).multiply(new T3.Matrix4().makeRotationX(b0)).multiply(new T3.Matrix4().makeTranslation(-SHU.x,-SHU.y,-SHU.z));G.sp.matrix.copy(M0);G.sp.matrixWorldNeedsUpdate=true}G.wr.position.copy((side?SRX:RAX).clone().sub(SWP).applyEuler(G.w.rotation).add(SWP));G.wf.rotation.x=(b.spin||0)*.930;G.wr.rotation.x=b.spinR===undefined?(b.spin||0):b.spinR;
     let fa,ft;if(fd>0){ // seistes toetab ühe jala varvastega maha: ratas vajub veidi sinna poole, puus libiseb sadulal kõrvale
       root.updateMatrix();const sg=D.sd,ya=root.rotation.y,hw=V3(D.hx+sg*.095,JT.hip.y-.02+D.hy,JT.hip.z+D.hz+.01).applyMatrix4(root.matrix),lx=Math.cos(ya)*sg,lz=-Math.sin(ya)*sg,fx=Math.sin(ya),fz=Math.cos(ya);
       const px=hw.x+lx*.10+fx*.10,pz=hw.z+lz*.10+fz*.10,gy=ground(px,pz,b.y+.5),e=clamp(hw.y-.838-gy-.105,0,.115),q=Math.asin(e/.18);fa=V3(px,gy+.105+e,pz);{const d=fa.clone().sub(hw);if(d.length()>.855)fa.copy(hw).addScaledVector(d,.855/d.length())}
       ft=V3(fa.x+lx*.03+fx*(.17*Math.cos(q)-.075*Math.sin(q)),fa.y-.075*Math.cos(q)-.17*Math.sin(q),fa.z+lz*.03+fz*(.17*Math.cos(q)-.075*Math.sin(q)));const iM=root.matrix.clone().invert();fa.applyMatrix4(iM);ft.applyMatrix4(iM)}
-    solve({fd,sd:D.sd,fa,ft,hx:D.hx,hy:D.hy,hz:D.hz,tp:D.tp,ty:D.ty+D.st*.25,tl:D.tl,hp:D.hp,hyaw:D.lk+(b.wy||W*.6)*.95,hl:-L*.62-W*.92+D.sd*fd*.15,W:air?W:0,st:D.st,oL:clamp(-D.out,0,1),oR:clamp(D.out,0,1),L,eu:D.md===1?.02:clamp((.12-D.hy)*2.2,-.10,.45)+Math.max(0,ga)*.10},false)}
-  root.rotation.order='YXZ';sc.add(root);return{root,rider,pose,D,head:{getWorldPosition:v=>v.copy(root.userData.hd).add(rider.position).applyMatrix4(root.matrixWorld)},fp:v=>{U.fp.value=v?1:0;if(fpOn!==v){fpOn=v;fpHide.forEach(o=>{o.userData.m=o.userData.m||o.material;o.material=v?INVIS:o.userData.m})}}};
+    solve({fd,sd:D.sd,fa,ft,hx:D.hx,hy:D.hy,hz:D.hz,tp:D.tp,ty:D.ty+D.st*.25,tl:D.tl,hp:D.hp,hyaw:D.lk+(b.wy||W*.6)*.95,hl:-L*.62-W*.92+D.sd*fd*.15,W:air?W:0,st:D.st,oL:clamp(-D.out,0,1),oR:clamp(D.out,0,1),L,eu:D.md===1?.02:clamp((.12-D.hy)*2.2,-.10,.45)+Math.max(0,ga)*.10},false);if(side)poseSide(b0,dt)}
+  root.rotation.order='YXZ';sc.add(root);return{root,rider,pose,D,pas:side?G.p:null,head:{getWorldPosition:v=>v.copy(root.userData.hd).add(rider.position).applyMatrix4(root.matrixWorld)},fp:v=>{U.fp.value=v?1:0;if(fpOn!==v){fpOn=v;fpHide.forEach(o=>{o.userData.m=o.userData.m||o.material;o.material=v?INVIS:o.userData.m})}}};
 }
-const bike=makeBike(false),ghost=makeBike(true);ghost.root.visible=false;ghost.pose({steer:0,air:0,lean:0,pitch:0,vf:9},.016);
+const BIKES=[makeBike(false),makeBike(false,true)],GHOSTS=[makeBike(true),makeBike(true,true)];let bike=BIKES[0],ghost=GHOSTS[0];BIKES[1].root.visible=GHOSTS[1].root.visible=ghost.root.visible=false;ghost.pose({steer:0,air:0,lean:0,pitch:0,vf:9},.016);
 /* ============ TOLM JA MULD ============ */
 const DN=touch?60:150,dust=[];{const t=canvas(128,128,(g,w)=>{for(let i=0;i<46;i++){const a=rnd()*6.28,d=rnd()*rnd()*40,x=64+Math.cos(a)*d,y=64+Math.sin(a)*d,r=10+rnd()*20,q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,'rgba(255,255,255,.13)');q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.fillRect(0,0,w,w)}});
   for(let i=0;i<DN;i++){const s=new T3.Sprite(new T3.SpriteMaterial({map:t,color:i%3?0x93734f:0x745638,transparent:true,depthWrite:false,opacity:0,rotation:rnd()*6}));s.visible=false;sc.add(s);dust.push({s,l:0,v:new T3.Vector3()})}}
@@ -801,27 +936,30 @@ const TUNE={...TUNE_DEFAULTS};{const s=store.get('jarve-tune2')||{};for(const k 
 const tuned=()=>Object.keys(TUNE).some(k=>TUNE[k]!==TUNE_DEFAULTS[k]);
 const SAG=()=>TUNE.GRAVITY/TUNE.SUSPENSION_STIFFNESS; // vedru vajumine seistes; hoiab ratta kõrguse iga jäikusega samana
 let CN0=5,mode='menu',cnt=0,lapT=0,lapOn=false,best=null,bestG=null,rec=[],msgT=0,camMode=0,crashT=0,awayT=0,wrongT=0,laps=0,shake=0;
-const key=()=>'jarve14-best-'+(rev?'r':'n');
+/* Sõiduk: 0 = krossikas, 1 = külgvanker (oma parim aeg ja vari). Külgvankri erinevused on step() sees tingimusega SC; krossika füüsika on puutumata. */
+let VEH=store.get('jarve-veh')===1?1:0,VHW=.735,VWB=1.47,VGF=1.08; // VHW = pool rattavahet, VGF = esirehvi serv keskmest
+const key=()=>'jarve14-best-'+(VEH?'sk-':'')+(rev?'r':'n');
+function setVeh(v){VEH=v;VHW=v?.82:.735;VWB=v?1.64:1.47;VGF=v?1.165:1.08;store.set('jarve-veh',v);BIKES.forEach((b,i)=>b.root.visible=i===v);GHOSTS.forEach(g=>g.root.visible=false);bike=BIKES[v];ghost=GHOSTS[v];loadBest()}
 function loadBest(){const b=store.get(key());best=b&&b.t||null;bestG=b&&b.g||null;$('best').textContent=best?'Parim '+fmt(best):''}
 const fmt=t=>{const m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(2)};
 function say(t,sm,d=1.6){const m=$('msg');m.textContent=t;if(sm){const e=document.createElement('small');e.textContent=sm;m.append(e)}msgT=d}
-function place(i){const sv_=$('sv');if(sv_)sv_.hidden=true;i=(i+TR.N*2)%TR.N;while(TR.S[i].deck||Math.abs(TR.off(i,TR.over))<8)i=(i+TR.N-1)%TR.N;const q=TR.S[i];Object.assign(B,{i,x:q.x,z:q.z,a:Math.atan2(q.tx,q.tz),vf:0,vs:0,vy:0,pitch:0,pv:0,lean:0,lv:0,steer:0,air:false,xf:SAG(),xr:SAG(),gf:undefined,gr:undefined,spin:0,spinR:0,wh:0,wv:0,wpk:0,wht:0,wc:0,wy:0,scr:0,ab:0,fc:0,bx:0,by:0,pre:0,pop:0,popv:0,cl:0,bst:0,bsc:0,gp:0,fm:0,fmT:0,rmp:0,bo:0,boT:0,sit:0,sb:0,wt:0,wd:0,st:false,sv:null,wpx:undefined,lat:0,airT:0,ay:0,gas:0,br:0,yaw:0,wsp:0});
-  const s=Math.sin(B.a)*.735,c=Math.cos(B.a)*.735,f=ground(B.x+s,B.z+c,q.h+.5),r=ground(B.x-s,B.z-c,q.h+.5);B.y=(f+r)/2;B.pitch=Math.atan2(f-r,1.47);bike.rider.position.set(0,0,0);bike.rider.rotation.set(0,0,0);crashT=0;awayT=0}
+function place(i){const sv_=$('sv');if(sv_)sv_.hidden=true;i=(i+TR.N*2)%TR.N;while(TR.S[i].deck||Math.abs(TR.off(i,TR.over))<8)i=(i+TR.N-1)%TR.N;const q=TR.S[i];Object.assign(B,{i,x:q.x,z:q.z,a:Math.atan2(q.tx,q.tz),vf:0,vs:0,vy:0,pitch:0,pv:0,lean:0,lv:0,steer:0,air:false,xf:SAG(),xr:SAG(),gf:undefined,gr:undefined,spin:0,spinR:0,wh:0,wv:0,wpk:0,wht:0,wc:0,wy:0,scr:0,ab:0,fc:0,bx:0,by:0,pre:0,pop:0,popv:0,cl:0,bst:0,bsc:0,gp:0,fm:0,fmT:0,rmp:0,bo:0,boT:0,sit:0,sb:0,wt:0,wd:0,st:false,sv:null,wpx:undefined,lat:0,airT:0,ay:0,gas:0,br:0,yaw:0,wsp:0,turn:0,ws:0,sx:undefined,skA:0,skE:undefined,skP:0,skS:0,skc:0});
+  const s=Math.sin(B.a)*VHW,c=Math.cos(B.a)*VHW,f=ground(B.x+s,B.z+c,q.h+.5),r=ground(B.x-s,B.z-c,q.h+.5);B.y=(f+r)/2;B.pitch=Math.atan2(f-r,VWB);bike.rider.position.set(0,0,0);bike.rider.rotation.set(0,0,0);crashT=0;awayT=0}
 // stardisirgel ei ole ratas veel ringil: B.st = true, kuni jõuab rajale
 const SJ=()=>TR.near([STL[STL.length-1].x,STL[STL.length-1].z]);
-function placeStart(k,u=0){const p=STL[clamp(k,0,STL.length-1)];place(SJ());const s=Math.sin(Math.atan2(p.tx,p.tz)),c=Math.cos(Math.atan2(p.tx,p.tz));B.a=Math.atan2(p.tx,p.tz);B.x=p.x+c*u;B.z=p.z-s*u;const f=ground(B.x+s*.735,B.z+c*.735,B.y+9),r=ground(B.x-s*.735,B.z-c*.735,B.y+9);B.y=(f+r)/2;B.pitch=Math.atan2(f-r,1.47);B.st=true}
+function placeStart(k,u=0){const p=STL[clamp(k,0,STL.length-1)];place(SJ());const s=Math.sin(Math.atan2(p.tx,p.tz)),c=Math.cos(Math.atan2(p.tx,p.tz));B.a=Math.atan2(p.tx,p.tz);B.x=p.x+c*u;B.z=p.z-s*u;const f=ground(B.x+s*VHW,B.z+c*VHW,B.y+9),r=ground(B.x-s*VHW,B.z-c*VHW,B.y+9);B.y=(f+r)/2;B.pitch=Math.atan2(f-r,VWB);B.st=true}
 const respawn=d=>B.st?placeStart(Math.max(nearSt(B.x,B.z)[0]-d,GATE.i-4)):place(B.i-d);
 /* START: puu (GT.k 0 = püsti, 1 = maas). Sidur all = ratas seisab ka täisgaasiga; sidur lahti + gaas = ratas läheb. Liiga vara = esiratas vastu puud, vale start.
    Puu kukub sõitja poole, seega ei saa ta kukkuda, kuni ratas on ees: enne peab tagasi laskma. Telefonis hoiab sidurit mäng ise. */
 const GT={k:0,v:0,t:0,blk:0,rb:0,hit:0,lock:0,fs:false,rel:null,done:false,hint:false},GRUB=.64;
 const GTreset=()=>Object.assign(GT,{k:0,v:0,t:0,blk:0,rb:0,hit:0,lock:0,fs:false,rel:null,done:false,hint:false});
 let hintT=0;function hint(t,d){const h=$('hint');h.textContent=t;h.hidden=false;hintT=d}
-function gateHit(fx,fz){if(GT.k>=.85)return;const[u,q]=gateL(B.x,B.z),gv=q+1.08;if(gv<-.02||gv>.6||Math.abs(u)>GATE.n/2)return;B.x-=fx*(gv+.02);B.z-=fz*(gv+.02);const vi=B.vf;B.vf=0;
+function gateHit(fx,fz){if(GT.k>=.85)return;const[u,q]=gateL(B.x,B.z),gv=q+VGF;if(gv<-.02||gv>.6||Math.abs(u)>GATE.n/2)return;B.x-=fx*(gv+.02);B.z-=fz*(gv+.02);const vi=B.vf;B.vf=0;
   if(vi>.25){GT.lock=.95;GT.rb=.25+.40*vi;GT.hit=Math.min(3,vi);B.pv-=vi*.30;thump=Math.min(1,vi/3.5);if(vi>.8)shake=Math.max(shake,Math.min(.8,vi/4))}
   if(!GT.fs||msgT<=0&&vi>.8){GT.fs=true;say('Vale start!',null,2.2);hint(touch?'Oota, kuni puu kukub':'Hoia sidurit (Shift) ja lase lahti alles siis, kui puu kukub',3.5)}}
-function newRun(){GTreset();hintT=0;$('hint').hidden=true;B.cd=B.lc=0;if(rev)place(TR.fin-24);else{placeStart(GATE.i-3,-.5);const s=Math.sin(B.a),c=Math.cos(B.a);const v=gateL(B.x,B.z)[1]+1.72;B.x-=s*v;B.z-=c*v}lapOn=false;lapT=0;rec=[];CN0=cnt=rev?5:7.2+Math.random()*2.8;loadBest();$('now').textContent=fmt(0);camSnap=true}
+function newRun(){GTreset();hintT=0;$('hint').hidden=true;B.cd=B.lc=0;if(rev)place(TR.fin-24);else{placeStart(GATE.i-3,-.5);const s=Math.sin(B.a),c=Math.cos(B.a);const v=gateL(B.x,B.z)[1]+(VEH?VGF+.64:1.72);B.x-=s*v;B.z-=c*v}lapOn=false;lapT=0;rec=[];CN0=cnt=rev?5:7.2+Math.random()*2.8;loadBest();$('now').textContent=fmt(0);camSnap=true}
 function pilot(){if(B.st&&!B.air){const v=B.vf,k=nearSt(B.x,B.z)[0]+Math.round((3+v*.4)/.5),p=k<STL.length?STL[k]:TR.S[(SJ()+Math.round((k-STL.length+1)*.5/TR.ds))%TR.N],d=wrap(Math.atan2(p.x-B.x,p.z-B.z)-B.a);return{st:clamp(-d*2.6,-1,1),gas:v<13?1:0,br:0}}const v=Math.hypot(B.vf,B.vs),la=Math.round((2.6+v*.36)/TR.ds),q=TR.S[(B.i+la)%TR.N],d=wrap(Math.atan2(q.x-B.x,q.z-B.z)-B.a);let vt=16.5;
-  for(let k=0;k<100;k+=2){const c=Math.abs(TR.S[(B.i+k)%TR.N].k);if(c>.02)vt=Math.min(vt,Math.sqrt(6/c+2*3*k*TR.ds))}
+  for(let k=0;k<100;k+=2){const c=Math.abs(TR.S[(B.i+k)%TR.N].k);if(c>.02)vt=Math.min(vt,Math.sqrt((VEH?4.9:6)/c+2*3*k*TR.ds))}
   if(B.air)return{st:mode==='menu'&&B.i%700>350?(B.i%200>100?1:-1):0,gas:.6,br:0};return{st:clamp(-d*2.6,-1,1),gas:v<vt-.3?1:0,br:v>vt+1?clamp((v-vt)*.4,0,1):0}}
 function crash(){if(crashT)return;crashT=1.9;say('Kukkusid!',null,1.5);shake=1;for(let i=0;i<14;i++)puff(B.x,B.y+.4,B.z,(rnd()-.5)*5,rnd()*2.5,(rnd()-.5)*5,1.4,1.3,.4);for(let i=0;i<30;i++)clod(B.x,B.y+.2,B.z,(rnd()-.5)*7,1+rnd()*4,(rnd()-.5)*7,.012+rnd()*.03)}
 /* Juhtimine nagu MX vs ATV Reflexis: üks käsi juhib ratast, teine sõitja keha.
@@ -839,12 +977,12 @@ function trySave(dir,bad){if(crashT||B.sv)return;if(bad){crash();return}B.sv={di
 function endSave(ok){B.sv=null;$('sv').hidden=true;if(ok){B.vf*=.88;B.wh*=.3;B.wv=0;B.pv*=.3;say('Päästetud!',null,.9)}else crash()}
 const LAND_REB=24; // lisasummutus tagasitulekul pärast maandumist (1/s)
 const DRAG=()=>.5*1.22*.65/TUNE.TOTAL_MASS; // õhutakistus: a = DRAG·v²
-function step(dt,auto){
+function step(dt,auto){const SC=VEH===1;
   const c=auto?pilot():input();if(auto){c.bx=c.st*.8;c.by=0;c.cl=0}
   if(touch&&!auto&&!rev){if(asN--<=0){asN=5;asP=pilot()} // telefonis aitab mäng natuke rajal püsida
     if(!B.air&&!crashT&&!B.sv)c.st=clamp(c.st+asP.st*(AG?.62:.28)*(1-Math.abs(c.st)),-1,1);if(AG){const u=c.br>.1;c.gas=u?0:B.air?.6:asP.gas;if(!u&&cnt<=0)c.br=asP.br*.9}}
   if(cnt>0&&!auto){if(rev)c.gas*=.25;c.st=0;c.br=0;c.bx=c.by=0}let hold=cnt>0&&!auto;
-  if(!auto&&!rev&&B.st&&(GT.k<1||GT.lock>0)){const fx=Math.sin(B.a),fz=Math.cos(B.a),gv=gateL(B.x,B.z)[1]+1.08,up=GT.k===0;
+  if(!auto&&!rev&&B.st&&(GT.k<1||GT.lock>0)){const fx=Math.sin(B.a),fz=Math.cos(B.a),gv=gateL(B.x,B.z)[1]+VGF,up=GT.k===0;
     if(cnt>0){B.cd=1;if(touch)c.cl=c.gas>.2?1:0}
     if(GT.lock>0){GT.lock-=dt;hold=true}
     if(up&&gv<.3){const go=c.gas>.15&&!c.cl&&GT.blk<2.5&&GT.lock<=0;hold=!go;if(!go)GT.rel=null;else if(GT.rel===null)GT.rel=-cnt;
@@ -852,13 +990,13 @@ function step(dt,auto){
       else if(hold&&gv>-GRUB+.004){const m=Math.min(.65*dt,gv+GRUB);B.x-=fx*m;B.z-=fz*m;B.spin-=m/.35;B.spinR-=m/.335}} // jalaga tagasi stardikohale
     if(cnt<=0){GT.t+=dt;if(up&&gv>-.30&&gv<.3){GT.blk+=dt;if(msgT<=0){say('Puu on kinni',null,.5);hint(touch?'Lase gaas lahti':'Võta sidur, ratas peab tagasi veerema',.8)}}else{GT.v+=62*dt;GT.k=Math.min(1,GT.k+GT.v*dt)}}
   }
-  if(!auto&&!rev&&B.st&&B.cd&&!GT.done&&GT.k>0){const gv=gateL(B.x,B.z)[1]+1.08;if(GT.rel===null&&c.gas>.15&&!c.cl)GT.rel=GT.t;if(gv>.35){GT.done=true;if(!GT.fs&&!touch&&GT.rel!==null){say(GT.rel<=.02?'Ideaalne start!':'Reaktsioon '+GT.rel.toFixed(2).replace('.',',')+' s',null,1.8);if(!B.lc)hint('Siduriga (Shift) saad kiiremini minema',3)}}}
+  if(!auto&&!rev&&B.st&&B.cd&&!GT.done&&GT.k>0){const gv=gateL(B.x,B.z)[1]+VGF;if(GT.rel===null&&c.gas>.15&&!c.cl)GT.rel=GT.t;if(gv>.35){GT.done=true;if(!GT.fs&&!touch&&GT.rel!==null){say(GT.rel<=.02?'Ideaalne start!':'Reaktsioon '+GT.rel.toFixed(2).replace('.',',')+' s',null,1.8);if(!B.lc)hint('Siduriga (Shift) saad kiiremini minema',3)}}}
   if(B.sv){const s=B.sv,on=s.dir==='left'?c.bx<-.5||c.st<-.5:s.dir==='right'?c.bx>.5||c.st>.5:s.dir==='up'?c.by>.5||(touch&&c.gas>.5):c.by<-.5||(touch&&c.br>.5);if(!on)s.arm=true;s.t-=dt;s.ph+=dt;if(on&&s.arm)endSave(true);else if(s.t<=0){endSave(false)}else{c.gas=c.br=c.st=0;B.yaw+=Math.sin(s.ph*13)*.9*dt}}
   // ilma keha juhtimata aitab sõitja ise natuke kaasa
   const mx=c.man?c.bx:0;B.bx+=((c.man?c.bx:c.st*.5)-B.bx)*Math.min(1,dt*9);B.by+=(c.by-B.by)*Math.min(1,dt*10);B.clOn=c.cl;
   const fx=Math.sin(B.a),fz=Math.cos(B.a),v=Math.max(0,B.vf);
   if(crashT){B.sv=null;crashT-=dt;B.vf*=Math.exp(-2.4*dt);B.vs*=Math.exp(-3*dt);c.gas=c.br=c.st=0;if(crashT<=0){respawn(6);camSnap=true;return}}
-  B.steer+=(c.st-B.steer)*Math.min(1,dt*(c.st?5.5:8));B.gas+=(c.gas-B.gas)*Math.min(1,dt*14);B.br+=(c.br-B.br)*Math.min(1,dt*12);
+  B.steer+=(c.st-B.steer)*Math.min(1,dt*(c.st?SC?4.4:5.5:8));B.gas+=(c.gas-B.gas)*Math.min(1,dt*14);B.br+=(c.br-B.br)*Math.min(1,dt*12);
   const off=distAt(B.x,B.z)>.7&&!(B.y>DECK-1.1&&onDeck(B.x,B.z));B.offr=off;
   const load=clamp(TUNE.SUSPENSION_STIFFNESS*(B.xf+B.xr)/(2*TUNE.GRAVITY),0,1.5),rear=B.xr>0;let acc=0;
   if(!B.air){
@@ -866,27 +1004,42 @@ function step(dt,auto){
     if(c.cl){B.cl=Math.min(1,B.cl+dt*(B.gas>.3?3.2:.6))}else if(B.cl>0){if(B.gas>.3&&B.cl>.25){B.bst=.50;B.bsc=B.cl;if(B.cd&&B.st&&v<1)B.lc=1}B.cl=0}B.bst-=dt;
     /* Päris jõud. Mootor: a = P·η/(m·v), aga mitte rohkem, kui tagaratas mullas peab. η 0,72 = rehvi libisemine, käiguvahetused ja pöörded väljaspool tippu.
        Takistus: pehme muld, vedrustuses kaduv energia, õhk (CdA 0,65 m²) ja tõusul raskusjõud. */
-    const G=TUNE.GRAVITY,ld=Math.min(1.25,.35+load*.65),B_gr=B.st&&onGrid(B.x-fx*.735,B.z-fz*.735),grip=(B_gr?1.0:.78)*G*ld*(1-B.by*.07),pw=TUNE.ENGINE_POWER*720/TUNE.TOTAL_MASS*(B.bst>0?1+.25*B.bsc:1);
+    const G=TUNE.GRAVITY,ld=Math.min(1.25,.35+load*.65),B_gr=B.st&&onGrid(B.x-fx*VHW,B.z-fz*VHW),grip=(B_gr?1.0:.78)*G*ld*(1-B.by*.07),pw=TUNE.ENGINE_POWER*720/TUNE.TOTAL_MASS*(B.bst>0?1+.25*B.bsc:1);
     acc=rear&&!hold&&!c.cl?(B.cd&&!B.lc&&B.st&&v<5?.62:1)*B.gas*Math.min(pw/Math.max(v,3),grip*(B.bst>0?1.12:1)):0;acc-=B.br*.85*G*(v>.2?1:0)*Math.min(1,load*1.1);
     let a=acc-(v>.1?.14*G:0)*Math.min(1,load)-v*.03-DRAG()*v*v;if(off)a-=Math.min(v,1)*2.2+v*.26;
     const sl=clamp((ground(B.x+fx*.7,B.z+fz*.7,B.y+.3)-ground(B.x-fx*.7,B.z-fz*.7,B.y+.3))/1.4,-1,1);if(!hold)a-=G*sl/Math.sqrt(1+sl*sl);
     B.vf=hold?0:Math.max(0,B.vf+a*dt);
     const rx=-fz,rz=fx,bank=clamp((ground(B.x-rx*.6,B.z-rz*.6,B.y+.3)-ground(B.x+rx*.6,B.z+rz*.6,B.y+.3))/1.2,-.8,.8);
     { // whipi hoog võetakse nõlval: hoitud pööre kallutab ratta serval külili, mitte ei keera rajalt välja
-      const wi=clamp(c.st+mx*.45,-1,1);if(B.fc>.09&&v>6)B.wc+=(wi-B.wc)*Math.min(1,dt*5.5);else B.wc*=Math.exp(-5*dt)}
+      const wi=SC?0:clamp(c.st+mx*.45,-1,1);if(B.fc>.09&&v>6)B.wc+=(wi-B.wc)*Math.min(1,dt*5.5);else B.wc*=Math.exp(-5*dt)}
     const xf0=B.xf>0||B.airT>0;const tn=(1-.62*Math.abs(B.wc))*clamp(B.steer*.76+B.bx*.36,-1.12,1.12),same=B.bx*Math.sign(B.steer||B.bx),rd=RDEP(B.x,B.z);
     /* Kaldega kurv: vall kannab, a = g·(µ+tanθ)/(1−µ·tanθ); külgkaldel keerab ratas ise allamäge */
     const bk=clamp(bank*Math.sign(tn),0,.75);if(Math.abs(bank)>.12)B.a-=TUNE.GRAVITY*(bank-.12*Math.sign(bank))/Math.max(v,7)*.6*dt;
-    const lim=(off?5:7.3)*(1+bk/.744)/(1-.744*bk)*clamp(load,.35,1.25)*(xf0?1:.55)*(1+Math.max(0,same)*.17+Math.max(0,B.by)*.07+Math.min(rd,1.2)*.045*TUNE.RUT_GRIP);
+    const lim=(off?5:7.3)*(SC?.88:1)*(1+bk/.744)/(1-.744*bk)*clamp(load,.35,1.25)*(xf0?1:.55)*(1+Math.max(0,same)*.17+Math.max(0,B.by)*.07+Math.min(rd,1.2)*.045*TUNE.RUT_GRIP);
     /* Soon hoiab ratast: külgkalle rehvi all lükkab ratta põhja poole, esiratas keerab soont mööda ning kõrgest servast saab toetuda. */
-    if(!(B.y>DECK-1.1&&onDeck(B.x,B.z))&&v>1){const gl=(x,z)=>clamp((fdAt(x+rx*.13,z+rz*.13)-fdAt(x-rx*.13,z-rz*.13))/.26,-.9,.9),X=fx*.735,Z=fz*.735,gF=gl(B.x+X,B.z+Z),gR=gl(B.x-X,B.z-Z),gs=clamp(v/7,0,1);B.gl=(B.gl||0)+(((gF+gR)*.5)-(B.gl||0))*Math.min(1,dt*30);B.vs-=clamp(gF+gR,-1.1,1.1)*TUNE.RUT_GRIP*gs*dt;B.a+=clamp(gF*1.1-gR*.5,-.6,.6)*TUNE.RUT_GRIP*.045*gs*dt}
-    const yr=Math.min(v/2.6,lim/Math.max(v,2.2),2.5)*tn*(1+B.br*.2+B.gas*.06);
+    if(!(B.y>DECK-1.1&&onDeck(B.x,B.z))&&v>1){const gl=(x,z)=>clamp((fdAt(x+rx*.13,z+rz*.13)-fdAt(x-rx*.13,z-rz*.13))/.26,-.9,.9),X=fx*VHW,Z=fz*VHW,gF=gl(B.x+X,B.z+Z),gR=gl(B.x-X,B.z-Z),gs=clamp(v/7,0,1);B.gl=(B.gl||0)+(((gF+gR)*.5)-(B.gl||0))*Math.min(1,dt*30);B.vs-=clamp(gF+gR,-1.1,1.1)*TUNE.RUT_GRIP*gs*dt;B.a+=clamp(gF*1.1-gR*.5,-.6,.6)*TUNE.RUT_GRIP*.045*gs*dt}
+    const yr=Math.min(v/(SC?3.1:2.6),lim/Math.max(v,2.2),2.5)*tn*(1+B.br*.2+B.gas*.06);
     B.a-=yr*dt;B.vs-=yr*v*dt*(.55+B.gas*.12+B.br*.15);B.vs*=Math.exp(-(off?3.6:5.2)*dt);B.vf*=1-Math.abs(B.steer)*.12*dt;
     // külglibisemine: taguots läheb gaasi ja piduriga laiali
-    const sd=clamp(yr*v/10,-1,1)*((B.gas*.24+B.br*.36+(B.bst>0?.35:0))*clamp(v/7,0,1)*(same<-.2?.45:1)+.03);B.yaw+=(sd-B.yaw)*Math.min(1,dt*5);
-    const tl=clamp(Math.atan(yr*v/9.8)*1.0,-.88,.88)-bank*.15+(c.man?B.bx*.13:0);B.lv+=((tl-B.lean)*85-B.lv*15)*dt;B.lean+=B.lv*dt;B.yr=yr
+    const sd=clamp(yr*v/10,-1,1)*((B.gas*.24+B.br*.36+(B.bst>0?.35:0))*clamp(v/7,0,1)*(same<-.2?.45:1)*(SC?1.45:1)+.03);B.yaw+=(sd-B.yaw)*Math.min(1,dt*5);
+    if(SC){ /* kolm ratast: vanker kaldub ainult maapinna järgi. Paremkurvis kipub korv kerkima, korvimees hoiab seda all. Nooltega ← → saab korvimeest ise kallutada. */
+      const at=clamp(Math.atan(yr*v/9.8),-.88,.88);B.turn+=(clamp(at+(c.man?B.bx*.55:0),-.9,.9)-B.turn)*Math.min(1,dt*7);
+      const X=B.x+rx*1.03-fx*.60,Z=B.z+rz*1.03-fz*.60,hs=ground(X,Z,B.y+.6)+fdAt(X,Z)*.6,hm=lerp(B.gr===undefined?hs:B.gr,B.gf===undefined?hs:B.gf,.134),up=clamp((at-.40)*.55,0,.15)*(1-.5*Math.max(0,c.man?B.bx:0)),tg=-clamp(Math.atan((hs-hm)/1.03),-.45,.45)-up+Math.max(0,-at-.2)*.05;
+      if(B.skA){ /* maandumine viltu: üks pool lööb enne maha, vanker tõmbab küljele ja kaotab hoogu; väga viltu = päästa või kuku */
+        const e=B.skE===undefined?B.lean-tg:B.skE,a=Math.abs(e),k=clamp((a-.12)/.42,0,1);B.skA=0;B.skE=undefined;B.skc=0;B.skS=.45;
+        if(!crashT&&a>.62)trySave(e>0?'left':'right',false);else if(k>0){B.skP=Math.sign(e)*k*.65;B.vf*=1-k*.13;shake=Math.max(shake,k*.75);if(e<0)for(let i=0;i<k*6;i++)puff(X+(rnd()-.5)*.6,hs+.1,Z+(rnd()-.5)*.6,(rnd()-.5)*2.2,rnd(),(rnd()-.5)*2.2,.9,1,.24)}}
+      if(B.skP){B.a-=B.skP*dt;B.yaw+=B.skP*.9*dt;B.skP*=Math.exp(-5*dt);if(Math.abs(B.skP)<.01)B.skP=0}B.skS=Math.max(0,B.skS-dt);
+      {const so=B.skS>0&&B.lean<tg;B.lv+=((tg-B.lean)*(so?55:150)-B.lv*(so?11:19))*dt}B.lean+=B.lv*dt;B.ws+=(clamp(hs-hm+Math.sin(B.lean)*1.03,-.12,.12)-B.ws)*Math.min(1,dt*14);B.sx=X;B.sz=Z;B.yr=yr
+    }else{const tl=clamp(Math.atan(yr*v/9.8)*1.0,-.88,.88)-bank*.15+(c.man?B.bx*.13:0);B.lv+=((tl-B.lean)*85-B.lv*15)*dt;B.lean+=B.lv*dt;B.yr=yr}
   }else{ // õhus: vasak/parem = whip; enne maandumist aitab mäng ratta sirgeks
-    {const q=TR.S[(B.i+Math.round((3+v*.5)/TR.ds))%TR.N],d=wrap(Math.atan2(q.x-B.x,q.z-B.z)-B.a);if(B.lat<7&&Math.abs(d)<1.2)B.a+=clamp(d*2.2,-.6,.6)*dt}B.yaw*=1-dt*2;B.lv+=(-B.lean*30-B.lv*9)*dt;B.lean+=B.lv*dt;const hg=Math.max(0,B.y-ground(B.x+fx*v*.25,B.z+fz*v*.25,B.y+.4)),tt=(B.vy+Math.sqrt(Math.max(0,B.vy*B.vy+2*TUNE.GRAVITY*hg)))/TUNE.GRAVITY,u=clamp(c.st+mx*.45,-1,1);
+    {const q=TR.S[(B.i+Math.round((3+v*.5)/TR.ds))%TR.N],d=wrap(Math.atan2(q.x-B.x,q.z-B.z)-B.a);if(B.lat<7&&Math.abs(d)<1.2)B.a+=clamp(d*2.2,-.6,.6)*dt}B.yaw*=1-dt*2;if(!SC){B.lv+=(-B.lean*30-B.lv*9)*dt;B.lean+=B.lv*dt}const hg=Math.max(0,B.y-ground(B.x+fx*v*.25,B.z+fz*v*.25,B.y+.4)),tt=(B.vy+Math.sqrt(Math.max(0,B.vy*B.vy+2*TUNE.GRAVITY*hg)))/TUNE.GRAVITY,u=SC?0:clamp(c.st+mx*.45,-1,1);
+    if(SC){ /* KORV ÕHUS. Kalle tuleb hüppelt: viltu nõlv, viltu suund või lenks serval. Korvimees õgvendab: → surub korvi alla, ← tõstab üles (telefonis juhtnupp). Ilma abita jääb natuke viltu. */
+      const X=B.x-fz*1.03-fx*.60,Z=B.z+fx*1.03-fz*.60,ct=auto?0:c.man?c.bx:touch&&Math.abs(c.st)>.15?c.st*.62:0;
+      if(B.airT<.045&&B.airT+dt>=.045&&B.fm>.06){const q=TR.S[B.i],dr=clamp(-wrap(B.a-Math.atan2(q.tx,q.tz)),-.45,.45);B.lv=B.lv*.4+clamp(B.lean*1.9+dr*1.4-B.steer*.65*clamp(v/12,.5,1.1),-.8,.8)*clamp(B.fm/.25,.3,1)}
+      if(B.airT>.25)B.skA=1;const hs=ground(X,Z,B.y+.6),hb=ground(B.x,B.z,B.y+.6),tg=hg<2.5?-clamp(Math.atan((hs-hb)/1.03),-.3,.3):0;
+      if(ct){B.skc=1;B.lv+=((ct*.54-B.lean)*17-B.lv*5.6)*dt}else{const lt=tt<.30&&hg<3;B.lv+=((tg*(lt?1:0)-B.lean)*(lt?12:B.skc?2.5:1.1)-B.lv*(B.skc||lt?4.5:.9))*dt}
+      B.lean=clamp(B.lean+B.lv*dt,-.8,.8);B.turn+=(ct*.62-B.turn)*Math.min(1,dt*(ct?9:4));B.ws+=(-.09-B.ws)*Math.min(1,dt*6);B.sx=undefined;
+      if(B.airT>.25){const p=hs-(B.y-Math.sin(B.pitch)*.60-1.03*Math.sin(B.lean)-.09);if(p>0&&B.lean>tg-.05){if(B.skE===undefined){B.skE=B.lean-tg;for(let i=0;i<4+Math.abs(B.skE)*8;i++)puff(X+(rnd()-.5)*.6,hs+.1,Z+(rnd()-.5)*.6,(rnd()-.5)*2.2,rnd(),(rnd()-.5)*2.2,.9,1,.24)}B.lean-=Math.min(p/1.03,dt*8);B.lv=Math.min(B.lv,0)}}}
     /* WHIP päris moodi. Hoog tuleb nõlvalt (B.wc) ja õhus see säilib; ainult kehaga õhus saab vähe (~30°).
        Nupp peal = hoiab külili, lahti = ratas tuleb rahulikult tagasi, vastupidi = tõmbad kiiresti sirgeks. Hiljaks jääd = maandud külili. */
     if(B.airT<.12)B.wc+=(u-B.wc)*Math.min(1,dt*4);
@@ -898,21 +1051,21 @@ function step(dt,auto){
   const nx=B.x+(Math.sin(B.a)*vh-Math.cos(B.a)*B.vs)*dt,nz=B.z+(Math.cos(B.a)*vh+Math.sin(B.a)*B.vs)*dt;
   if(ground(nx,nz,B.y+.3)-B.y>.62){if(v>8)crash();B.vf*=.2;B.vs*=-.2}else{B.x=nx;B.z=nz}
   if(!auto&&!rev&&B.st)gateHit(fx,fz);
-  if(B.y>DECK-.6&&onDeck(B.x,B.z)){const dx=B.x-BR.x,dz=B.z-BR.z,l=-dx*BR.tz+dz*BR.tx,m=clamp(l,-2.7,2.7)-l;B.x-=BR.tz*m;B.z+=BR.tx*m}
+  if(B.y>DECK-.6&&onDeck(B.x,B.z)){const dx=B.x-BR.x,dz=B.z-BR.z,l=-dx*BR.tz+dz*BR.tx,ds=SC?fx*BR.tx+fz*BR.tz>0?1:-1:0,m=clamp(l,ds<0?-1.95:-2.7,ds>0?1.95:2.7)-l;B.x-=BR.tz*m;B.z+=BR.tx*m}
   // vedrustus
-  const cp=Math.cos(B.pitch),sp=Math.sin(B.pitch),wx=Math.sin(B.a)*.735*cp,wz=Math.cos(B.a)*.735*cp;
+  const cp=Math.cos(B.pitch),sp=Math.sin(B.pitch),wx=Math.sin(B.a)*VHW*cp,wz=Math.cos(B.a)*VHW*cp;
   const dk=B.y>DECK-1.1&&onDeck(B.x,B.z)?0:1,gf=ground(B.x+wx,B.z+wz,B.y+.4)+dk*tyre(B.x+wx,B.z+wz,fx,fz),gr=ground(B.x-wx,B.z-wz,B.y+.4)+dk*tyre(B.x-wx,B.z-wz,fx,fz),gfv=B.gf===undefined?0:clamp((gf-B.gf)/dt,-14,14),grv=B.gr===undefined?0:clamp((gr-B.gr)/dt,-14,14);B.gf=gf;B.gr=gr;
-  const was=B.air,sag=SAG(),xf=gf-(B.y+sp*.735-sag),xr=gr-(B.y-sp*.735-sag),rel=Math.max(gfv-B.vy,grv-B.vy);
+  const was=B.air,sag=SAG(),xf=gf-(B.y+sp*VHW-sag),xr=gr-(B.y-sp*VHW-sag),rel=Math.max(gfv-B.vy,grv-B.vy);
   /* Maandumine: põhjapiiraja ja tagasitulek neelavad löögi, ratas ei viska üles. Kestab 0,55 s pärast maandumist ja kaob järgmisel hüppe nõlval. */
   if(was&&B.airT>.25&&(xf>0||xr>0))B.ldT=.55;else B.ldT=Math.max(0,(B.ldT||0)-dt);
-  const lda=clamp(B.ldT/.15,0,1)*clamp(1-((gf-gr)/1.47-.10)/.10,0,1);
+  const lda=clamp(B.ldT/.15,0,1)*clamp(1-((gf-gr)/VWB-.10)/.10,0,1);
   const wf=(x,rv)=>x<=0?0:Math.max(0,Math.min(150,TUNE.SUSPENSION_STIFFNESS*x+rv*(rv>0?TUNE.SUSPENSION_COMPRESSION:TUNE.SUSPENSION_REBOUND+LAND_REB*lda)+(x>.24?2600*(x-.24)*(rv>0?1:1-lda):0)));
-  const af=wf(xf,gfv-(B.vy+B.pv*.735)),ar=wf(xr,grv-(B.vy-B.pv*.735));B.xf=clamp(xf,0,.3);B.xr=clamp(xr,0,.3);
+  const af=wf(xf,gfv-(B.vy+B.pv*VHW)),ar=wf(xr,grv-(B.vy-B.pv*VHW));B.xf=clamp(xf,0,.3);B.xr=clamp(xr,0,.3);
   const vy0=B.vy;B.air=xf<=0&&xr<=0;B.ay=(af+ar)/2-TUNE.GRAVITY;B.vy=clamp(B.vy+B.ay*dt,-22,12);
   if(xf>.33||xr>.33){const e=Math.max(xf,xr)-.33;B.y+=e;if(B.vy<Math.max(gfv,grv)*.6)B.vy=clamp(Math.max(gfv,grv)*.6,-9,8.5)}
   /* Keha taha hüppe nõlval: sõitja istub ja surub tagavedru kokku.
      ↓ hoitud üle serva koos gaasiga = seat bounce (kõrgemale, nina tõuseb); ↓ ja serval ↑ = eellaadimine (kõrgemale, ratas jääb sirgemaks). */
-  const face=B.fc=(gf-gr)/1.47,fa=Math.atan(face);
+  const face=B.fc=(gf-gr)/VWB,fa=Math.atan(face);
   if(!B.air){B.fmT-=dt;if(fa>=B.fm||B.fmT<0){B.fm=fa;B.fmT=.35}B.rmp=B.vf*Math.sin(Math.max(0,B.fm))}
   if(B.boT>0)B.boT-=dt;
   if(B.air&&B.airT<.045&&B.pv<-.55)B.pv+=(-.55-B.pv)*Math.min(1,dt*60); // jalad summutavad tagaratta viske üle serva
@@ -924,14 +1077,14 @@ function step(dt,auto){
   if(!B.air&&B.by<-.45&&!hold){B.pre=Math.min(1,B.pre+dt*2.7);if(face>.10||B.sit>0&&face>.02){B.sit=.12;B.sb=Math.min(1,B.sb+dt*4.5*(.35+B.gas*.65));B.vy-=7*B.sb*dt}else{B.sit-=dt;B.sb=Math.max(0,B.sb-dt*3);if(B.gas<.3)B.vy-=4.5*B.pre*dt}}
   else{if(B.pre>0){const lip=!B.air||B.airT<.06;if(lip&&B.pre>.25){if(B.air&&B.sb>.2&&B.gas>.4&&c.by<-.3){B.bo=TUNE.SEAT_BOUNCE*B.sb;B.boT=.2;B.pv=Math.min(B.pv,.35)+.55*B.sb;if(!auto&&B.sb>.5)say('','Seat bounce',.9)}else{B.pv=Math.min(B.pv,.5);const add=TUNE.PRELOAD_POP*B.pre*(c.by>.3?1:.8);B.bo=add;B.boT=.2;if(!B.air&&Math.abs(face)<.06&&B.fm<.08)B.vy+=add*3}}B.pre=0}B.sit-=dt;if(!B.air)B.sb=Math.max(0,B.sb-dt*5);else if(B.airT>.1)B.sb=0}
   B.y+=B.vy*dt;
-  const gp=Math.atan2(gf-gr,1.47);
+  const gp=Math.atan2(gf-gr,VWB);
   if(B.air&&!was){B.vf*=cg}else if(!B.air&&was){B.lvh=vh;B.vf=Math.max(0,B.vf*Math.cos(gp)+clamp(vy0*Math.sin(gp),-3,3))}; // õhkutõus ja maandumine: kiirus jaguneb rõht- ja püstsuunaks
   B.gp=gp;
   if(!B.air){
     /* Nokk: kui esiratas on õhus, hoiab ratast all ainult raskuse õlg tagaratta suhtes; see kahaneb tasakaalupunktini (~0,8 rad).
        Gaas ja keha taga tõstavad, pidur ja keha ees langetavad. Liiga kaugele = üle selja. */
     const wl=wrap(B.pitch-gp),frontUp=xf<=0&&xr>0,arm=frontUp?clamp(1-Math.max(0,wl)/.80,-.35,1):1;
-    B.pv+=((af-ar*arm)*1.05+clamp(acc,-10,15)*1.15+(B.by<0?-B.by*TUNE.WHEELIE_TORQUE*(.35+.65*B.gas)*(B.sit>0||B.sb>.15||B.pre>0&&face>.05?.12:1):-B.by*11))*dt;B.pv*=Math.exp(-4.5*dt);
+    B.pv+=((af-ar*arm)*1.05+clamp(acc,-10,15)*1.15+(B.by<0?-B.by*TUNE.WHEELIE_TORQUE*(SC?.6:1)*(.35+.65*B.gas)*(B.sit>0||B.sb>.15||B.pre>0&&face>.05?.12:1):-B.by*11))*dt;B.pv*=Math.exp(-4.5*dt);
     {const wm=B.by<-.3?.45:.30,kk=B.by<-.3?90:80;if(wl>wm)B.pv-=(wl-wm)*kk*dt}
     if(frontUp&&wl>.22&&v>1.5){B.wt+=dt;B.wd+=v*dt;if(wl>1.12&&!crashT&&!B.sv)trySave('up',auto||wl>1.5)}else if(xf>.03&&B.wt>0){if(B.wt>.9&&!auto&&!crashT&&!B.sv)say('NOKK '+B.wd.toFixed(0)+' m',B.wt.toFixed(1).replace('.',',')+' s',1.4);B.wt=B.wd=0}
     if(wl<-.30)B.pv+=(-.30-wl)*75*dt;
@@ -939,8 +1092,9 @@ function step(dt,auto){
       if(rel>2.5&&B.airT>.15){shake=Math.max(shake,Math.min(1,rel/11));thump=Math.min(1,rel/9);B.vf*=1-Math.min(.08,rel*.007);for(let i=0;i<Math.min(9,rel*1.1);i++)puff(B.x+(rnd()-.5)*1.4,B.y+.1,B.z+(rnd()-.5)*1.4,(rnd()-.5)*2.6,rnd()*1.1,(rnd()-.5)*2.6,1.0,1.1,.26);for(let i=0;i<rel*1.6;i++)clod(B.x+(rnd()-.5)*.5,B.y+.05,B.z+(rnd()-.5)*.5,(rnd()-.5)*4+fx*v*.3,1+rnd()*2.4,(rnd()-.5)*4+fz*v*.3,.008+rnd()*.022)}}B.airT=0;
   }else{B.airT+=dt;const fl=Math.atan2(B.vy,Math.max(5,v))*.72;B.pv+=((B.gas*.45-B.br*.9)*TUNE.AIR_THROTTLE_PITCH-B.by*TUNE.AIR_PITCH_TORQUE*(B.scr>.2?.22:1)+(fl-B.pitch-Math.abs(B.wh)*.10)*TUNE.AIR_SELF_LEVEL*(Math.abs(c.by)>.2?.31:1)-B.pv*TUNE.AIR_PITCH_DAMPING)*dt}
   B.pitch+=B.pv*dt;
-  B.grd=B.st&&onGrid(B.x-fx*.735,B.z-fz*.735);const slip=B.grd||B.clOn?0:B.air?B.gas*9:rear?B.gas*clamp(1.4-v/9,0,1)*5+Math.abs(B.yaw)*B.gas*9:0;B.wsp=slip;B.spin+=B.vf*dt/.35*(B.br>.5&&!B.air?.55:1);B.spinR+=(B.vf*(B.br>.6&&!B.air?.25:1)+slip)*dt/.335;
+  B.grd=B.st&&onGrid(B.x-fx*VHW,B.z-fz*VHW);const slip=B.grd||B.clOn?0:B.air?B.gas*9:rear?B.gas*clamp(1.4-v/9,0,1)*5+Math.abs(B.yaw)*B.gas*9:0;B.wsp=slip;B.spin+=B.vf*dt/.35*(B.br>.5&&!B.air?.55:1);B.spinR+=(B.vf*(B.br>.6&&!B.air?.25:1)+slip)*dt/.335;
   if(mode==='ride'&&!crashT&&!hold&&v>.6)for(const[on,sg,s0]of[[xf>.01,1,.7],[xr>.01,-1,1]]){const X=B.x+wx*sg-Math.cos(B.a)*0,Z=B.z+wz*sg;if(on)dig(X,Z,dt*(v*(s0+B.br*.5+Math.min(Math.abs(B.yaw),.5)*1.2)+(sg<0?B.wsp*.22:0)),B.y)}
+  if(SC&&mode==='ride'&&!crashT&&!hold&&!B.air&&v>.6&&B.sx!==undefined)dig(B.sx,B.sz,dt*v*.6,B.y);
   let bi=B.i,bd=1e9;for(let k=B.st?-24:-8;k<=(B.st?70:26);k++){const q=TR.S[(B.i+k+TR.N)%TR.N],d=Math.hypot(q.x-B.x,q.z-B.z);if(d<bd){bd=d;bi=(B.i+k+TR.N)%TR.N}}
   const o0=TR.off(B.i,TR.fin),o1=TR.off(bi,TR.fin);B.i=bi;B.lat=B.st?99:bd;if(B.st){const e=TR.S[bi],ah=TR.off(bi,SJ());if(bd<3&&ah>-1||ah>8&&bd<8)B.st=false;else{B.i=SJ();if(!auto){const[k,m]=nearSt(B.x,B.z);if(m>STL[k].hw+6&&!crashT){awayT+=dt;if(awayT>1.2&&msgT<=0)say('Tagasi rajale!','',.5);if(awayT>3){respawn(0);camSnap=true}}else awayT=0}return}}
   if(!auto){if(o0<0&&o1>=0&&o1<20)finish();if(o0>=0&&o0<20&&o1<0)lapOn=false;
@@ -961,7 +1115,7 @@ function dig(x,z,a,y){if(y>DECK-1.1&&onDeck(x,z)||B.st&&onGrid(x,z))return;const
   for(let j=cj-M;j<=cj+M;j++)for(let i=ci-M;i<=ci+M;i++){if(i<1||j<1||i>=FN-1||j>=FN-1)continue;const d=Math.hypot(i-u,j-v)*FS;if(d>.44)continue;const k=j*FN+i,o=FD[k]-FD0[k],s=(d-.27)/.075;let w=-Math.exp(-(d*d)/.0121)*clamp(1+o/.14,0,1)+.40*Math.exp(-s*s)*clamp(1-o/.075,0,1);FD[k]=clamp(FD[k]+w*a*.165*soft,-.27,.17);
     if(i<FR.a)FR.a=i;if(i>FR.b)FR.b=i;if(j<FR.c)FR.c=j;if(j>FR.d)FR.d=j}}
 let WP=null;
-function terrainSync(){const s=Math.sin(B.a)*.735,c=Math.cos(B.a)*.735,p=[[B.x+s,B.z+c,B.xf>.01],[B.x-s,B.z-c,B.xr>.01]],ok=mode==='ride'&&!crashT&&cnt<=0&&!(B.y>DECK-1.1&&onDeck(B.x,B.z));
+function terrainSync(){const s=Math.sin(B.a)*VHW,c=Math.cos(B.a)*VHW,p=[[B.x+s,B.z+c,B.xf>.01],[B.x-s,B.z-c,B.xr>.01]],ok=mode==='ride'&&!crashT&&cnt<=0&&!(B.y>DECK-1.1&&onDeck(B.x,B.z));
   if(ok&&WP)p.forEach((q,i)=>{const o=WP[i];if(q[2]&&o[2])RUTS.add(o[0],o[1],q[0],q[1],.17+Math.abs(B.yaw)*.25,(i?.20:.12)*(1+B.br*.6+(i?B.wsp*.05:0)))});WP=ok?p:null;RUTS.flush();
   ftFlush()}
 /* ============ 4-TAKTILINE 250F ============
@@ -984,7 +1138,7 @@ function sound(dt){if(!eng)return;const on=mode==='ride'&&!mute,v=B.vf,gas=B.gas
   let t=1900+v/GEARS[eng.gear]*11300;if(gas>.3&&!B.air)t=Math.max(t,5200+gas*2600)+B.wsp*210;if(B.air&&gas>.3)t=14200;if(B.clOn&&gas>.3)t=12600;if(cnt>0&&mode==='ride')t=1950+(keys.gas?8200+Math.sin(performance.now()*.011)*1700:0);if(crashT)t=1700;
   eng.blip=(eng.blip||0)-dt;if(eng.blip>0)t+=2400;eng.rpm+=(clamp(t,1700,14200)-eng.rpm)*Math.min(1,dt*(t>eng.rpm?(B.air?7:9):4.6));
   if(eng.rpm>13750){eng.lim=.028;eng.rpm=13500}eng.lim-=dt; // piiraja
-  const rpm=eng.rpm*(1+(Math.random()-.5)*(eng.rpm<2800?.035:.006)),ld=eng.cut>0?0:eng.lim>0?.45:cnt>0?(keys.gas?.9:.06):clamp(gas,0,1),T=AC.currentTime;let i=0;while(i<BANDS.length-2&&rpm>BANDS[i+1])i++;const f=clamp((Math.log(rpm)-Math.log(BANDS[i]))/(Math.log(BANDS[i+1])-Math.log(BANDS[i])),0,1);
+  const rpm=eng.rpm*(VEH?.84:1)*(1+(Math.random()-.5)*(eng.rpm<2800?.035:.006)),ld=eng.cut>0?0:eng.lim>0?.45:cnt>0?(keys.gas?.9:.06):clamp(gas,0,1),T=AC.currentTime;let i=0;while(i<BANDS.length-2&&rpm>BANDS[i+1])i++;const f=clamp((Math.log(rpm)-Math.log(BANDS[i]))/(Math.log(BANDS[i+1])-Math.log(BANDS[i])),0,1);
   for(const l of eng.lay){const k=BANDS.indexOf(l.r),w=k===i?Math.cos(f*1.5708):k===i+1?Math.sin(f*1.5708):0;l.g.gain.setTargetAtTime(w*(l.ld?Math.sqrt(ld):Math.sqrt(1-ld)*.62),T,.016);l.s.playbackRate.setTargetAtTime(clamp(rpm/l.r,.08,9),T,.014)}
   eng.lp.frequency.setTargetAtTime(camMode?5200:11000,T,.1);eng.out.gain.setTargetAtTime(on?(.30+.42*ld)*(.62+.38*clamp(rpm/9000,0,1))*(camMode?.85:1):0,T,.022);
   // paugud summutis, kui gaas läheb kõrgetel pööretel kinni või käik vahetub
@@ -1019,8 +1173,8 @@ function draw_(dt){
   {const up=mode==='menu'||rev;GATEM.k=up?Math.max(0,GATEM.k-dt*3):GT.k;GT.hit*=Math.exp(-5*dt);GATEM.piv.rotation.x=-GATEM.k*1.53+(GATEM.k?0:GT.hit*.05*Math.abs(Math.cos(performance.now()*.03)))}
   if(mode==='ride'&&cnt>0&&!rev&&!GT.hint){GT.hint=true;hint(touch?AG?'Mäng annab ise gaasi. Sina juhi vasaku pöidlaga':'Hoia gaasi. Mäng laseb siduri ise lahti, kui puu kukub':'Hoia sidurit (Shift) ja gaasi (W). Kui puu kukub, lase sidur lahti',6)}
   const r=bike.root,fd_=bike.D.fd;let roll=B.lean-bike.D.sd*fd_*fd_*(3-2*fd_)*(B.grd?0:.20),yl=0;
-  if(crashT){const k=sst(1.9,1.2,crashT);roll=B.lean+(B.lean<0?-1:1)*k*1.45;yl=k*.16;bike.rider.position.set((B.lean<0?-1:1)*k*.2,Math.sin(k*3.1)*.6-k*.35,k*1.5);bike.rider.rotation.x=k*1.35}
-  {B.ab+=((B.air?1:0)-B.ab)*Math.min(1,dt*9);const ry=B.a-B.yaw-B.wy,ph=B.wh*1.08,sh=.62*Math.sin(ph);r.position.set(B.x+Math.cos(ry)*sh,B.y+yl+.62*(1-Math.cos(ph))*B.ab*(1-Math.min(.55,B.scr)),B.z-Math.sin(ry)*sh);r.rotation.set(-B.pitch,ry,roll+ph)}B.sag=SAG();bike.pose(B,dt);
+  if(crashT){const k=sst(1.9,1.2,crashT);roll=B.lean+(B.lean<0?-1:1)*k*1.45;yl=k*.16;bike.rider.position.set((B.lean<0?-1:1)*k*.2,Math.sin(k*3.1)*.6-k*.35,k*1.5);bike.rider.rotation.x=k*1.35;if(bike.pas){bike.pas.position.set(-k*.9,Math.sin(k*3.1)*.5-k*.30,k*.7);bike.pas.rotation.x=k*.9}}else if(bike.pas){bike.pas.position.set(0,0,0);bike.pas.rotation.x=0}
+  {B.ab+=((B.air?1:0)-B.ab)*Math.min(1,dt*9);const ry=B.a-B.yaw-B.wy,ph=B.wh*1.08,sh=.62*Math.sin(ph);r.position.set(B.x+Math.cos(ry)*sh,B.y+yl+.62*(1-Math.cos(ph))*B.ab*(1-Math.min(.55,B.scr)),B.z-Math.sin(ry)*sh);r.rotation.set(-B.pitch,ry,roll+ph);if(VEH){r.position.x+=Math.sin(ry)*.0815;r.position.z+=Math.cos(ry)*.0815;r.position.y+=Math.sin(B.pitch)*.0815}}B.sag=SAG();bike.pose(B,dt);
   if(B.sv){const p=B.sv.ph,k=Math.min(1,p*4),sg=B.sv.dir==='left'?1:B.sv.dir==='right'?-1:0;bike.rider.position.set(-sg*.16*k+Math.sin(p*17)*.03,.05*k,B.sv.dir==='up'?-.16*k:B.sv.dir==='down'?.18*k:0);bike.rider.rotation.z=sg*.42*k+Math.sin(p*15)*.08;bike.rider.rotation.x=B.sv.dir==='up'?-.35*k:B.sv.dir==='down'?.38*k:0;r.rotation.z+=sg*.20*k+Math.sin(p*14)*.10}else if(!crashT){bike.rider.position.multiplyScalar(Math.exp(-12*dt));bike.rider.rotation.x*=Math.exp(-12*dt);bike.rider.rotation.z*=Math.exp(-12*dt)}
   terrainSync();fineMove(B.x+Math.sin(B.a)*(touch?2:3.5),B.z+Math.cos(B.a)*(touch?2:3.5));
   const s=Math.sin(B.a-B.yaw),c=Math.cos(B.a-B.yaw);
@@ -1052,7 +1206,7 @@ function tick(dt){pollPad();if(mode==='pause')return;if(B.sv)dt*=.34;acc_+=dt;co
 const GQ=[['Automaatne',1.25,4096,1,1,4],['Madal',1,1024,.35,0,0],['Keskmine',1.25,2048,.6,1,4],['Kõrge',1.75,4096,1,1,4],['Ultra',2.5,4096,1.25,1,4]];
 let gq=touch?0:Math.max(0,Math.min(4,store.get('jarve-gfx')|0));const FLD=[GRASS,...GRASS2],FLN=FLD.map(f=>f.geometry.instanceCount),FLM=FLD.map(f=>f.geometry.attributes.aI.count);
 /* Lihtsamad varjud: liikuvasse varjukaarti jäävad ainult tsikkel ja sõitja, muu vari tuleb liikumatust kaardist. Valgusteid EI TOHI sõidu ajal sisse-välja lülitada: siis kompileeritakse kõik varjutajad uuesti ja mäng seisab sekundeid. */
-let CAST=null;const cast=on=>{if(!CAST){if(on)return;CAST=[];sc.traverse(o=>{if(o.castShadow&&o.isMesh){let p=o;while(p&&p!==bike.root)p=p.parent;if(!p)CAST.push(o)}})}CAST.forEach(o=>o.castShadow=on)};
+let CAST=null;const cast=on=>{if(!CAST){if(on)return;CAST=[];sc.traverse(o=>{if(o.castShadow&&o.isMesh){let p=o;while(p&&p!==BIKES[0].root&&p!==BIKES[1].root)p=p.parent;if(!p)CAST.push(o)}})}CAST.forEach(o=>o.castShadow=on)};
 function setGfx(k){gq=k;const[,p,sm,gr,ao,ms]=GQ[k];lvl=0;slow=0;pr=Math.min(devicePixelRatio||1,touch?1.6:p);if(k===4)pr=Math.max(pr,Math.min(2,(devicePixelRatio||1)*1.25));FLD.forEach((f,i)=>f.geometry.instanceCount=Math.min(FLM[i],Math.floor(FLN[i]*gr)));
   cast(true);if(!touch){if(sun.shadow.mapSize.x!==sm){sun.shadow.mapSize.set(sm,sm);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}post&&post.q(ao,ms)}R.setPixelRatio(pr);size();$('bGfx').textContent='Graafika: '+GQ[k][0].toLowerCase()}
 $('bGfx').onclick=e=>{setGfx((gq+1)%5);store.set('jarve-gfx',gq);e.currentTarget.blur()};
@@ -1121,19 +1275,21 @@ const full=()=>{if(!fsR||fsA()||isApp)return;try{const p=fsR.call(fsE,{navigatio
 const fUI=()=>{$('bFull').hidden=!(touch&&fsR&&!fsA()&&!isApp);size()};for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,()=>{fUI();setTimeout(size,300)});$('bFull').onclick=full;
 $('ios').hidden=!(isIph&&!fsR&&!isApp&&self===top);$('bCred').onclick=()=>{const c=$('cred');c.hidden=!c.hidden;$('bCred').setAttribute('aria-expanded',String(!c.hidden))};
 $('bGo').onclick=()=>{if(mode==='menu')newRun();ride()};$('bRest').onclick=()=>{newRun();ride()};
+const vUI=()=>{for(const i of[0,1]){$('v'+i).setAttribute('aria-checked',String(VEH===i))}$('dA').textContent=VEH?'pööra':'pööra; whip: hoia juba hüppe nõlval';$('dK').textContent=VEH?'↑ ↓ keha; ← → korvimees, hüppes korv':'sõitja keha: ette, taha, külgedele';$('menu').classList.toggle('sk',VEH===1)};
+for(const i of[0,1])$('v'+i).onclick=()=>{if(VEH===i)return;setVeh(i);if(mode==='pause'){mode='menu';place(TR.fin+40);camSnap=true}vUI();ui();$('v'+i).blur()};
 document.querySelectorAll('#tools button').forEach(x=>x.addEventListener('click',()=>x.blur()));$('bTune').onclick=tuneT;$('bCam').onclick=view;$('bMenu').onclick=pause;const sT=()=>$('bSnd').textContent='Heli: '+(mute?'väljas':'sees');$('bSnd').onclick=()=>{mute=!mute;store.set('jarve-mute',mute);sT()};
-sT();fUI();mapInit();loadBest();place(TR.fin+40);size();ui();
+setVeh(VEH);vUI();sT();fUI();mapInit();place(TR.fin+40);size();ui();
 
 /* Kõik varjutajad, pildid ja võrgud valmis ENNE mängu, taustal (KHR_parallel_shader_compile). Mängu ajal ei tohi midagi kompileeruda: test lk.py. */
 {const LD=m=>{const e=$('load');if(e)e.textContent=m},nap=ms=>new Promise(r=>setTimeout(r,ms));
 setGfx(gq);LD('Valmistan graafikat…');await nap(30);
-const J=[],P=R.info.programs;R.setRenderTarget(post?post.rt:null);J.push(R.compileAsync(sc,cam));bike.fp(true);J.push(R.compileAsync(sc,cam));bike.fp(false);
+const J=[],P=R.info.programs;R.setRenderTarget(post?post.rt:null);J.push(R.compileAsync(sc,cam));BIKES.forEach(b=>b.fp(true));J.push(R.compileAsync(sc,cam));BIKES.forEach(b=>b.fp(false));
 if(post)for(const[s,t]of post.passes){R.setRenderTarget(t);J.push(R.compileAsync(s,post.oc))}R.setRenderTarget(null);
 let ok=false;Promise.all(J).then(()=>ok=true);for(let t0=performance.now();!ok&&performance.now()-t0<9e4;){await nap(80);let n=0;for(const p of P)if(p.isReady())n++;LD('Valmistan graafikat… '+Math.min(99,Math.round(n/P.length*100))+' %')}
 LD('Kohe valmis…');await nap(30);const TX=new Set();sc.traverse(o=>{for(const m of[].concat(o.material||[]))for(const k in m)if(m[k]&&m[k].isTexture&&!m[k].isRenderTargetTexture)TX.add(m[k])});let c=0;for(const t of TX){if(t.image)R.initTexture(t);if(++c%6===0)await nap(0)}
 draw(.016);await nap(0);
 // üks kaader, kus on kõik korraga näha (ka stardi, kiivrivaate ja kauged asjad): puhvrid ja pildid jõuavad graafikakaardile siin, mitte keset sõitu
-const V=[];sc.traverse(o=>{V.push([o,o.visible,o.frustumCulled]);if(!o.isLight){o.visible=true;o.frustumCulled=false}});bike.fp(true);post?post.render(0):R.render(sc,cam);bike.fp(false);post?post.render(0):R.render(sc,cam);for(const[o,v,f]of V){o.visible=v;o.frustumCulled=f}
+const V=[];sc.traverse(o=>{V.push([o,o.visible,o.frustumCulled]);if(!o.isLight){o.visible=true;o.frustumCulled=false}});BIKES.forEach(b=>b.fp(true));post?post.render(0):R.render(sc,cam);BIKES.forEach(b=>b.fp(false));post?post.render(0):R.render(sc,cam);for(const[o,v,f]of V){o.visible=v;o.frustumCulled=f}
 await nap(0);draw(.016);$('load').remove();bootT=last=performance.now();requestAnimationFrame(frame)}
 if(window.__hold)window.__t={B,TUNE,TUNE_DEFAULTS,RL,step,tick,draw,H,H0,FD,fdAt,sync:terrainSync,get TR(){return TR},set(m){mode=m;ui()},newRun,keys,pilot,st:()=>({mode,lapT,lapOn,best,laps,crashT,cnt,awayT}),cam:v=>{camMode=v;camSnap=true},R,place,cam3:cam,sc,get post(){return post},audio,sound,get eng(){return eng},get AC(){return AC},BANDS,rst(){newRun();cnt=0}};
 </script>
