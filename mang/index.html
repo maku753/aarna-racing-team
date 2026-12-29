@@ -242,7 +242,7 @@ const sunF=new T3.DirectionalLight(0xfff0db,0);sunF.castShadow=true;sunF.target.
 const canvas=(w,h,f,srgb=true)=>{let c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d',{willReadFrequently:!srgb}),w,h);
   if(touch&&Math.max(w,h)>1024){const d=document.createElement('canvas');d.width=w>>1;d.height=h>>1;const g=d.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(c,0,0,d.width,d.height);c.width=c.height=0;c=d} // telefonis poole väiksemad pildid, vähem mälu
   const t=new T3.CanvasTexture(c);if(srgb)t.colorSpace=T3.SRGBColorSpace;t.anisotropy=8;return t};
-const img=(k,srgb=true,rep=false)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const t=new T3.Texture(i);if(srgb)t.colorSpace=T3.SRGBColorSpace;if(rep)t.wrapS=t.wrapT=T3.RepeatWrapping;t.anisotropy=touch?4:12;t.needsUpdate=true;ok(t)};i.onerror=no;i.src=AS[k]});
+const img=(k,srgb=true,rep=false)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const t=new T3.Texture(i);if(srgb)t.colorSpace=T3.SRGBColorSpace;if(rep)t.wrapS=t.wrapT=T3.RepeatWrapping;t.anisotropy=touch?4:8;t.needsUpdate=true;ok(t)};i.onerror=no;i.src=AS[k]});
 const nap=()=>new Promise(r=>setTimeout(r));
 const TX={};for(const[k,s,r]of[['sky',1,0],['ortho',1,0],['dirt',1,1],['dirtN',0,1],['grass',1,1],['birch',1,1],['pine',1,1],['lpine',1,0],['lash',1,0],['loak',1,0]])TX[k]=await img(k,!!s,!!r);
 const MODEL=JSON.parse(await new Response(new Blob([Uint8Array.from(atob(AS.model),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
@@ -292,7 +292,7 @@ const RUT=(()=>{const u=TS/A,X=x=>(x-G0)*u,out=new Uint8Array(TS*TS*2);
     for(let i=0;i<900;i++){const q=TR.S[Math.floor(rnd()*TR.N)],o=(rnd()-.5)*8,r=(.3+rnd()*1.5)*u,x=X(q.x-q.tz*o),z=X(q.z+q.tx*o);const v=rnd()>.5?'255,255,255':'0,0,0',gr=g.createRadialGradient(x,z,0,x,z,r);gr.addColorStop(0,`rgba(${v},.5)`);gr.addColorStop(1,`rgba(${v},0)`);g.globalAlpha=.5;g.fillStyle=gr;g.fillRect(x-r,z-r,2*r,2*r)}
     for(const j of J){path(g,j.o,j.a,j.a+j.l,j.w,j.p);g.globalAlpha=.3*j.d;g.strokeStyle='#fff';g.lineWidth=.17*u;g.stroke()}});
   for(let i=0;i<TS*TS;i++){out[i*2]=w[i*4];out[i*2+1]=h[i*4]}
-  const t=new T3.DataTexture(out,TS,TS,T3.RGFormat);t.generateMipmaps=true;t.minFilter=T3.LinearMipmapLinearFilter;t.magFilter=T3.LinearFilter;t.anisotropy=touch?4:12;t.needsUpdate=true;return t})();
+  const t=new T3.DataTexture(out,TS,TS,T3.RGFormat);t.generateMipmaps=true;t.minFilter=T3.LinearMipmapLinearFilter;t.magFilter=T3.LinearFilter;t.anisotropy=touch?4:8;t.needsUpdate=true;return t})();
 await nap();
 /* kõrgus + kaugus rajast tekstuurina (rohu ja klompide jaoks) */
 const HT=(()=>{const d=new Uint16Array(GN*GN*4),hf=T3.DataUtils.toHalfFloat;for(let i=0;i<GN*GN;i++){d[i*4]=hf(H[i]);d[i*4+1]=hf(Math.min(DIST[i],30));d[i*4+3]=hf(1)}const t=new T3.DataTexture(d,GN,GN,T3.RGBAFormat,T3.HalfFloatType);t.minFilter=t.magFilter=T3.LinearFilter;t.needsUpdate=true;return t})();
@@ -314,65 +314,74 @@ vec3 gcol(vec3 oc,vec2 p){float l=dot(oc,vec3(.3,.59,.11)),br=smoothstep(.0,.045
   vec3 g=mix(oc*vec3(.345,.388,.265),oc*vec3(.47,.42,.36),br);return mix(g,l*vec3(.60,.52,.25),smoothstep(.50,.80,fb(p*.13+9.))*.42);}
 /* kõrte värv: ka seal, kus aerofotol on kõrval muld, kasvab roheline rohi */
 vec3 gbl(vec3 oc,vec2 p){float l=dot(oc,vec3(.3,.59,.11)),br=smoothstep(-.012,.030,oc.r*.95-oc.g);vec3 g=gcol(oc,p);g=mix(g,min(l,.20)*vec3(.40,.47,.215),max(br,smoothstep(.17,.26,l)));return mix(g,vec3(.115,.100,.050),smoothstep(.58,.82,fb(p*.13+9.))*.30);}`;
+/* Maapind ja muru: sama müra tabelist. Võrepunktide väärtused on h21-ga samad (|p|<1024), vahed interpoleerib graafikakaart: 1 lugemine 4 räsi asemel. */
+const NZT=(()=>{const N=2048,d=new Uint8Array(N*N),f=Math.fround,fr=x=>f(x-Math.floor(x));for(let j=0;j<N;j++){const y=fr(f((j-1024)*f(.1031)));for(let i=0;i<N;i++){const x=fr(f((i-1024)*f(.1031)));const o=f(f(f(x*f(y+f(33.33)))+f(y*f(x+f(33.33))))+f(x*f(x+f(33.33))));d[j*N+i]=Math.round(fr(f(f(f(x+o)+f(y+o))*f(x+o)))*255)}}
+  const t=new T3.DataTexture(d,N,N,T3.RedFormat,T3.UnsignedByteType);t.wrapS=t.wrapT=T3.RepeatWrapping;t.minFilter=t.magFilter=T3.LinearFilter;t.generateMipmaps=false;t.unpackAlignment=1;t.needsUpdate=true;return t})();
+const NOISET='uniform sampler2D nzT;\n'+NOISE.replace(/float vn\(vec2 p\)\{[^\n]*/,'float vn(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return textureLod(nzT,(i+f+1024.5)/2048.,0.).r;}');
 const ORT=`vec2 ouv=vec2((wp.x-(${OB[0].toFixed(1)}))/${(OB[1]-OB[0]).toFixed(1)},1.-(wp.z-(${OB[2].toFixed(1)}))/${(OB[3]-OB[2]).toFixed(1)});`;
 const HOLE={base:{value:new T3.Vector4(1,1,0,0)}};
 /* near: 0 = kaugus, 1 = 50 cm võrk, 2 = peen võrk ratta ümber (roopad on päris süvendid) */
+const GRS=`vec3 oc=textureGrad(oT,ouv,Dx/${(OB[1]-OB[0]).toFixed(1)},Dy/${(OB[1]-OB[0]).toFixed(1)}).rgb;
+      vec3 g1=textureGrad(gT,wp.xz*.42,Dx*.42,Dy*.42).rgb/vec3(.030,.037,.014),g2=textureGrad(gT,wp.zx*.11+.3,Dx.yx*.11,Dy.yx*.11).rgb/vec3(.030,.037,.014);
+      vec3 gd=mix(mix(g1,g2,.45),vec3(1.),smoothstep(25.,120.,cd)*.75);
+      grass=gcol(oc,wp.xz)*mix(vec3(1.),clamp(gd,.25,2.2),.62)*(.72+.52*fb(wp.xz*.21));
+      grass*=mix(.70,.90,smoothstep(12.,40.,cd));diffuseColor.rgb=grass;`;
 function ground3(near,un={}){
   const m=new T3.MeshStandardMaterial({roughness:1,metalness:0});
-  m.onBeforeCompile=s=>{Object.assign(s.uniforms,{oT:{value:TX.ortho},dT:{value:TX.dirt},nT:{value:TX.dirtN},gT:{value:TX.grass},rT:{value:RUT},dfT:{value:DF.texture},hT:{value:HT},fT:{value:FT},hF:{value:HF},uH:HOLE.base},un);
+  m.onBeforeCompile=s=>{Object.assign(s.uniforms,{nzT:{value:NZT},oT:{value:TX.ortho},dT:{value:TX.dirt},nT:{value:TX.dirtN},gT:{value:TX.grass},rT:{value:RUT},dfT:{value:DF.texture},hT:{value:HT},fT:{value:FT},hF:{value:HF},uH:HOLE.base},un);
     s.vertexShader='varying vec3 wp;\n'+(near>1?`uniform sampler2D fT;uniform highp sampler2D hF;uniform vec3 uO;uniform float uE;
       float hx(ivec2 p){return texelFetch(hF,clamp(p,ivec2(0),ivec2(${GN-1})),0).r;}
       float hb(vec2 w){vec2 u=(w-(${G0.toFixed(1)}))/${CELL.toFixed(2)},i=floor(u),f=u-i;ivec2 p=ivec2(i);return mix(mix(hx(p),hx(p+ivec2(1,0)),f.x),mix(hx(p+ivec2(0,1)),hx(p+ivec2(1,1)),f.x),f.y);}\n`:'')+s.vertexShader;
     if(near>1)s.vertexShader=s.vertexShader.replace('#include <beginnormal_vertex>',`vec2 P=position.xz+uO.xz;float ee=smoothstep(uE,uE*.8,max(abs(position.x),abs(position.z)));float hh=hb(P)+texture2D(fT,(P-(${G0.toFixed(1)}))/${A.toFixed(1)}).r*ee;
       vec3 objectNormal=normalize(vec3(hb(P-vec2(.45,0.))-hb(P+vec2(.45,0.)),.9,hb(P-vec2(0.,.45))-hb(P+vec2(0.,.45))));`).replace('#include <begin_vertex>','vec3 transformed=vec3(P.x,hh,P.y);wp=transformed;');
     else s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n wp=(modelMatrix*vec4(position,1.)).xyz;');
-    s.fragmentShader=`varying vec3 wp;uniform sampler2D oT,dT,nT,gT,rT,hT,dfT,fT;uniform vec4 uH;float gMask=0.,gWet=0.,gRo=1.;vec2 gGrad=vec2(0.);${NOISE}
-      vec2 nrm(vec2 u,float s){vec3 n=texture2D(nT,u).xyz;vec2 d=n.xy*2.-1.;return d*s/sqrt(max(1.-dot(d,d),.12));}
+    s.fragmentShader=`varying vec3 wp;uniform sampler2D oT,dT,nT,gT,rT,hT,dfT,fT;uniform vec4 uH;float gMask=0.,gWet=0.,gRo=1.;vec2 gGrad=vec2(0.);${NOISET}
+      const mat2 u2m=mat2(.8,.6,-.6,.8);
+      vec2 nrm(vec2 u,float s,vec2 a,vec2 b){vec3 n=textureGrad(nT,u,a,b).xyz;vec2 d=n.xy*2.-1.;return d*s/sqrt(max(1.-dot(d,d),.12));}
       `+s.fragmentShader.replace('#include <map_fragment>',`
       ${near?'if(wp.x>uH.x&&wp.x<uH.z&&wp.z>uH.y&&wp.z<uH.w)discard;':''}
       ${ORT} float cd=length(wp-cameraPosition);
-      vec3 oc=texture2D(oT,ouv).rgb;
-      vec3 g1=texture2D(gT,wp.xz*.42).rgb/vec3(.030,.037,.014),g2=texture2D(gT,wp.zx*.11+.3).rgb/vec3(.030,.037,.014);
-      vec3 gd=mix(mix(g1,g2,.45),vec3(1.),smoothstep(25.,120.,cd)*.75);
-      vec3 grass=gcol(oc,wp.xz)*mix(vec3(1.),clamp(gd,.25,2.2),.62)*(.72+.52*fb(wp.xz*.21));
-      grass*=mix(.70,.90,smoothstep(12.,40.,cd));diffuseColor.rgb=grass;
+      vec3 grass=vec3(0.);vec2 Dx=dFdx(wp.xz),Dy=dFdy(wp.xz);
+      ${near?'':GRS}
       ${near?`
       vec2 q=(wp.xz-(${G0.toFixed(1)}))/${A.toFixed(1)};float dist=texture2D(hT,q*${((GN-1)/GN).toFixed(6)}+${(.5/GN).toFixed(6)}).g;
       vec4 r=texture2D(rT,q);vec2 dfm=texture2D(dfT,q).rg;float pass=min(dfm.r,1.),berm=min(dfm.g,1.)*(1.-pass);
       float nz=fb(wp.xz*1.3)-.5,n2=fb(wp.xz*5.1)-.5,mac=fb(wp.xz*.33+2.);float edge=dist+nz*1.7+n2*.55;
       vec2 pc=(wp.xz-vec2(2.,28.))/vec2(15.,11.);float pr2=length(pc);float pa=atan(pc.y,pc.x);float pw=abs(fract(pr2*2.1-pa/6.283+nz*.35+.08*sin(pa*3.))-.5);float pr1=smoothstep(.30,.20,pw+n2*.12)*smoothstep(1.12,.95,pr2+nz*.3);
       gMask=max(1.-smoothstep(.35,1.35,edge),clamp(pr1,0.,1.)*.9);
+      if(gMask<.996){${GRS}}
+      float farK=smoothstep(14.,75.,cd);
       float e=${(1/FN).toFixed(9)};float f0=texture2D(fT,q).r;float fa=(texture2D(fT,q+vec2(e*3.,0.)).r+texture2D(fT,q-vec2(e*3.,0.)).r+texture2D(fT,q+vec2(0.,e*3.)).r+texture2D(fT,q-vec2(0.,e*3.)).r)*.25;
       float cav=clamp((f0-fa)/.045,-1.,1.),deep=clamp(-f0/.10,0.,1.4); // lohk / hari ja sügavus
-      float farK=smoothstep(14.,75.,cd);
-      vec2 u1=wp.xz*.59,u2=mat2(.8,.6,-.6,.8)*wp.xz*.233+.37;float mx=smoothstep(.35,.65,fb(wp.xz*.8+5.));
-      vec3 d1=texture2D(dT,u1).rgb/vec3(.302,.223,.159),d2=texture2D(dT,u2).rgb/vec3(.302,.223,.159);
+      vec3 dirt=vec3(0.);if(gMask>.004){
+      vec2 u1=wp.xz*.59,u2=u2m*wp.xz*.233+.37;float mx=smoothstep(.35,.65,fb(wp.xz*.8+5.));
+      vec3 d1=textureGrad(dT,u1,Dx*.59,Dy*.59).rgb/vec3(.302,.223,.159),d2=textureGrad(dT,u2,u2m*Dx*.233,u2m*Dy*.233).rgb/vec3(.302,.223,.159);
       vec3 dd=mix(mix(d1,d2,.30+.35*mx),vec3(1.),farK*.6);dd=pow(dd,vec3(1.55));
       // kuiv pealt, niiske ja kokku surutud roopa põhjas; värske jälg on kõige tumedam
       gWet=clamp(.40+(r.r-.5)*1.1+(mac-.5)*1.25+deep*.55-max(cav,0.)*.45+pass*.75-berm*.10-smoothstep(-.3,1.,edge)*.25,0.,1.);
       vec3 dry=mix(vec3(.285,.180,.108),vec3(.325,.225,.143),smoothstep(.45,.7,mac)),moist=vec3(.092,.053,.030);
-      vec3 dirt=mix(dry,moist,gWet)*mix(vec3(1.),dd,.95-.45*deep*(1.-farK))*(1.+cav*.34)*(.55+.9*r.g);
-      dirt*=mix(1.,.80,clamp(pass,0.,1.));
+      dirt=mix(dry,moist,gWet)*mix(vec3(1.),dd,.95-.45*deep*(1.-farK))*(1.+cav*.34)*(.55+.9*r.g);
+      dirt*=mix(1.,.80,clamp(pass,0.,1.));}
       diffuseColor.rgb=mix(grass*mix(1.,.70,smoothstep(1.9,.8,edge)),dirt,gMask);
       gRo=mix(1.,.97-.42*smoothstep(.55,1.,gWet)*(.4+.6*min(deep+pass,1.)),gMask);
       float bk=smoothstep(95.,30.,cd);
       if(bk>.01){vec2 gr=vec2(texture2D(fT,q+vec2(e,0.)).r-texture2D(fT,q-vec2(e,0.)).r,texture2D(fT,q+vec2(0.,e)).r-texture2D(fT,q-vec2(0.,e)).r)/${(2*FS).toFixed(5)};
         float e2=${(1/4096).toFixed(9)};vec2 tr=vec2(texture2D(dfT,q+vec2(e2,0.)).r-texture2D(dfT,q-vec2(e2,0.)).r,texture2D(dfT,q+vec2(0.,e2)).r-texture2D(dfT,q-vec2(0.,e2)).r)*-.55*(1.-farK);
-        vec2 k2=nrm(u2,1.);k2=mat2(.8,-.6,.6,.8)*k2;vec2 dn=mix(nrm(u1,1.),k2,.30+.35*mx)*(1.-farK)*(.78-.42*min(deep,1.))*mix(1.,.6,pass);
+        vec2 dn=vec2(0.);if(gMask>.004&&farK<.995){float mx=smoothstep(.35,.65,fb(wp.xz*.8+5.));vec2 u1=wp.xz*.59,u2=u2m*wp.xz*.233+.37;vec2 k2=nrm(u2,1.,u2m*Dx*.233,u2m*Dy*.233);k2=mat2(.8,-.6,.6,.8)*k2;dn=mix(nrm(u1,1.,Dx*.59,Dy*.59),k2,.30+.35*mx)*(1.-farK)*(.78-.42*min(deep,1.))*mix(1.,.6,pass);}
         gGrad=gr*1.15*bk+(tr+dn*.80)*gMask;}
       `:''}`).replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n normal=normalize(normal-(viewMatrix*vec4(gGrad.x,0.,gGrad.y,0.)).xyz);').replace('#include <roughnessmap_fragment>','float roughnessFactor=gRo;').replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\n material.specularColor=vec3(.03);material.specularF90=mix(.75,.16,smoothstep(.72,.98,gRo));')};
-  m.customProgramCacheKey=()=>'g4'+near;return m}
+  m.customProgramCacheKey=()=>'g5'+near;return m}
 /* pesastatud peenvõrgud: 8 cm ratta juures, siis 17 ja 33 cm */
-const FINE=[];function fineGrid(){const n=touch?120:208,L=touch?2:3;for(let k=0;k<L;k++){const c=(touch?.11:.083)*2**k,geo=new T3.BufferGeometry(),p=new Float32Array((n+1)*(n+1)*3),ix=new Uint32Array(n*n*6);let o=0;for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){const a=(j*(n+1)+i)*3;p[a]=(i-n/2)*c;p[a+2]=(j-n/2)*c;if(i<n&&j<n){const v=j*(n+1)+i;ix.set((i+j)%2?[v,v+n+1,v+1,v+1,v+n+1,v+n+2]:[v,v+n+1,v+n+2,v,v+n+2,v+1],o);o+=6}}geo.setAttribute('position',new T3.BufferAttribute(p,3));geo.setIndex(new T3.BufferAttribute(ix,1));
-    const uO={value:new T3.Vector3()},uH={value:new T3.Vector4(1,1,0,0)},m=new T3.Mesh(geo,ground3(2,{uO,uH,uE:{value:k===L-1?n/2*c:1e6}}));m.frustumCulled=false;m.receiveShadow=true;sc.add(m);FINE.push({m,c,w:n/2*c,uO,uH})}}
+const FINE=[];function fineGrid(){const n=touch?120:208,L=touch?2:3;for(let k=0;k<L;k++){const c=(touch?.11:.083)*2**k,geo=new T3.BufferGeometry(),p=new Float32Array((n+1)*(n+1)*3),ix=new Uint32Array(n*n*6);let o=0;for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){const a=(j*(n+1)+i)*3;p[a]=(i-n/2)*c;p[a+2]=(j-n/2)*c;if(i<n&&j<n&&!(k&&Math.max(Math.abs(i+.5-n/2),Math.abs(j+.5-n/2))<n/4-5)){const v=j*(n+1)+i;ix.set((i+j)%2?[v,v+n+1,v+1,v+1,v+n+1,v+n+2]:[v,v+n+1,v+n+2,v,v+n+2,v+1],o);o+=6}}geo.setAttribute('position',new T3.BufferAttribute(p,3));geo.setIndex(new T3.BufferAttribute(ix.slice(0,o),1));
+    const uO={value:new T3.Vector3()},uH={value:new T3.Vector4(1,1,0,0)},m=new T3.Mesh(geo,ground3(2,{uO,uH,uE:{value:k===L-1?n/2*c:1e6}}));m.frustumCulled=false;m.receiveShadow=true;m.renderOrder=6;sc.add(m);FINE.push({m,c,w:n/2*c,uO,uH})}}
 function fineMove(x,z){for(let k=0;k<FINE.length;k++){const f=FINE[k],s=f.c*4,X=Math.round(x/s)*s,Z=Math.round(z/s)*s,w=f.w-f.c*1.5;f.uO.value.set(X,0,Z);const lim=-G0-.6;(k+1<FINE.length?FINE[k+1].uH:HOLE.base).value.set(X-w,Z-w,X+w,Z+w)}}
 const lam=(c,o)=>new T3.MeshStandardMaterial(Object.assign({color:c,roughness:.8},o));
 const GROUND=[];
 { const st=touch?2:1,n=(GN-1)/st+1,geo=new T3.PlaneGeometry(A,A,n-1,n-1);geo.rotateX(-Math.PI/2);const p=geo.attributes.position;
   for(let j=0;j<n;j++)for(let i=0;i<n;i++)p.setXYZ(j*n+i,G0+i*st*CELL,H[j*st*GN+i*st],G0+j*st*CELL);
-  geo.computeVertexNormals();const q=new T3.Mesh(geo,ground3(1));q.receiveShadow=true;sc.add(q);GROUND.push(q);fineGrid();fineMove(TR.S[TR.fin].x,TR.S[TR.fin].z);
+  geo.computeVertexNormals();const q=new T3.Mesh(geo,ground3(1));q.receiveShadow=true;q.renderOrder=7;sc.add(q);GROUND.push(q);fineGrid();fineMove(TR.S[TR.fin].x,TR.S[TR.fin].z);
   const fg=new T3.PlaneGeometry(2000,2000,200,200);fg.rotateX(-Math.PI/2);{const p=fg.attributes.position,ix=[];for(let i=0;i<p.count;i++)p.setY(i,relief(p.getX(i),p.getZ(i))-.12);const o=fg.index.array;for(let i=0;i<o.length;i+=3){let x=0,z=0;for(let k=0;k<3;k++){x+=p.getX(o[i+k])/3;z+=p.getZ(o[i+k])/3}if(Math.abs(x)>80||Math.abs(z)>80)ix.push(o[i],o[i+1],o[i+2])}fg.setIndex(ix);fg.computeVertexNormals()}
-  const fm=new T3.Mesh(fg,ground3(0));fm.receiveShadow=true;sc.add(fm);
+  const fm=new T3.Mesh(fg,ground3(0));fm.receiveShadow=true;fm.renderOrder=8;sc.add(fm);
   // maantee
   const FV=p=>[(p[0]-675)*1.0418-13.8,(p[1]-495)*1.0418+.2];
   const ROAD=[[690,-60],[668,85],[650,200],[625,350],[600,480],[580,600],[572,650],[600,690],[660,735],[740,790],[800,860],[815,930],[790,992]].map(FV);
@@ -394,8 +403,8 @@ await nap();
 // Muru ei liigu: iga tutt ilmub oma juhuslikul kaugusel. Ühine kasvuriba kaamera ees nägi sõites välja nagu laine.
 const EDGE=(L,a=.18,b=.44,w=.06)=>`(1.-smoothstep(0.,${(L*w).toFixed(2)},cd-mix(${(L*a).toFixed(1)},${(L*b).toFixed(1)},fract(aI.z*7.31+aI.w*3.17))))`;
 function field(geo,mat,count,L,vert){const g=new T3.InstancedBufferGeometry();g.index=geo.index;for(const k in geo.attributes)g.setAttribute(k,geo.attributes[k]);const a=new Float32Array(count*4);for(let i=0;i<count;i++)a.set([rnd()*L,rnd()*L,rnd(),rnd()],i*4);g.setAttribute('aI',new T3.InstancedBufferAttribute(a,4));g.instanceCount=count;
-  const old=mat.onBeforeCompile;mat.onBeforeCompile=s=>{old&&old(s);MATTE(s,'.014','.10');s.uniforms.hT={value:HT};s.uniforms.fT={value:FT};s.uniforms.oT={value:TX.ortho};s.uniforms.uT=U.time;s.uniforms.cP=U.cpos;
-    s.vertexShader=`attribute vec4 aI;uniform sampler2D hT,oT,fT;uniform float uT;uniform vec3 cP;varying vec3 vT;varying float vK;${NOISE}\n`+s.vertexShader.replace('#include <begin_vertex>',`
+  const old=mat.onBeforeCompile;mat.onBeforeCompile=s=>{old&&old(s);MATTE(s,'.014','.10');s.uniforms.nzT={value:NZT};s.uniforms.hT={value:HT};s.uniforms.fT={value:FT};s.uniforms.oT={value:TX.ortho};s.uniforms.uT=U.time;s.uniforms.cP=U.cpos;
+    s.vertexShader=`attribute vec4 aI;uniform sampler2D hT,oT,fT;uniform float uT;uniform vec3 cP;varying vec3 vT;varying float vK;${NOISET}\n`+s.vertexShader.replace('#include <begin_vertex>',`
       vec2 bp=mod(aI.xy-cP.xz+${(L/2).toFixed(1)},${L.toFixed(1)})-${(L/2).toFixed(1)};vec3 wp=vec3(bp.x+cP.x,0.,bp.y+cP.z);vec2 q=(wp.xz-(${G0.toFixed(1)}))/${A.toFixed(1)};vec4 hh=texture2D(hT,q*${((GN-1)/GN).toFixed(6)}+${(.5/GN).toFixed(6)});float cd=length(bp);
       float ok=step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.);float an=aI.z*6.283;mat2 ro=mat2(cos(an),sin(an),-sin(an),cos(an));vec3 transformed=position;float sz=1.;${ORT}
       vec4 cl=projectionMatrix*viewMatrix*vec4(wp.x,hh.r,wp.z,1.);
@@ -596,7 +605,7 @@ const MOTO={};for(const k in AS.moto){const im=new Image();im.src=AS.moto[k];awa
 const MM={hplast:[0xffffff,.33,0,MOTO.plast],hfact:[0xffffff,.42,0,MOTO.fact],hpoly:[0xffffff,.66,0,MOTO.poly],halloy:[0xffffff,.42,.55,MOTO.alloy],hdec:[0xffffff,.42,.55,MOTO.poly],rubber:[0x1c1b1a,.90,0],rim:[0x141518,.38,.75],hub:[0xa4a8ad,.38,.95],disc:[0x8f9398,.30,1],steel:[0x8d9195,.36,1],frame:[0x1b2230,.40,.25],alu:[0xb2b5b9,.34,1],engine:[0x74777b,.52,.80],magnes:[0x3a3d42,.46,.70],sil:[0xb9bcc0,.33,.95],carb:[0x26282b,.34,.10],pipe:[0xc4beb6,.27,1],rad:[0x9a9da0,.5,.8],chain:[0x5f6265,.42,.9],hose:[0x131315,.62,0],cap:[0x2f7fd0,.32,.8],kill:[0xc22a24,.5,0],black:[0x1a1b1d,.60,0],plast:[0xffffff,.38,0,GFX,[1/2,0,.6,1/1.6,0,-.25]],plast2:[0x23262b,.46,0],plastg:[0xf1f1ee,.36,0],ffend:[0xffffff,.38,0,FFD,[1/.83,0,-.25/.83,1/.20,0,.5]],rfend:[0xffffff,.38,0,RFD,[1/.62,0,1.06/.62,1/.20,0,.5]],swing:[0xffffff,.40,.75,SWG,[1/.8,0,.85/.8,1,0,0]],gogf:[0xf0476a,.4,0],buck:[0xe9e7e2,.4,0],buckb:[0x19191b,.45,0],plastw:[0xffffff,.40,0,GRD,[1/.32,0,-.52/.32,1/1.6*0+1/1.6,0,0]],seat:[0x1b1c1f,.86,0],fork:[0xb0b3b6,.36,.90],chrome:[0xd9dbde,.12,1],blk2:[0x1f2125,.42,.55],numb:[0xffffff,.36,0,NUM,[1/.235,0,.5,1/.30,0,-.895/.30]],bar:[0x23262b,.34,.75],pad:[0x17181a,.8,0],grip:[0x1a1a1b,.92,0],spring:[0xeef0f2,.36,.1],pants:[0xdcdcd8,.86,0,PAN,[1/.8,0,.65,1/.72,0,-.62/.72]],jersey:[0xdededa,.88,0,JER,[1,0,0,1,0,0]],boot:[0xffffff,.50,0,BOO,[1/.45,0,.2/.45,1/.55,0,.13/.55]],sole:[0x2a1a1f,.85,0],glove:[0x3a2f24,.82,0],glovek:[0x15161a,.6,0],bootk:[0x17181b,.62,0],bootw:[0xe6e4df,.46,0],helm:[0xffffff,.30,0,HEL,[1/.45,0,.2/.45,1/.36,0,.5]],peak:[0xffffff,.34,0,PEK,[1/.36,0,.06/.36,1/.28,0,.5]],lens:[0x1d5a86,.05,1],strap:[0xffffff,.7,0,STR,[-1/4.9,0,.5,1/.050,0,.5]],brace:[0x17181a,.45,.05]};
 const b64=(q,T)=>new T(Uint8Array.from(atob(q),c=>c.charCodeAt(0)).buffer);
 const FAX=V3(0,.3565,.7385),RAX=V3(0,.3315,-.7385),STP=V3(0,1.0,.339),SWP=V3(0,.438,-.176),FDIR=V3(0,-1,.51).normalize(),SAX=FDIR.clone().negate();
-const GEO=MODEL.parts.map(p=>{const g=new T3.BufferGeometry(),q=b64(p.p,Int16Array),f=new Float32Array(q.length),o={wf:FAX,wr:RAX}[p.g];for(let i=0;i<q.length;i+=3){f[i]=q[i]/8192;f[i+1]=q[i+1]/8192-(o?o.y:0);f[i+2]=q[i+2]/8192-(o?o.z:0)}g.setAttribute('position',new T3.BufferAttribute(f,3));g.setAttribute('normal',new T3.BufferAttribute(b64(p.n,Int8Array),3,true));g.setAttribute('color',new T3.BufferAttribute(b64(p.c,Uint8Array),4,true));if(p.u){const u=b64(p.u,Int16Array),k=MM[p.m][4]||[1,0,0,1,0,0],w=new Float32Array(u.length);for(let i=0;i<u.length;i+=2){w[i]=u[i]/8192*k[0]+k[2];let y=u[i+1]/8192;if(p.m==='plastw'||p.m==='swing'){const L=y>.9?1:0,[a,b]=p.m==='swing'?[.25,.3]:[.28,.42];w[i+1]=(clamp((y-L*.8-a)/b,.004,.996)+L)/2}else w[i+1]=y*k[3]+k[5]}g.setAttribute('uv',new T3.BufferAttribute(w,2))}if(p.bi){g.setAttribute('skinIndex',new T3.BufferAttribute(b64(p.bi,Uint8Array),4));{const w8=b64(p.bw,Uint8Array),wf=new Float32Array(w8.length);for(let i=0;i<w8.length;i+=4){const s=w8[i]+w8[i+1]+w8[i+2]+w8[i+3]||1;for(let j=0;j<4;j++)wf[i+j]=w8[i+j]/s}g.setAttribute('skinWeight',new T3.BufferAttribute(wf,4))}}const ix=b64(touch&&p.l||p.f,p.w?Uint32Array:Uint16Array);if(touch&&p.l){ // telefonis kergem mudel: ainult vajalikud tipud
+const GEO=MODEL.parts.map(p=>{const g=new T3.BufferGeometry(),q=b64(p.p,Int16Array),f=new Float32Array(q.length),o={wf:FAX,wr:RAX}[p.g];for(let i=0;i<q.length;i+=3){f[i]=q[i]/8192;f[i+1]=q[i+1]/8192-(o?o.y:0);f[i+2]=q[i+2]/8192-(o?o.z:0)}g.setAttribute('position',new T3.BufferAttribute(f,3));g.setAttribute('normal',new T3.BufferAttribute(b64(p.n,Int8Array),3,true));g.setAttribute('color',new T3.BufferAttribute(b64(p.c,Uint8Array),4,true));if(p.u){const u=b64(p.u,Int16Array),k=MM[p.m][4]||[1,0,0,1,0,0],w=new Float32Array(u.length);for(let i=0;i<u.length;i+=2){w[i]=u[i]/8192*k[0]+k[2];let y=u[i+1]/8192;if(p.m==='plastw'||p.m==='swing'){const L=y>.9?1:0,[a,b]=p.m==='swing'?[.25,.3]:[.28,.42];w[i+1]=(clamp((y-L*.8-a)/b,.004,.996)+L)/2}else w[i+1]=y*k[3]+k[5]}g.setAttribute('uv',new T3.BufferAttribute(w,2))}if(p.bi){g.setAttribute('skinIndex',new T3.BufferAttribute(b64(p.bi,Uint8Array),4));{const w8=b64(p.bw,Uint8Array),wf=new Float32Array(w8.length);for(let i=0;i<w8.length;i+=4){const s=w8[i]+w8[i+1]+w8[i+2]+w8[i+3]||1;for(let j=0;j<4;j++)wf[i+j]=w8[i+j]/s}g.setAttribute('skinWeight',new T3.BufferAttribute(wf,4))}}if(!touch&&p.l)g.userData.l=()=>new T3.BufferAttribute(b64(p.l,p.w?Uint32Array:Uint16Array),1);const ix=b64(touch&&p.l||p.f,p.w?Uint32Array:Uint16Array);if(touch&&p.l){ // telefonis kergem mudel: ainult vajalikud tipud
     const n=g.attributes.position.count,mp=new Int32Array(n).fill(-1),us=[];for(let i=0;i<ix.length;i++){const k=ix[i];if(mp[k]<0){mp[k]=us.length;us.push(k)}ix[i]=mp[k]}
     for(const k in g.attributes){const a=g.attributes[k],z=a.itemSize,o=new a.array.constructor(us.length*z);us.forEach((q,i)=>{for(let j=0;j<z;j++)o[i*z+j]=a.array[q*z+j]});g.setAttribute(k,new T3.BufferAttribute(o,z,a.normalized))}}
   g.setIndex(new T3.BufferAttribute(ix,1));return g});
@@ -717,11 +726,11 @@ let post=null;if(!touch){const ld=new T3.WebGLRenderTarget(4,4,{type:T3.Unsigned
      // ainult kuju serval (sügavuse hüpe), et trükitud kirjad ja tekstuurid jääksid teravaks
      if(hi-lo>max(.045,hi*.11)&&abs(e1+e2-2.*e0)+abs(e3+e4-2.*e0)>e0*.035){vec2 q=vec2(-((a+b)-(c+d)),(a+c)-(b+d));q=clamp(q/(min(abs(q.x),abs(q.y))+max((a+b+c+d)*.03125,.0078)),-8.,8.)*px;vec3 A=.5*(texture2D(t,v+q*(1./3.-.5)).rgb+texture2D(t,v+q*(2./3.-.5)).rgb),B=A*.5+.25*(texture2D(t,v-q*.5).rgb+texture2D(t,v+q*.5).rgb);float l=L(B);o=(l<lo||l>hi)?A:B;}
      float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5);gl_FragColor=vec4(o+(n-.5)*.009,1.);}`});
-  const a=fq(bl),f=fq(fm),x=fq(fx);post={lite(){post.q(0,0)},q(ao,ms){fm.uniforms.aq.value=ao;if(rt.samples!==ms){rt.samples=ms;rt.dispose()}},size(w,h){rt.setSize(w,h);ld.setSize(w,h);fx.uniforms.px.value.set(1/w,1/h);fm.uniforms.ar.value=w/h;fm.uniforms.px.value.set(1/w,1/h);br.forEach(x=>x.setSize(w>>2,h>>2))},render(sp){R.setRenderTarget(rt);R.render(sc,cam);bl.uniforms.t.value=rt.texture;bl.uniforms.th.value=1;bl.uniforms.d.value.set(4/rt.width,0);R.setRenderTarget(br[0]);R.render(a,oc);bl.uniforms.t.value=br[0].texture;bl.uniforms.th.value=0;bl.uniforms.d.value.set(0,4/rt.height);R.setRenderTarget(br[1]);R.render(a,oc);fm.uniforms.sp.value=sp;R.setRenderTarget(ld);R.render(f,oc);R.setRenderTarget(null);R.render(x,oc)}}}
+  const a=fq(bl),f=fq(fm),x=fq(fx);post={rt,passes:[[a,br[0]],[f,ld],[x,null]],oc,lite(){post.q(0,0)},q(ao,ms){fm.uniforms.aq.value=ao;if(rt.samples!==ms){rt.samples=ms;rt.dispose()}},size(w,h){rt.setSize(w,h);ld.setSize(w,h);fx.uniforms.px.value.set(1/w,1/h);fm.uniforms.ar.value=w/h;fm.uniforms.px.value.set(1/w,1/h);br.forEach(x=>x.setSize(w>>2,h>>2))},render(sp){R.setRenderTarget(rt);R.render(sc,cam);bl.uniforms.t.value=rt.texture;bl.uniforms.th.value=1;bl.uniforms.d.value.set(4/rt.width,0);R.setRenderTarget(br[0]);R.render(a,oc);bl.uniforms.t.value=br[0].texture;bl.uniforms.th.value=0;bl.uniforms.d.value.set(0,4/rt.height);R.setRenderTarget(br[1]);R.render(a,oc);fm.uniforms.sp.value=sp;R.setRenderTarget(ld);R.render(f,oc);R.setRenderTarget(null);R.render(x,oc)}}}
 
 /* Liikumatu varjukaart: üks kord, ilma ratta, tüdrukute, tolmu ja väravata; maapind heidab varju ainult siin */
 const staticShadows=()=>{const hid=[];const h=o=>{if(o&&o.visible){hid.push(o);o.visible=false}};h(bike.root);h(ghost.root);h(clodM);h(GATEM.piv);sc.traverse(o=>{if(o.isSkinnedMesh&&o.visible)h(o)});for(const m of GROUND)m.castShadow=true;
-  const t=new T3.WebGLRenderTarget(4,4),sn=sun.castShadow;sunF.shadow.needsUpdate=true;R.setRenderTarget(t);R.render(sc,cam);R.setRenderTarget(null);t.dispose();for(const m of GROUND)m.castShadow=false;hid.forEach(o=>o.visible=true)};
+  const t=new T3.WebGLRenderTarget(4,4),sn=sun.castShadow;sunF.shadow.needsUpdate=true;R.setRenderTarget(touch?null:t);R.render(sc,cam);R.setRenderTarget(null);t.dispose();for(const m of GROUND)m.castShadow=false;hid.forEach(o=>o.visible=true)};
 /* ============ STARDITÜDRUKUD ============ */
 const GIRLS=await(async()=>{
   const M=JSON.parse(await new Response(new Blob([Uint8Array.from(atob(AS.girl),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).text()),J={};for(const k in M.J)J[k]=V3(...M.J[k]);
@@ -1040,19 +1049,33 @@ function tick(dt){pollPad();if(mode==='pause')return;if(B.sv)dt*=.34;acc_+=dt;co
   if(msgT>0){msgT-=dt;if(msgT<=0)$('msg').textContent=''}}
 // kui arvuti või telefon ei jõua, vähendame samm-sammult koormust
 /* GRAAFIKA TASEMED: muudavad ainult joonistamist. Automaatne = Kõrge, mis läheb aeglases arvutis ise kergemaks */
-const GQ=[['Automaatne',1.75,4096,1,1,4],['Madal',1,1024,.35,0,0],['Keskmine',1.25,2048,.6,1,4],['Kõrge',1.75,4096,1,1,4],['Ultra',2.5,4096,1.25,1,4]];
+const GQ=[['Automaatne',1.25,4096,1,1,4],['Madal',1,1024,.35,0,0],['Keskmine',1.25,2048,.6,1,4],['Kõrge',1.75,4096,1,1,4],['Ultra',2.5,4096,1.25,1,4]];
 let gq=touch?0:Math.max(0,Math.min(4,store.get('jarve-gfx')|0));const FLD=[GRASS,...GRASS2],FLN=FLD.map(f=>f.geometry.instanceCount),FLM=FLD.map(f=>f.geometry.attributes.aI.count);
+/* Lihtsamad varjud: liikuvasse varjukaarti jäävad ainult tsikkel ja sõitja, muu vari tuleb liikumatust kaardist. Valgusteid EI TOHI sõidu ajal sisse-välja lülitada: siis kompileeritakse kõik varjutajad uuesti ja mäng seisab sekundeid. */
+let CAST=null;const cast=on=>{if(!CAST){if(on)return;CAST=[];sc.traverse(o=>{if(o.castShadow&&o.isMesh){let p=o;while(p&&p!==bike.root)p=p.parent;if(!p)CAST.push(o)}})}CAST.forEach(o=>o.castShadow=on)};
 function setGfx(k){gq=k;const[,p,sm,gr,ao,ms]=GQ[k];lvl=0;slow=0;pr=Math.min(devicePixelRatio||1,touch?1.6:p);if(k===4)pr=Math.max(pr,Math.min(2,(devicePixelRatio||1)*1.25));FLD.forEach((f,i)=>f.geometry.instanceCount=Math.min(FLM[i],Math.floor(FLN[i]*gr)));
-  if(!touch){sun.visible=true;sun.castShadow=true;sunF.intensity=0;if(sun.shadow.mapSize.x!==sm){sun.shadow.mapSize.set(sm,sm);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}post&&post.q(ao,ms)}R.setPixelRatio(pr);size();$('bGfx').textContent='Graafika: '+GQ[k][0].toLowerCase()}
+  cast(true);if(!touch){if(sun.shadow.mapSize.x!==sm){sun.shadow.mapSize.set(sm,sm);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}post&&post.q(ao,ms)}R.setPixelRatio(pr);size();$('bGfx').textContent='Graafika: '+GQ[k][0].toLowerCase()}
 $('bGfx').onclick=e=>{setGfx((gq+1)%5);store.set('jarve-gfx',gq);e.currentTarget.blur()};
-function easier(){if(gq>0)return;lvl++;if(lvl===1){pr=Math.min(pr,1)}else if(lvl===2){for(const f of FLD)f.geometry.instanceCount=Math.floor(f.geometry.instanceCount*.5);pr=Math.min(pr,.85)}else if(lvl===3){post&&post.lite()}else if(lvl===4){sun.castShadow=false;sunF.intensity=sun.intensity;sun.visible=false;pr=.8}else pr=Math.max(.55,pr*.85);R.setPixelRatio(pr);size()}
+/* Automaatne graafika: kõigepealt see, mis graafikakaardilt kõige rohkem aega võtab ja silma kõige vähem hakkab; pildi teravus viimasena. */
+function easier(){if(gq>0)return;lvl++;const gr=k=>{for(const f of FLD)f.geometry.instanceCount=Math.floor(f.geometry.instanceCount*k)};
+  if(lvl===1){pr=Math.min(pr,1);post&&post.q(1,2)}
+  else if(lvl===2){gr(.6);if(!touch)for(const g of GEO)if(g.userData.l){g.setIndex(g.userData.l());g.userData.l=null}post&&post.q(0,2)}
+  else if(lvl===4){gr(.6);post&&post.q(0,0)}
+  else if(lvl===5){cast(false);pr=Math.min(pr,.85)}
+  else pr=Math.max(.6,pr*(GPU.ms>0?clamp(Math.sqrt(12/GPU.ms),.72,.93):.88));R.setPixelRatio(pr);size()}
+/* Graafikakaardi päris aeg (kus brauser seda näitab): kui pilt hakib muul põhjusel (akurežiim, teine programm, brauser ise), siis pildi udusemaks tegemine ei aita ja seda ei tehta. Kui varu on, läheb pilt teravamaks tagasi. */
+const GPU=(()=>{const g=R.getContext();let x=touch?null:g.getExtension('EXT_disjoint_timer_query_webgl2'),q=null,w=0,n=0,bad=0,up=0;const o={ms:-1,js:0,c:0,new(){o.ms=-1;o.c=0},ok:()=>o.c>9,
+  on(){if(!x||q||n++%4)return false;q=g.createQuery();g.beginQuery(x.TIME_ELAPSED_EXT,q);return true},off(){g.endQuery(x.TIME_ELAPSED_EXT);w=0},
+  poll(){if(!q)return;if(g.getQueryParameter(q,g.QUERY_RESULT_AVAILABLE)){if(!g.getParameter(x.GPU_DISJOINT_EXT)){const m=g.getQueryParameter(q,g.QUERY_RESULT)/1e6;if(m>0){if(++o.c>3)o.ms=o.ms<0?m:lerp(o.ms,m,.2);bad=0}else if(++bad>40)x=null}g.deleteQuery(q);q=null}else if(++w>120){g.deleteQuery(q);q=null;if(++bad>5)x=null}},
+  hard(){return !x||o.ok()&&(o.ms>12.5||o.js>10)},
+  room(){if(gq>0||!x||lvl<3||pr>=1||up>5||!o.ok()||o.ms>8.5)return false;up++;pr=Math.min(1,pr*clamp(Math.sqrt(10.5/o.ms),1.1,1.3));R.setPixelRatio(pr);size();o.new();return true}};return o})();
 let fav=1/60,fdr=0,fpsN=0,fpsT=0;
 function frame(t){requestAnimationFrame(frame);if(window.__hold)return;const rd=(t-last)/1000||.016;last=t;
   // kaadri kestus silutakse: üksik hilinenud kaader ei tee hüpet, viga jaotatakse järgmistele laiali
   let dt=Math.min(.05,rd);if(rd<.1){fav=lerp(fav,rd,.06);fdr+=rd-fav;const f=clamp(fdr*.12,-.002,.002);fdr-=f;dt=Math.min(.05,fav+f);fdr=clamp(fdr,-.05,.05)}else fdr=0;
-  fpsN++;if(t-fpsT>500){const e=$('fps');if(e&&!$('tune').hidden)e.textContent=Math.round(fpsN*1000/(t-fpsT))+' kaadrit/s · '+R.domElement.width+'×'+R.domElement.height;fpsN=0;fpsT=t}
-  if(!document.hidden&&rd<.5){slow=lerp(slow,rd,.03);if(slow>(mode==='ride'?.030:.0235)&&t-bootT>(mode==='ride'?6000:1600)){easier();bootT=t;slow=.016}}
-  tick(dt);draw(mode==='pause'?0:dt);sound(dt)}
+  fpsN++;if(t-fpsT>500){const e=$('fps');if(e&&!$('tune').hidden)e.textContent=Math.round(fpsN*1000/(t-fpsT))+' kaadrit/s · '+R.domElement.width+'×'+R.domElement.height+(GPU.ms>0?' · '+GPU.ms.toFixed(1)+' ms':'');fpsN=0;fpsT=t}
+  if(!document.hidden&&rd<.5){slow=lerp(slow,rd,.03);if(slow>(mode==='ride'?.030:.0235)&&t-bootT>(mode==='ride'?6000:1600)){if(GPU.hard()){easier();GPU.new()}else GPU.room();bootT=t;slow=.016}else if(t-bootT>5000&&GPU.room())bootT=t}
+  GPU.poll();const j0=performance.now();tick(dt);const gq_=GPU.on();draw(mode==='pause'?0:dt);if(gq_)GPU.off();sound(dt);GPU.js=lerp(GPU.js,performance.now()-j0,.05)}
 function size(){
   if(touch){ROT=innerHeight>innerWidth;const b=document.body,w=VW(),h=VH();b.classList.toggle('rot',ROT);b.classList.toggle('ph',Math.min(w,h)<=560);b.style.width=w+'px';b.style.height=h+'px';b.style.transform=ROT?`translate(${innerWidth}px,0) rotate(90deg)`:''}
   R.setSize(VW(),VH(),false);if(post)post.size(Math.round(VW()*pr),Math.round(VH()*pr));cam.aspect=VW()/VH();cam.updateProjectionMatrix()}
@@ -1101,8 +1124,18 @@ $('bGo').onclick=()=>{if(mode==='menu')newRun();ride()};$('bRest').onclick=()=>{
 document.querySelectorAll('#tools button').forEach(x=>x.addEventListener('click',()=>x.blur()));$('bTune').onclick=tuneT;$('bCam').onclick=view;$('bMenu').onclick=pause;const sT=()=>$('bSnd').textContent='Heli: '+(mute?'väljas':'sees');$('bSnd').onclick=()=>{mute=!mute;store.set('jarve-mute',mute);sT()};
 sT();fUI();mapInit();loadBest();place(TR.fin+40);size();ui();
 
+/* Kõik varjutajad, pildid ja võrgud valmis ENNE mängu, taustal (KHR_parallel_shader_compile). Mängu ajal ei tohi midagi kompileeruda: test lk.py. */
+{const LD=m=>{const e=$('load');if(e)e.textContent=m},nap=ms=>new Promise(r=>setTimeout(r,ms));
+setGfx(gq);LD('Valmistan graafikat…');await nap(30);
+const J=[],P=R.info.programs;R.setRenderTarget(post?post.rt:null);J.push(R.compileAsync(sc,cam));bike.fp(true);J.push(R.compileAsync(sc,cam));bike.fp(false);
+if(post)for(const[s,t]of post.passes){R.setRenderTarget(t);J.push(R.compileAsync(s,post.oc))}R.setRenderTarget(null);
+let ok=false;Promise.all(J).then(()=>ok=true);for(let t0=performance.now();!ok&&performance.now()-t0<9e4;){await nap(80);let n=0;for(const p of P)if(p.isReady())n++;LD('Valmistan graafikat… '+Math.min(99,Math.round(n/P.length*100))+' %')}
+LD('Kohe valmis…');await nap(30);const TX=new Set();sc.traverse(o=>{for(const m of[].concat(o.material||[]))for(const k in m)if(m[k]&&m[k].isTexture&&!m[k].isRenderTargetTexture)TX.add(m[k])});let c=0;for(const t of TX){if(t.image)R.initTexture(t);if(++c%6===0)await nap(0)}
+draw(.016);await nap(0);
+// üks kaader, kus on kõik korraga näha (ka stardi, kiivrivaate ja kauged asjad): puhvrid ja pildid jõuavad graafikakaardile siin, mitte keset sõitu
+const V=[];sc.traverse(o=>{V.push([o,o.visible,o.frustumCulled]);if(!o.isLight){o.visible=true;o.frustumCulled=false}});bike.fp(true);post?post.render(0):R.render(sc,cam);bike.fp(false);post?post.render(0):R.render(sc,cam);for(const[o,v,f]of V){o.visible=v;o.frustumCulled=f}
+await nap(0);draw(.016);$('load').remove();bootT=last=performance.now();requestAnimationFrame(frame)}
 if(window.__hold)window.__t={B,TUNE,TUNE_DEFAULTS,RL,step,tick,draw,H,H0,FD,fdAt,sync:terrainSync,get TR(){return TR},set(m){mode=m;ui()},newRun,keys,pilot,st:()=>({mode,lapT,lapOn,best,laps,crashT,cnt,awayT}),cam:v=>{camMode=v;camSnap=true},R,place,cam3:cam,sc,get post(){return post},audio,sound,get eng(){return eng},get AC(){return AC},BANDS,rst(){newRun();cnt=0}};
-setGfx(gq);for(const d of dust)d.s.visible=true;ghost.root.visible=true;R.compile(sc,cam);draw(.016);for(const d of dust)d.s.visible=d.l>0;ghost.root.visible=false;$('load').remove();bootT=performance.now();requestAnimationFrame(frame);
 </script>
 </body>
 </html>
