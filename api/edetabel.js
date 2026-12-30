@@ -1,7 +1,8 @@
 /* Järve krossiraja edetabel. Vercel: /api/edetabel, andmed Upstash Redises (KV_REST_API_URL, KV_REST_API_TOKEN on Verceli seadetes, mitte siin).
    GET  -> {s:[[krossikas 50 parimat],[külgvanker]]}, rida {n nimi, t ms/1000, nr, b tsikli värv, k riiete värv}
-   POST {n,v,t(ms),nr,b,k,p,vana?} -> {koht,t,s} või {viga:'nimi'|'voetud'|'aeg'|'tihti'|'server'}
-   Kirja läheb ainult hüüdnimi, aeg, number ja värvid. Nimi kuulub seadmele, mis selle esimesena võttis (juhuslik võti küpsises, andmebaasis ainult räsi). */
+   POST {n,v,t(ms),nr,b,k,p,vana?} -> {koht,t,s} või {viga:'nimi'|'aeg'|'tihti'|'server'}
+   Kirja läheb ainult hüüdnimi, aeg, number ja värvid. Sama nimega võib sõita igas seadmes: ühel nimel on üks rida ja alles jääb parim aeg.
+   Seade, mis nime esimesena kirja pani (juhuslik võti küpsises, andmebaasis ainult räsi), saab selle hiljem ümber nimetada. */
 const { createHash, randomBytes } = require('crypto');
 const E = process.env.VERCEL_ENV === 'production' ? 'kr:' : 'krt:', TOP = 50;
 const VARV = ['valge', 'punane', 'sinine', 'roheline', 'kollane', 'must'], RIIE = ['pruun', 'punane', 'sinine', 'roheline', 'roosa', 'must'];
@@ -55,13 +56,17 @@ module.exports = async function (req, res) {
     const ip = sha('krossimang' + String(req.headers['x-forwarded-for'] || '').split(',')[0]), rl = E + 'rl:' + ip + ':' + Math.floor(Date.now() / 60000);
     let voti = (/(?:^|;\s*)krossi=([0-9a-f]{48})(?:;|$)/.exec(req.headers.cookie || '') || [])[1]; if (!voti) voti = randomBytes(24).toString('hex');
     const om = sha(voti), vana = typeof b.vana === 'string' ? b.vana.toLowerCase().slice(0, 16) : '';
-    const [kordi, , , omanik, vanaOm] = await redis([['INCR', rl], ['EXPIRE', rl, 120], ['HSETNX', E + 'om', id, om], ['HGET', E + 'om', id], ['HGET', E + 'om', vana || '-']]);
-    if (kordi > 12) return vasta(429, { viga: 'tihti' });
-    if (omanik !== om) return vasta(409, { viga: 'voetud' });
+    let [kordi, , , vanaOm, enne] = await redis([['INCR', rl], ['EXPIRE', rl, 120], ['HSETNX', E + 'om', id, om], ['HGET', E + 'om', vana || '-'], ['ZSCORE', E + 'z:' + v, id]]);
+    if (kordi > 40) return vasta(429, { viga: 'tihti' });
     res.setHeader('set-cookie', 'krossi=' + voti + '; Path=/api/edetabel; Max-Age=34560000; HttpOnly; Secure; SameSite=Lax');
-    if (vana && vana !== id && vanaOm === om) await redis([['ZREM', E + 'z:0', vana], ['ZREM', E + 'z:1', vana], ['HDEL', E + 'h:0', vana], ['HDEL', E + 'h:1', vana], ['HDEL', E + 'om', vana]]);
+    if (vana && vana !== id && vanaOm === om) { // nimevahetus: vana nime ajad kolivad uue nime alla, kui need on paremad
+      const w = [0, 1], q = await redis(w.flatMap(x => [['ZSCORE', E + 'z:' + x, vana], ['HGET', E + 'h:' + x, vana], ['ZSCORE', E + 'z:' + x, id]])), c = [];
+      for (const x of w) { const [a, h, u] = q.slice(x * 3, x * 3 + 3); if (a !== null && (u === null || +a < +u)) { let d = {}; try { d = JSON.parse(h) || {}; } catch (e) {} c.push(['ZADD', E + 'z:' + x, 'LT', +a, id], ['HSET', E + 'h:' + x, id, JSON.stringify({ ...d, n: nimi })]); if (x === v) enne = +a; } c.push(['ZREM', E + 'z:' + x, vana], ['HDEL', E + 'h:' + x, vana]); }
+      c.push(['HDEL', E + 'om', vana]); await redis(c);
+    }
     const nr = Number.isInteger(b.nr) && b.nr > 0 && b.nr < 1000 ? b.nr : 0, rida = JSON.stringify({ n: nimi, nr, b: VARV.includes(b.b) ? b.b : VARV[0], k: RIIE.includes(b.k) ? b.k : RIIE[0], d: new Date().toISOString().slice(0, 10) });
-    const [, , koht, aeg] = await redis([['ZADD', E + 'z:' + v, 'LT', b.t, id], ['HSET', E + 'h:' + v, id, rida], ['ZRANK', E + 'z:' + v, id], ['ZSCORE', E + 'z:' + v, id]]);
+    if (enne === null || b.t <= +enne) await redis([['ZADD', E + 'z:' + v, 'LT', b.t, id], ['HSET', E + 'h:' + v, id, rida]]); // aeglasem ring ei muuda midagi
+    const [koht, aeg] = await redis([['ZRANK', E + 'z:' + v, id], ['ZSCORE', E + 'z:' + v, id]]);
     return vasta(200, { koht: koht + 1, t: aeg / 1000, s: await tabel() });
   } catch (e) { console.error('edetabel:', e && e.message); return vasta(503, { viga: 'server' }); }
 };

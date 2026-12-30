@@ -1454,8 +1454,7 @@ if(touch)for(const id of['nr','nm'])$(id).addEventListener('blur',()=>setTimeout
   /* saadab oma parima ringi, kui seda selle nimega veel saadetud ei ole */
   async send(v,quiet){const b=LB.mine(v);if(!url||!LB.nm||!b||!b.g)return;const id=LB.nm+'|'+b.t.toFixed(3);if(store.get('jarve-saadetud'+v)===id||LB['w'+v])return;LB['w'+v]=1;
     try{const p=[];for(const q of b.g)p.push(Math.round(q[0]*10),Math.round(q[2]*10));const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({n:LB.nm,v,t:Math.round(b.t*1000),nr:+LIV.n[v],b:LIV.b,k:LIV.k,p,vana:LB.van||undefined})}),j=await r.json().catch(()=>({}));
-      if(r.ok){store.set('jarve-saadetud'+v,id);if(Array.isArray(j.s)){LB.s=j.s;LB.at=Date.now()}S('');if(mode==='ride')hint('Edetabelis '+j.koht+'. koht',4);else S('Edetabelis '+j.koht+'. koht ('+(v?'külgvanker':'krossikas')+')')}
-      else if(j.viga==='voetud'){LB.tkn=LB.nm;S('See nimi on juba võetud. Vali teine.',1);if(mode==='ride')hint('Nimi „'+LB.nm+'” on võetud. Vali peamenüüs teine, siis läheb aeg kirja',5)}
+      if(r.ok){store.set('jarve-saadetud'+v,id);if(Array.isArray(j.s)){LB.s=j.s;LB.at=Date.now()}S('');const p2=j.t<b.t-.0015;if(mode==='ride')hint(p2?'Nimega „'+LB.nm+'” on kirjas parem aeg '+fmt(j.t):'Edetabelis '+j.koht+'. koht',4);else S(p2?'Nimega „'+LB.nm+'” on kirjas parem aeg '+fmt(j.t)+'. Kui see ei ole sinu oma, vali teine nimi.':'Edetabelis '+j.koht+'. koht ('+(v?'külgvanker':'krossikas')+')')}
       else if(j.viga==='nimi')S('See nimi ei sobi. Vali teine.',1);else if(j.viga==='aeg')store.set('jarve-saadetud'+v,id);else if(!quiet)S('Edetabel ei vasta praegu. Proovin hiljem uuesti.',1)}
     catch(e){if(!quiet)S('Edetabel ei vasta praegu. Proovin hiljem uuesti.',1)}LB['w'+v]=0;LB.draw();rekT();bestT()},
   lap(v){if(!url)return;if(LB.nm)LB.send(v);else if(!LB.told){LB.told=1;setTimeout(()=>{if(mode==='ride')hint('Kirjuta peamenüüs oma nimi, siis läheb aeg edetabelisse',5)},3200)}},
@@ -1466,7 +1465,7 @@ if(touch)for(const id of['nr','nm'])$(id).addEventListener('blur',()=>setTimeout
  const nm=$('nm');nm.value=LB.nm;const both=async()=>{await LB.send(0);await LB.send(1);LB.van=''},okT=()=>url?LB.mine(0)||LB.mine(1)?'Saadan aja…':'Parim ring läheb selle nimega edetabelisse. Nimi ja aeg on kõigile näha.':'Edetabel töötab kodulehel.';
  const move=(o,v)=>{for(const i of[0,1]){LB.nm=o;const k=key(i),a=store.get(k);LB.nm=v;const b=store.get(key(i));if(a&&a.t&&(!b||!(b.t<=a.t)))store.set(key(i),a);if(a)store.set(k,null)}loadBest()};
  const ok=()=>{const v=nm.value.normalize('NFC').replace(/\s+/g,' ').trim(),o=LB.nm;nm.value=v;if(v===o)return;if(v&&!okNm(v)){S('Nimi: 2–16 tähte või numbrit.',1);return}
-  if(v.toLowerCase()===o.toLowerCase()||!o||v&&o===LB.tkn){if(!o||o===LB.tkn)move(o,v);LB.tkn='';LB.nm=v;store.set('jarve-nimi',v);loadBest();rekT();S(okT());both();return}
+  if(v.toLowerCase()===o.toLowerCase()||!o){if(!o)move('',v);LB.nm=v;store.set('jarve-nimi',v);loadBest();rekT();S(okT());both();return}
   const had=LB.mine(0)||LB.mine(1);LB.nm=v;store.set('jarve-nimi',v);loadBest();rekT();if(!v){S('');return}
   /* nimi muutus: sama sõitja parandas nime või tuli teine sõitja */
   if(had&&!LB.mine(0)&&!LB.mine(1)){S('Kas viin „'+o+'” ajad selle nime alla? ');for(const[t,f]of[['Jah',()=>{move(o,v);LB.van=o;rekT();S(okT());both()}],['Ei, uus sõitja',()=>S('')]]){const b=document.createElement('button');b.className='lnk';b.textContent=t;b.onclick=f;$('nmS').append(b,' ')}}else{S(okT());both()}};nm.onchange=ok;nm.onblur=ok;
