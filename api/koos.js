@@ -2916,7 +2916,7 @@ var server = http.createServer(async (req, res) => {
   } catch (e) {
     viga(e);
   }
-  res.setHeader("content-type", "application/json"), res.setHeader("cache-control", "public, max-age=0, s-maxage=10"), res.end(JSON.stringify({ ootab: o }));
+  res.setHeader("content-type", "application/json"), res.setHeader("cache-control", /[?&]ootab\b/.test(req.url) ? "public, max-age=0, s-maxage=10" : "no-store"), res.end(JSON.stringify({ ootab: o }));
 }), wss = new WebSocketServer({ server, maxPayload: 2048, perMessageDeflate: !1, verifyClient: ({ origin, req }) => {
   try {
     return !origin || new URL(origin).host === (req.headers["x-forwarded-host"] || req.headers.host);
