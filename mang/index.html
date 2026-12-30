@@ -1106,6 +1106,8 @@ const GT={k:0,v:0,t:0,blk:0,rb:0,hit:0,lock:0,fs:false,rel:null,done:false,hint:
 const GTreset=()=>Object.assign(GT,{k:0,v:0,t:0,blk:0,rb:0,hit:0,lock:0,fs:false,rel:null,done:false,hint:false});
 /* Sõida koos: täidab koos.js */
 const MP={on:false,auto:false};
+/* mänguaeg, mis on veel saatmata: s sekundid, r ringid, m meetrid */
+const MA={s:0,r:0,m:0,u:1};
 let hintT=0,hintU=0;function hint(t,d){const h=$('hint');h.textContent=t;h.hidden=false;hintT=d}
 function gateHit(fx,fz){if(GT.k>=.85)return;const[u,q]=gateL(B.x,B.z),gv=q+VGF;if(gv<-.02||gv>.6||Math.abs(u)>GATE.n/2)return;B.x-=fx*(gv+.02);B.z-=fz*(gv+.02);const vi=B.vf;B.vf=0;
   if(vi>.25){GT.lock=.95;GT.rb=.25+.40*vi;GT.hit=Math.min(3,vi);B.pv-=vi*.30;thump=Math.min(1,vi/3.5);if(vi>.8)shake=Math.max(shake,Math.min(.8,vi/4))}
@@ -1314,7 +1316,7 @@ function loige(bi){if(!EL){EL=[0];for(const q of TR.S)EL.push(EL[EL.length-1]+TR
   if(CU.r-CU.d>2){CU.on=false;place(CU.i-2);camSnap=true;say('Lõikasid rada!','Jätka sealt, kust maha sõitsid',2);return true}
   if(l<SISE-.4)CU.on=false;return false}
 function finish(){
-  if(lapOn){const t=lapT;laps++;const kf=rajal(i=>[rec[i][0],rec[i][2]],rec.length);if(kf)LB.lap(VEH,{t,g:rec});if(!kf)say(fmt(t),'Sõitsid rajast mööda, ring ei loe',3);else if(!best||t<best){const d=best?(best-t):0;best=t;bestG=rec;store.set(key(),{t,g:rec});say(fmt(t),d?'Uus rekord, '+d.toFixed(2)+' s kiirem':'Esimene ring käes',3)}else say(fmt(t),'+'+(t-best).toFixed(2)+' s parimast',3);bestT()}const t_=lapOn?lapT:0;lapOn=true;lapT=0;rec=[];LB.algus();if(MP.on)MP.ring(t_)}
+  if(lapOn){const t=lapT;laps++;const kf=rajal(i=>[rec[i][0],rec[i][2]],rec.length);if(kf){LB.lap(VEH,{t,g:rec});MA.r++}if(!kf)say(fmt(t),'Sõitsid rajast mööda, ring ei loe',3);else if(!best||t<best){const d=best?(best-t):0;best=t;bestG=rec;store.set(key(),{t,g:rec});say(fmt(t),d?'Uus rekord, '+d.toFixed(2)+' s kiirem':'Esimene ring käes',3)}else say(fmt(t),'+'+(t-best).toFixed(2)+' s parimast',3);bestT()}const t_=lapOn?lapT:0;lapOn=true;lapT=0;rec=[];LB.algus();if(MP.on)MP.ring(t_)}
 /* ============ MAAPINNA SÜVENEMINE ============ rööbas süveneb iga ringiga (kuni 14 cm), muld tõuseb servadesse; roopas on rohkem pidamist */
 const H0=H; // jäme maapind ei muutu; kõik jäljed lähevad peenkaardile FD
 const fdAt=(x,z)=>{const u=(x-G0)/FS-.5,v=(z-G0)/FS-.5,i=Math.floor(u),j=Math.floor(v);if(i<0||j<0||i>=FN-1||j>=FN-1)return 0;const f=u-i,g=v-j,k=j*FN+i;return lerp(lerp(FD[k],FD[k+1],f),lerp(FD[k+FN],FD[k+FN+1],f),g)};
@@ -1411,7 +1413,7 @@ function smoothOn(){if(!IP.ok||Math.hypot(B.x-IP.x,B.z-IP.z)>.5)return false;for
 function smoothOff(){for(const k of IK)B[k]=IS[k];B.a=IS.a}
 let skX=0,skZ=0,skT=0;
 function stuck(h){if(cnt>0||B.st||crashT||Math.hypot(B.x-skX,B.z-skZ)>1.5){skX=B.x;skZ=B.z;skT=0;return}if(B.sv||B.gas<.3||(B.cd||0)>.3)return;skT+=h;if(skT>2.5){skT=0;respawn(0);camSnap=true;say('Tagasi rajale!','',.8)}}
-function tick(dt){pollPad();if(mode==='pause')return;if(mode==='menu'){IP.ok=0;const t=MC.t;B.steer=.07*Math.sin(t*.47)+.05*Math.sin(t*.31+1);B.by=.04*Math.sin(t*1.15);return}if(B.sv)dt*=.34;acc_+=dt;const h=1/240;
+function tick(dt){pollPad();if(mode==='pause')return;if(mode==='menu'){IP.ok=0;const t=MC.t;B.steer=.07*Math.sin(t*.47)+.05*Math.sin(t*.31+1);B.by=.04*Math.sin(t*1.15);return}if(mode==='ride'&&cnt<=0&&!MP.auto&&B.vf>1){MA.s+=dt;MA.m+=B.vf*dt}if(B.sv)dt*=.34;acc_+=dt;const h=1/240;
   if(MP.on)MP.tick(dt);while(acc_>=h){acc_-=h;for(const k of IK)IP[k]=B[k];IP.a=B.a;IP.ok=1;step(h,MP.auto);
     if(mode==='ride'){if(cnt>0){const a=Math.ceil(cnt);cnt-=h;if(cnt<=0)say('Läks!',null,.8);else if(rev&&a<=3&&$('msg').textContent!==String(a))say(String(a),null,1)}stuck(h);if(!lapOn&&cnt<=0)lapT+=h;if(lapOn){lapT+=h;if(rec.length<=lapT*10&&rec.length<3000)rec.push([B.x,B.y+.62*(1-Math.cos(B.wh*1.08)),B.z,B.a-B.yaw-B.wy,B.pitch,B.lean+B.wh*1.08].map(v=>Math.round(v*100)/100))}}}
   ia=clamp(acc_/h,0,1);
@@ -1582,7 +1584,8 @@ if(touch)for(const id of['nr','nm'])$(id).addEventListener('blur',()=>setTimeout
 const rekT=()=>{const o=$('rek'),me=LB.mine(VEH),q=LB.rek(VEH);o.textContent='';const x=(a,t,n)=>{for(const[g,v]of[['span',a],['b',t],['span',n]]){const e=document.createElement(g);e.textContent=v;o.append(e)}};if(q)x('Raja rekord',fmt(q.t),q.n);if(me)x('Sinu parim',fmt(me.t),'')};
 document.querySelectorAll('#tools button').forEach(x=>x.addEventListener('click',()=>x.blur()));$('bCam').onclick=view;$('bMenu').onclick=pause;const sT=()=>$('bSnd').textContent=$('bSn2').textContent='Heli: '+(mute?'väljas':'sees');$('bSnd').onclick=$('bSn2').onclick=()=>{mute=!mute;store.set('jarve-mute',mute);sT()};
 kmap();setVeh(VEH);vUI();sT();fUI();mapInit();stand();mcSet();size();ui();setTimeout(()=>{mask('plast');mask('fact')},1500);
-
+{const url=/(^|\.)aarnaracingteam\.com$|\.vercel\.app$|^localhost$/.test(location.hostname)?'/api/stat':null,saada=()=>{if(!url||MA.s<5)return;const s=Math.min(240,Math.round(MA.s));try{if(!navigator.sendBeacon(url,JSON.stringify({n:LB.nm||'',s,r:MA.r,m:Math.round(MA.m),u:MA.u})))return}catch(e){return}MA.s=MA.r=MA.m=MA.u=0};
+ setInterval(()=>{if(MA.s>=120||mode==='menu')saada()},5000);addEventListener('pagehide',saada);document.addEventListener('visibilitychange',()=>{if(document.hidden)saada()})}
 /* ============ SÕIDA KOOS ============
    Server: api/koos.js (WebSocket), lähtekood server/koos/koos.src.js. Füüsika käib igaühe enda seadmes, server saadab ainult asukohti edasi.
    RM = teised sõitjad pildil: terve ratas koos sõitjaga on üks võrk ja üks pilt (atlas), seega üks joonistuskäsk sõitja kohta. */
