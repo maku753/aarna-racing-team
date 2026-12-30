@@ -2761,7 +2761,7 @@ var require_ws = __commonJS({
 });
 
 // koos.src.js
-var http = require("http"), { WebSocketServer } = require_ws(), { randomBytes, createHash } = require("crypto"), E = process.env.VERCEL_ENV === "production" ? "kk:" : "kkt:", INST = randomBytes(4).toString("hex"), MAX = 8, MIN = 2, RINGE = 3, PIK = 16, VARV = ["valge", "punane", "sinine", "roheline", "kollane", "must"], RIIE = ["pruun", "punane", "sinine", "roheline", "roosa", "must"], ROPP = /(vitt|putsi|munn(?!a)|türa|tyra|perse$|hoor(?!u)|^lits$|pede(?!r|l)|fuck|shit|cunt|nigg|bitch|whore|pussy|dick(?!s|e|i)|penis|porn|hitler|nazi|бля|хуй|пизд|ебан|ебат|^сука$|blyat|pizd|^huj)/i, sha = (s) => createHash("sha256").update(s).digest("hex"), now = () => Date.now(), DB = !!(process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN);
+var http = require("http"), { WebSocketServer } = require_ws(), { randomBytes, createHash } = require("crypto"), E = process.env.VERCEL_ENV === "production" ? "kk:" : "kkt:", INST = randomBytes(4).toString("hex"), MAX = 8, MIN = 2, RINGE = 3, PIK = 16, VARV = ["valge", "punane", "sinine", "roheline", "kollane", "must"], RIIE = ["pruun", "punane", "sinine", "roheline", "roosa", "must"], ROPP = /(vitt|putsi|munn(?!a)|türa|tyra|perse$|hoor(?!u)|^lits$|pede(?!r|l)|fuck|shit|cunt|nigg|bitch|whore|pussy|dick(?!s|e|i)|penis|porn|hitler|nazi|бля|хуй|пизд|ебан|ебат|^сука$|blyat|pizd|^huj)/i, PIIR = [2e6, 400, 200, 400, 20, 20, 20, 60, 5, 2, 10, 5, 1e6, 7, 9, 10], pakettOk = (d) => Array.isArray(d) && d.length === PIK && d.every((x, i) => Number.isFinite(x) && Math.abs(x) <= PIIR[i]) && d[12] >= 0 && Number.isInteger(d[12]) && d[13] >= 0 && Number.isInteger(d[13]), sha = (s) => createHash("sha256").update(s).digest("hex"), now = () => Date.now(), DB = !!(process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN);
 async function redis(cmds) {
   let r = await fetch(process.env.KV_REST_API_URL.replace(/\/$/, "") + "/pipeline", { method: "POST", headers: { authorization: "Bearer " + process.env.KV_REST_API_TOKEN, "content-type": "application/json" }, body: JSON.stringify(cmds), signal: AbortSignal.timeout(4e3) });
   if (!r.ok) throw new Error("andmebaas " + r.status);
@@ -2923,8 +2923,13 @@ var server = http.createServer(async (req, res) => {
   } catch {
     return !1;
   }
-} });
-wss.on("connection", (ws) => {
+} }), IPD = /* @__PURE__ */ new Map();
+wss.on("connection", (ws, req) => {
+  let ip = String(req.headers["x-forwarded-for"] || "x").split(",")[0].trim(), c_ = (IPD.get(ip) || 0) + 1;
+  if (IPD.set(ip, c_), ws.on("close", () => {
+    let k = IPD.get(ip) - 1;
+    k > 0 ? IPD.set(ip, k) : IPD.delete(ip);
+  }), c_ > 24) return ws.close();
   ws.arv = 0, ws.akna = now(), ws.on("error", () => {
   }), ws.on("pong", () => {
     ws.m && (ws.m.seen = now());
@@ -2955,7 +2960,7 @@ wss.on("connection", (ws) => {
     m.seen = now();
     let R = m.R;
     if (q.a === "p")
-      R.ph === "soit" && Array.isArray(q.d) && q.d.length === PIK && q.d.every((x) => Number.isFinite(x) && Math.abs(x) < 1e9) && (m.p = q.d, m.uus = 1, mitu(R) && m.H.length < 20 && m.H.push(q.d));
+      R.ph === "soit" && pakettOk(q.d) && (m.p = q.d, m.uus = 1, mitu(R) && m.H.length < 20 && m.H.push(q.d));
     else if (q.a === "go") start(R);
     else if (q.a === "fin") {
       let t = now() - R.go;
