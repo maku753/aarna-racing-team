@@ -2925,7 +2925,9 @@ var server = http.createServer(async (req, res) => {
   }
 } });
 wss.on("connection", (ws) => {
-  ws.alg = now(), ws.arv = 0, ws.akna = now(), ws.on("error", () => {
+  ws.arv = 0, ws.akna = now(), ws.on("error", () => {
+  }), ws.on("pong", () => {
+    ws.m && (ws.m.seen = now());
   }), ws.on("message", async (d) => {
     if (now() - ws.akna > 1e3 && (ws.akna = now(), ws.arv = 0), ++ws.arv > 40) return ws.close();
     let q;
@@ -2981,7 +2983,14 @@ wss.on("connection", (ws) => {
 setInterval(() => {
   for (let R of T.values()) {
     let t = now(), el = [...R.M.values()].filter((m) => m.ws);
-    for (let m of el) if (t - m.seen > 2e4) {
+    if (t - (R.pt || 0) > 7e3) {
+      R.pt = t;
+      for (let m of el) try {
+        m.ws.ping();
+      } catch {
+      }
+    }
+    for (let m of el) if (t - m.seen > 25e3) {
       let w = m.ws;
       w.m = null;
       try {

@@ -1576,7 +1576,8 @@ const RM=(()=>{const A=touch?640:1280,U_=A/16;
     MP.me=q.me;MP.L=q.L;MP.r=q.r;MP.go=q.go;if(MP.ph!=='soit'){MP.ph='soit';MP.start()}else MP.riders();MP.tul()},
   /* lobi */
   list(){const o=$('koL');o.textContent='';for(const l of MP.L)o.append(MP.rida(o.children.length+1,l,l[0]===MP.me?'sina':''));const n=MP.L.length;$('koGo').disabled=MP.ph!=='ootab'||n<MP.min;$('koLink').hidden=!url;
-    $('koI').textContent=(MP.v?'Külgvankrite':'Krossikate')+' sõit: start puu tagant, '+MP.ringe+' ringi, kuni '+MP.max+' sõitjat.';if(MP.ph==='ootab')S(n<MP.min?'Ootan teisi. Saada sõbrale link, et ta siia saaks.':n+' sõitjat kohal. Igaüks võib stardi anda.');MP.alone=n<2?MP.alone||pn():0},
+    $('koI').textContent=(MP.v?'Külgvankrite':'Krossikate')+' sõit: start puu tagant, '+MP.ringe+' ringi, kuni '+MP.max+' sõitjat.';if(MP.ph==='ootab')S(n<MP.min?'Ootan teisi. Saada sõbrale link, et ta siia saaks.':n+' sõitjat kohal. Igaüks võib stardi anda.');MP.alone=n<2?MP.alone||pn():0;MP.tiitel(MP.ph==='ootab'&&n>1?'('+n+') ':'')},
+  tiitel(x){if(MP.t0===undefined)MP.t0=document.title;document.title=x+MP.t0},
   rida(k,l,x){const e=document.createElement('li'),c=BC[Object.hasOwn(BC,l[3])?l[3]:'valge'],a=(g,s)=>{const q=document.createElement(g);q.textContent=s;e.append(q);return q};a('span',k);const m=a('em',l[2]);m.style.setProperty('--a',hx(c.bd));m.style.setProperty('--b',hx(c.ink));a('b',l[1]);a('span',x);if(l[0]===MP.me)e.className='me';if(l[6]&&!l[7])e.classList.add('off');return e},
   /* teised sõitjad: igale oma ratas õiges värvis */
   riders(){if(!RM.TY[MP.v]||!MP.on)return;const on=new Set();for(const l of MP.L){if(l[0]===MP.me||on.size>=MP.max-1)continue;on.add(l[0]);let r=MP.R.get(l[0]);if(!r){r=RM.get(MP.v,{b:l[3],k:l[4],nr:l[2]});r.e=document.createElement('span');r.e.hidden=true;N_.append(r.e);MP.R.set(l[0],r)}else RM.varvi(r,{b:l[3],k:l[4],nr:l[2]});r.l=l;r.e.textContent=l[1]}
@@ -1584,7 +1585,7 @@ const RM=(()=>{const A=touch?640:1280,U_=A/16;
   /* start: igaüks oma kohal puu taga, puu kukub kõigil samal hetkel (serveri kell) */
   koht(i,n){const s=Math.min(VEH?1.80:1.62,12.4/Math.max(1,n-1));return(i-(n-1)/2)*s+(VEH?.42:0)},
   start(){if(VEH!==MP.v){setVeh(MP.v);vUI()}if(tuned())Object.assign(TUNE,TUNE_DEFAULTS);$('tune').hidden=true;MP.auto=false;MP.done=false;MP.fin=0;MP.c=0;MP.prog=-1;MP.uksi=0;$('tul').hidden=true;const i=Math.max(0,MP.L.findIndex(l=>l[0]===MP.me));
-    newRun();MP.rivi(MP.koht(i,MP.L.length));CN0=cnt=Math.max(.05,(MP.go-MP.now())/1000);for(const r of MP.R.values()){r.S=[];r.dl=.25}MP.riders();ride();document.body.classList.add('koos');say('Sõidate '+MP.L.length+'-kesi',MP.ringe+' ringi. Start, kui puu kukub',3);MP.hud(1)},
+    newRun();MP.rivi(MP.koht(i,MP.L.length));CN0=cnt=Math.max(.05,(MP.go-MP.now())/1000);for(const r of MP.R.values()){r.S=[];r.dl=.25}MP.riders();ride();document.body.classList.add('koos');say('Sõidate '+MP.L.length+'-kesi',MP.ringe+' ringi. Start, kui puu kukub',3);MP.hud(1);MP.tiitel(document.hidden?'START! ':'')},
   rivi(u){placeStart(GATE.i-3,u);const s=Math.sin(B.a),c=Math.cos(B.a),v=gateL(B.x,B.z)[1]+(VEH?VGF+.64:1.72);B.x-=s*v;B.z-=c*v;camSnap=true},
   tick(){if(MP.ph!=='soit')return;if(cnt>0)cnt=Math.max(1e-6,(MP.go-MP.now())/1000)},
   /* edenemine ringides: -0,2 = stardisirgel, 0 = esimest korda üle finišijoone, 3 = lõpp */
@@ -1621,7 +1622,7 @@ const RM=(()=>{const A=touch?640:1280,U_=A/16;
   V:V3(),
   paik(u,race){const s=Math.sin(B.a),c=Math.cos(B.a);if(!race){const x=B.x+c*u,z=B.z-s*u;return[x,ground(x,z,B.y+1),z,B.a]}const p=STL[GATE.i-3],a=Math.atan2(p.tx,p.tz),S_=Math.sin(a),C_=Math.cos(a);let x=p.x+C_*u,z=p.z-S_*u;const v=gateL(x,z)[1]+(VEH?VGF+.64:1.72);x-=S_*v;z-=C_*v;return[x,ground(x,z,B.y+2),z,a]},
   dots(dot){if(MP.ph!=='soit')return;for(const r of MP.R.values())if(r.p&&!(r.l[6]&&!r.l[7])){const c=BC[Object.hasOwn(BC,r.l[3])?r.l[3]:'valge'];dot(r.p[1],r.p[3],r.l[3]==='must'?'#8b8d94':hx(c.bd),10)}},
-  leave(){if(!MP.on)return;send({a:'head'});MP.on=MP.auto=MP.done=false;MP.ph='';clearTimeout(MP.rT);for(const w of[MP.ws,MP.w0])if(w){w.onclose=null;setTimeout(()=>{try{w.close()}catch(e){}},60)}MP.ws=MP.w0=null;for(const r of MP.R.values()){RM.put(r);r.e.remove()}MP.R.clear();MP.L=[];$('tul').hidden=true;document.body.classList.remove('koos')},
+  leave(){if(!MP.on)return;MP.tiitel('');send({a:'head'});MP.on=MP.auto=MP.done=false;MP.ph='';clearTimeout(MP.rT);for(const w of[MP.ws,MP.w0])if(w){w.onclose=null;setTimeout(()=>{try{w.close()}catch(e){}},60)}MP.ws=MP.w0=null;for(const r of MP.R.values()){RM.put(r);r.e.remove()}MP.R.clear();MP.L=[];$('tul').hidden=true;document.body.classList.remove('koos')},
   uuesti(){MP.tahab=1;MP.auto=MP.done=false;$('tul').hidden=true;MP.L=[];MP.alone=0;for(const r of MP.R.values()){RM.put(r);r.e.remove()}MP.R.clear();const w=MP.ws&&MP.ws.readyState===1&&!MP.uksi;MP.ph='';MP.uksi=0;mode='menu';stand();MC.n=0;ui();MP.list();S('Ühendan…');if(w)send({a:'uus'});else{const o=MP.ws;MP.ws=null;if(o){o.onclose=null;o.close()}MP.conn()}}});
  $('bKoos').onclick=()=>{if(touch)full();audio();MP.open()};$('koGo').onclick=()=>{if(touch)full();audio();send({a:'go'});$('koGo').disabled=true;S('Start!')};
  $('tulU').onclick=()=>MP.uuesti();$('tulM').onclick=()=>{MP.leave();mode='menu';stand();MC.n=0;ui()};
@@ -1629,7 +1630,7 @@ const RM=(()=>{const A=touch?640:1280,U_=A/16;
  // mitu sõitjat praegu lobis ootab (peamenüü nupul)
  let cN=0;const oota=async()=>{if(!url||mode!=='menu'||MP.on||document.hidden||cN>60)return;cN++;try{const r=await fetch('/api/koos'),j=await r.json(),n=j.ootab[VEH]|0,e=$('koN');MP.oot=j.ootab;e.hidden=!n;e.textContent=n+' ootab'}catch(e){}};MP.oota=oota;
  setInterval(()=>{if(!MP.on)return;const w=MP.ws,t=pn();if(w&&w.readyState===1){if(t-w.t0>MP.vahe&&!MP.w0&&!w.vah){w.vah=1;MP.conn(true)}else if(MP.ph==='soit'&&t-(w.seen||t)>7000&&!document.hidden){w.onclose=null;try{w.close()}catch(e){}MP.ws=null;MP.conn()}else if(t-(w.pt||0)>(MP.ph==='soit'?1900:4500)){w.pt=t;MP.ping()}}else if(!w&&!document.hidden&&MP.tr===0&&MP.ph!=='tais'&&url)MP.conn();
-  if(MP.alone&&MP.ph==='ootab'&&t-MP.alone>6e5){MP.leave();show('algus');$('nmS').textContent='Kedagi ei tulnud. Kui tahad edasi oodata, vajuta uuesti „Sõida koos“.'}},1000);
+  MP.hid=document.hidden?MP.hid||t:0;if(MP.ph==='ootab'&&(MP.alone&&t-MP.alone>6e5||MP.hid&&t-MP.hid>6e5)){MP.leave();show('algus');$('nmS').textContent='Ootasid lobis 10 minutit. Kui tahad edasi oodata, vajuta uuesti „Sõida koos“.'}},1000);
  setTimeout(oota,1500);setInterval(oota,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&MP.on&&!MP.ws&&url){MP.tr=0;MP.conn()}if(!document.hidden)oota()});
  addEventListener('pagehide',()=>{if(MP.on)send({a:'head'})});
  // kutse lingiga: /mang/?koos=0 (krossikas) või ?koos=1 (külgvanker)
