@@ -2785,7 +2785,7 @@ async function lobi(v) {
   let id = v + "." + g;
   return T.has(id) || T.set(id, uusTuba(v, g)), (!kohal[v] || kohal[v].g < g) && (kohal[v] = T.get(id)), T.get(id);
 }
-var elus = (m) => !m.off || now() - m.off < (m.ph === "soit" ? 25e3 : 4e3);
+var viimane = (R, m) => Math.min(Math.max(R.rt, m.tl || 0) + OOTA, R.rt + 15e4), elus = (m) => !m.off || now() - m.off < (m.ph === "soit" ? 25e3 : 4e3);
 function koik(R) {
   let o = /* @__PURE__ */ new Map(), pane = (m) => {
     let w = o.get(m.id);
@@ -2795,11 +2795,16 @@ function koik(R) {
   };
   for (let m of R.M.values()) pane(m);
   for (let u of R.U.values()) now() - u.t < KEHTIB && u.L.forEach(pane);
+  if (R.ph === "soit") {
+    let M = R.meeles = R.meeles || /* @__PURE__ */ new Map(), t = now();
+    for (let m of o.values()) M.set(m.id, { m, t });
+    for (let [id, q] of M) !o.has(id) && t - q.t < 25e3 && o.set(id, { ...q.m, off: q.m.off || q.t });
+  }
   return [...o.values()].sort((a, b) => a.j - b.j || (a.pub < b.pub ? -1 : 1));
 }
 function nimekiri(R) {
   let L = koik(R).filter((m) => R.ord ? R.ord.includes(m.pub) : elus(m));
-  return R.ord && L.sort((a, b) => R.ord.indexOf(a.pub) - R.ord.indexOf(b.pub)), L.map((m, i) => [m.pub, m.n, m.nr, m.b, m.k, R.ord ? R.ord.indexOf(m.pub) : i, m.lahkus || !elus(m) ? 1 : 0, m.fin || 0, m.ok ? 1 : 0, R.rt && !m.ok ? Math.max(R.rt, m.tl || 0) + OOTA : 0]);
+  return R.ord && L.sort((a, b) => R.ord.indexOf(a.pub) - R.ord.indexOf(b.pub)), L.map((m, i) => [m.pub, m.n, m.nr, m.b, m.k, R.ord ? R.ord.indexOf(m.pub) : i, m.lahkus || !elus(m) ? 1 : 0, m.fin || 0, m.ok ? 1 : 0, R.rt && !m.ok ? viimane(R, m) : 0]);
 }
 var saada = (m, o) => {
   m.ws && m.ws.readyState === 1 && m.ws.send(typeof o == "string" ? o : JSON.stringify(o));
@@ -2845,9 +2850,9 @@ function jutt(m, R, ws, t) {
 var KEHTIB = 13e3, ring = (m) => m.p ? Math.max(1, Math.min(RINGE, Math.floor(m.p[14]) + 1)) : 1, mitu = (R) => {
   for (let u of R.U.values()) if (now() - u.t < KEHTIB && u.L.some((m) => !m.off)) return !0;
   return !1;
-}, samm = (R) => {
+}, kadunud = (R) => koik(R).some((m) => m.off && !m.lahkus && !m.fin && now() - m.off < 25e3), samm = (R) => {
   let m = mitu(R), r = paevas / eelarve(), k = r > 1 ? 10 : r > 0.9 ? 4 : r > 0.7 ? 2.5 : 1;
-  return R.ph === "soit" ? m ? 400 * k : 6e3 : m ? Math.min(4e3, 1e3 * k) : 4e3;
+  return R.ph === "soit" ? m ? 400 * k : kadunud(R) ? 1e3 * k : 6e3 : m ? Math.min(4e3, 1e3 * k) : 4e3;
 };
 function vaheta(R) {
   return DB ? R.kaib || (R.kaib = vaheta_(R).catch(viga).then(() => {
@@ -2895,6 +2900,17 @@ function soidab(R, s) {
     }));
   }
 }
+function ruumi(R, L, ip) {
+  let k = [...R.M.values()].filter((m) => m.ws && !m.ok && m.ws.ip !== ip), a = k.sort((x, y) => y.tl - x.tl).find((m) => k.filter((x) => x.ws.ip === m.ws.ip).length > 5);
+  if (!a) return !1;
+  let w = a.ws;
+  R.M.delete(a.id), w.m = null;
+  try {
+    w.send('{"a":"viga","m":"tais"}'), w.close();
+  } catch {
+  }
+  return !0;
+}
 function valmis(R) {
   if (R.ph !== "ootab") return;
   let L = koik(R).filter(elus), n = L.filter((m) => m.ok).length;
@@ -2918,6 +2934,17 @@ async function start(R) {
   }
   R.ph === "ootab" && soidab(R, s), R.stardib = 0, teata(R);
 }
+var PIKKUS = 960, KIIREIM = 56e3;
+function teekond(R, m, d) {
+  let t = now();
+  if (!m.te || m.teR !== R.id) {
+    m.teR = R.id, m.te = { t, x: d[1], z: d[3], s: 0, e0: Math.max(0, Math.min(d[14], (t - R.go) / KIIREIM)) };
+    return;
+  }
+  let q = m.te, s = Math.hypot(d[1] - q.x, d[3] - q.z), dt = Math.min(3, (t - q.t) / 1e3 + 0.35);
+  s < 30 * dt && (q.s += s), q.x = d[1], q.z = d[3], q.t = t;
+}
+var labi = (m, t) => t > RINGE * KIIREIM && !!m.te && m.te.s > (RINGE - m.te.e0) * PIKKUS * 0.75 - 60;
 function lahku(m, kohe) {
   let R = m.R;
   R && (m.ws = null, kohe && R.ph === "ootab" ? R.M.delete(m.id) : (m.off = now(), kohe && (m.lahkus = 1)), valmis(R), teata(R), DB && vaheta(R));
@@ -2929,11 +2956,11 @@ async function tule(ws, q) {
     return ws.send('{"a":"viga","m":"nimi"}'), null;
   let pub = sha(id).slice(0, 8), info = { n, nr: Number.isInteger(q.nr) && q.nr > 0 && q.nr < 1e3 ? q.nr : 8, b: VARV.includes(q.b) ? q.b : VARV[0], k: RIIE.includes(q.k) ? q.k : RIIE[0] }, R = null;
   if (typeof q.r == "string" && /^[01]\.\d{1,9}$/.test(q.r)) {
-    if (R = T.get(q.r) || null, (!R || R.ph !== "soit") && DB) try {
+    if (R = T.get(q.r) || null, R && (R.tyhi = now()), (!R || R.ph !== "soit") && DB) try {
       let [x] = await redis([["HGET", E + "r:" + q.r, "_s"]]);
       if (x) {
         let s = JSON.parse(x);
-        s.ord.includes(pub) && now() - s.go < 15 * 6e4 && (R = T.get(q.r) || uusTuba(+q.r[0], +q.r.slice(2)), R.ph !== "soit" && soidab(R, s), T.set(q.r, R), kohal[v] === R && (kohal[v] = null));
+        s.ord.includes(pub) && now() - s.go < 15 * 6e4 && (R = T.get(q.r) || uusTuba(+q.r[0], +q.r.slice(2)), R.tyhi = now(), R.ph !== "soit" && soidab(R, s), T.set(q.r, R), kohal[v] === R && (kohal[v] = null));
       }
     } catch (e) {
       viga(e);
@@ -2943,7 +2970,8 @@ async function tule(ws, q) {
       w && w.lahkus && (R = null);
     }
   }
-  if (R || (R = await lobi(v)), DB && await vaheta(R), ws.readyState !== 1) return null;
+  if (R || (R = await lobi(v)), R.tyhi = now(), DB && await vaheta(R), ws.readyState !== 1) return null;
+  T.get(R.id) !== R && (T.has(R.id) ? R = T.get(R.id) : T.set(R.id, R));
   let m = R.M.get(id);
   if (m) {
     if (m.ws && m.ws !== ws) try {
@@ -2953,7 +2981,7 @@ async function tule(ws, q) {
     R.ph === "ootab" && Object.assign(m, info);
   } else {
     let L = koik(R).filter(elus), old = L.find((x) => x.id === id);
-    if (!old && R.ph === "ootab" && L.length >= MAX)
+    if (!old && R.ph === "ootab" && L.length >= MAX && !ruumi(R, L, ws.ip))
       return ws.send('{"a":"viga","m":"tais"}'), null;
     m = { id, pub, j: old ? old.j : now(), ...info, ph: R.ph, ok: old && old.ok || 0, tl: old && old.tl || now(), p: null, H: [], fin: old && old.fin || 0 }, R.M.set(id, m);
   }
@@ -3020,23 +3048,26 @@ wss.on("connection", (ws, req) => {
       try {
         await tule(ws, q);
       } catch (e) {
-        viga(e);
+        viga(e), ws.close();
       }
       ws.tuleb = 0, ws.readyState !== 1 && ws.m && lahku(ws.m);
       return;
     }
     let m = ws.m;
-    if (!m) return;
+    if (!m) {
+      q.a === "p" && !ws.tuleb && ws.close();
+      return;
+    }
     m.seen = now();
     let R = m.R;
     if (q.a === "p")
-      R.ph === "soit" && pakettOk(q.d) && (m.p = q.d, m.uus = 1, mitu(R) && m.H.length < 64 && m.H.push(q.d));
+      R.ph === "soit" && pakettOk(q.d) && (teekond(R, m, q.d), m.p = q.d, m.uus = 1, mitu(R) && m.H.length < 64 && m.H.push(q.d));
     else if (q.a === "go")
       R.ph === "ootab" && (m.ok = q.v === 0 ? 0 : 1, valmis(R), teata(R), DB && vaheta(R));
     else if (q.a === "jutt") jutt(m, R, ws, q.t);
     else if (q.a === "fin") {
       let t = now() - R.go;
-      R.ph === "soit" && !m.fin && t > RINGE * 5e4 && Number.isFinite(q.t) && (m.fin = Math.abs(q.t - t) < 4e3 ? Math.round(q.t) : t, teata(R), DB && vaheta(R));
+      R.ph === "soit" && !m.fin && Number.isFinite(q.t) && labi(m, t) && (m.fin = q.t > t - 1500 && q.t < t + 500 ? Math.round(q.t) : t, teata(R), DB && vaheta(R));
     } else if (q.a === "uus") {
       if (R.ph === "soit") {
         ws.m = null;
@@ -3076,7 +3107,7 @@ setInterval(() => {
       }
       lahku(m);
     }
-    for (let m of [...R.M.values()]) if (R.ph === "ootab" && (m.off ? t - m.off > 4e3 : R.rt && !m.ok && t > Math.max(R.rt, m.tl) + OOTA)) {
+    for (let m of [...R.M.values()]) if (R.ph === "ootab" && (m.off ? t - m.off > 4e3 : R.rt && !m.ok && t > viimane(R, m))) {
       if (R.M.delete(m.id), m.ws) {
         let w = m.ws;
         w.m = null;
