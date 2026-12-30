@@ -94,7 +94,7 @@ module.exports = async function (req, res) {
       if (q.has('algus') || q.has('lopp')) { res.setHeader('cache-control', 'no-store'); return vasta(200, { m: q.has('algus') ? tempel('algus') : tempel('lopp' + String(q.get('lopp')).slice(0, 32)) }); }
       if (q.has('ring')) { const [z] = await redis([['HGET', E + 'j:' + (q.get('ring') === '1' ? 1 : 0), String(q.get('n') || '').toLowerCase().slice(0, 16)]]); res.setHeader('cache-control', 'public, max-age=0, s-maxage=60'); if (!z) return vasta(404, { viga: 'ring' });
         const j = JSON.parse(inflateRawSync(Buffer.from(z, 'base64')).toString()), o = []; for (let i = 0; i < j.length; i += 12) o.push(Math.round(j[i] / 10), Math.round(j[i + 2] / 10)); return vasta(200, { xz: o }); } // ainult sõidujoon (5 punkti sekundis): täisjälge ei anta välja, muidu saaks võõrast ringi kopeerida
-      const s = await tabel(); res.setHeader('cache-control', 'public, max-age=0, s-maxage=10, stale-while-revalidate=30'); return vasta(200, { s }); }
+      const s = await tabel(); res.setHeader('cache-control', 'public, max-age=0, s-maxage=30, stale-while-revalidate=60'); return vasta(200, { s }); }
     res.setHeader('cache-control', 'no-store');
     if (req.method !== 'POST') return vasta(405, { viga: 'meetod' });
     const o = req.headers.origin; if (o && new URL(o).host !== (req.headers['x-forwarded-host'] || req.headers.host)) return vasta(403, { viga: 'server' });
