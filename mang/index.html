@@ -48,7 +48,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #sv{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:grid;place-items:center;width:150px;height:150px}#sv svg{width:120px;height:120px;fill:#39e06a;filter:drop-shadow(0 0 16px #0c5);animation:sv .22s infinite alternate}#sv b{position:absolute;color:#04210d;font-size:30px;text-shadow:none}#sv.right svg{rotate:180deg}#sv.up svg{rotate:90deg}#sv.down svg{rotate:-90deg}@keyframes sv{to{scale:1.16}}
 #body{position:absolute;right:26px;bottom:112px;width:104px;height:104px;border-radius:50%;background:#0b0a0870;border:2px solid #ffffff55}#body i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#d0ab5c}#body span{position:absolute;left:0;right:0;top:-24px;text-align:center;font-size:14px;font-weight:600;text-shadow:0 1px 3px #000}.touch #speed{bottom:auto;right:auto;left:18px;top:98px;text-align:left}.touch #speed i{margin-left:0;width:110px}@media(max-width:600px){.touch #speed{top:140px}}@media(max-height:480px){.touch #speed{top:78px;font-size:28px}#body{width:92px;height:92px;bottom:92px}}
 #la{position:absolute;left:0;top:0;width:62px;height:62px;opacity:0}#la line{stroke-width:5;stroke-linecap:round}#la circle{fill:#0b0a0859}#laB{stroke:#fff}#laG{stroke:#4be37a}
-#tune{position:fixed;left:14px;top:92px;width:290px;max-height:calc(100% - 106px);overflow:auto;background:#0b0a08e8;border:1px solid #ffffff2e;border-radius:14px;padding:14px;font-size:14px;z-index:3;touch-action:pan-y}#tune h2{font-size:18px;margin:0 0 8px}#tune label{display:grid;grid-template-columns:1fr auto;padding:5px 0}#tune output{font-weight:800;font-variant-numeric:tabular-nums}#tune .ch output{color:var(--gold)}#tune input{grid-column:1/-1;width:100%;height:26px;margin:0;accent-color:#d0ab5c}#tune code{grid-column:1/-1;font-size:13px;color:#b3aa99;line-height:1.1}#tune div.b{display:flex;gap:8px;margin-top:10px}#tune button{flex:1;background:#ffffff1f;border-radius:10px;padding:0 8px;font-weight:600}#tune textarea{width:100%;height:120px;margin-top:8px;background:#000;color:#fff;border:1px solid #fff4;font-size:16px}
 :root{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
 .rot{--sl:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-bottom,0px);--sb:env(safe-area-inset-left,0px);--st:env(safe-area-inset-right,0px)}
 body.touch{position:fixed;left:0;top:0;transform-origin:0 0;overscroll-behavior:none}
@@ -131,6 +130,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:1
 .ph section[data-v=koos]:not([hidden]),#tul>div{display:flex;flex-direction:column;max-height:100%}#koL,#tulL{flex:0 1 auto;min-height:72px}section[data-v=koos]>:not(ol),#tul>div>:not(ol){flex:none}
 .ph #koW{margin-top:7px;gap:3px 10px;font-size:13px;max-height:50px;overflow:hidden}.ph #koW:not([hidden])~.rek{display:none}.ph .koi{font-size:13.5px;margin-bottom:6px}.ph .koS{font-size:14px;margin:6px 0 8px}.ph .tb{max-height:none}.ph .tb li{min-height:36px}.ph .tb span:last-child{font-size:16px}
 .ph #koh{left:calc(16px + var(--sl));top:calc(116px + var(--st));column-gap:4px}.ph #kohP{font-size:32px}.ph #kohN{font-size:15px}.ph #kohR{font-size:14px;line-height:1.2}.ph #jrk{display:none}.ph #nimed span{font-size:12px;padding:1px 6px}.ph #tul>div{padding:12px 16px}.ph #tul .row{margin-top:10px}
+#kL{list-style:none;margin:0;padding:0;background:#14120fe6;border-radius:12px}#kL li{display:grid;grid-template-columns:minmax(0,1fr) 112px 112px;gap:6px;align-items:center;padding:2px 5px 2px 14px}#kS{font-size:15px;line-height:1.35;min-height:2.7em;margin:0 0 8px;color:#e4ded2}#kS.bad{color:#ffb199}.hd #kR{width:auto;height:auto;border-radius:0;background:none;display:inline-flex;margin-left:auto;padding:0}#kL li+li{border-top:1px solid #ffffff1a}#kL b{font-weight:600}#kL button{min-height:33px;padding:0 8px;border-radius:8px;background:#ffffff1f;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#kL button.t{background:none;color:#cfc8ba}#kL button:hover{background:#ffffff33}#kL button.w{background:var(--gold);color:#14120e}#kL li.bad b{color:#ffb199}
 </style>
 </head>
 <body>
@@ -152,7 +152,6 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:1
   <button data-k="gas">Gaas</button>
 </div>
 <div id="tul" hidden><div><h2 id="tulH">Tulemused</h2><ol class="tb" id="tulL"></ol><div class="row"><button class="go" id="tulU">Uus sõit</button><button class="opt" id="tulM">Peamenüü</button></div></div></div>
-<div id="tune" hidden><h2>Füüsika häälestus</h2><small id="fps"></small><div id="tuneRows"></div><div class="b"><button id="tnC">Kopeeri</button><button id="tnR">Algväärtused</button><button id="tnX">Sulge</button></div><textarea id="tnT" hidden readonly aria-label="Väärtused"></textarea></div>
 <div id="menu"><div id="panel">
 <section data-v="algus">
   <h1>Järve krossirada</h1>
@@ -190,13 +189,19 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:1
 <section data-v="juht" hidden>
   <div class="hd"><button class="bk" aria-label="Tagasi"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Juhtimine</h2></div>
   <p class="only-t">Vasak pöial juhib: lohista vasakule või paremale. Parem pöial: gaas ja pidur. <span class="skt">Hüppes õgvendab vasak pöial korvi. </span>Hoia telefoni külili.</p>
-  <dl><dt>W</dt><dd>gaas</dd><dt>A D</dt><dd id="dA">pööra; whip: hoia juba hüppe nõlval</dd><dt>Tühik</dt><dd>pidur</dd><dt>Nooled</dt><dd id="dK">sõitja keha: ette, taha, külgedele</dd><dt>Shift</dt><dd>sidur: hoia gaasiga, lase lahti</dd><dt class="kr">A/D + ↑</dt><dd class="kr">scrub: keera enne serva</dd><dt class="kr">A/D + ↓</dt><dd class="kr">kõrge whip</dd><dt>↓ + W</dt><dd>nokk üles; ↑ või pidur toob alla</dd><dt>↓ hüppel</dt><dd>seat bounce: hoia koos gaasiga üle serva</dd><dt>↓, siis ↑</dt><dd>eellaadimine: ↑ täpselt serval</dd><dt>C</dt><dd>vaade tagant või kiivrist</dd><dt>R</dt><dd>tagasi rajale</dd><dt>T</dt><dd>füüsika häälestus sõidu ajal</dd></dl>
+  <dl><dt data-t="{gas}"></dt><dd>gaas</dd><dt data-t="{left} {right}"></dt><dd id="dA"></dd><dt data-t="{brake}"></dt><dd>pidur</dd><dt data-t="{keha}"></dt><dd id="dK"></dd><dt data-t="{clutch}"></dt><dd>sidur: hoia gaasiga, lase lahti</dd><dt class="kr" data-t="{left}/{right} + {bfwd}"></dt><dd class="kr">scrub: keera enne serva</dd><dt class="kr" data-t="{left}/{right} + {bback}"></dt><dd class="kr">kõrge whip</dd><dt data-t="{bback} + {gas}"></dt><dd data-t="nokk üles; {bfwd} või pidur toob alla"></dd><dt data-t="{bback} hüppel"></dt><dd>seat bounce: hoia koos gaasiga üle serva</dd><dt data-t="{bback}, siis {bfwd}"></dt><dd data-t="eellaadimine: {bfwd} täpselt serval"></dd><dt data-t="{view}"></dt><dd>vaade tagant või kiivrist</dd><dt data-t="{resp}"></dt><dd>tagasi rajale</dd></dl>
+  <button class="lnk no-t" data-go="nupud">Muuda klahve</button>
+
 </section>
 <section data-v="sead" hidden>
   <div class="hd"><button class="bk" aria-label="Tagasi"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Seaded</h2></div>
-  <div class="col"><button class="opt" id="bSn2">Heli: sees</button><button class="opt only-t" id="bAG">Gaas: nupuga</button><button class="opt no-t" id="bGfx">Graafika</button><button class="opt no-t" id="bTune">Häälesta füüsikat</button></div>
-  <p class="not no-t">Häälestatud füüsikaga sõidetud ring edetabelisse ei lähe.</p>
+  <div class="col"><button class="opt" id="bSn2">Heli: sees</button><button class="opt only-t" id="bAG">Gaas: nupuga</button><button class="opt no-t" id="bGfx">Graafika</button><button class="opt no-t" id="bKeys" data-go="nupud">Muuda klahve</button></div>
   <p class="not only-t" id="ios" hidden>Täisekraan iPhone’is: vajuta Safaris Jaga-nuppu, vali „Lisa avakuvale“ ja ava mäng sealt.</p>
+</section>
+<section data-v="nupud" hidden>
+  <div class="hd"><button class="bk" aria-label="Tagasi seadetesse"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Klahvid</h2><button class="lnk" id="kR">Taasta algsed</button></div>
+  <p id="kS" role="status"></p>
+  <ul id="kL"></ul>
 </section>
 <section data-v="autor" hidden>
   <div class="hd"><button class="bk" aria-label="Tagasi"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Autorid</h2></div>
@@ -1068,9 +1073,7 @@ const TUNE_DEFAULTS={
   LANDING_ANGLE_LIMIT:.80,  // nurgaviga (rad), millest alates tuleb päästmine; 0.80 ≈ 46°
   LANDING_IMPACT_LIMIT:12.5 // vertikaalne löök (m/s), millest alates tuleb päästmine
 };
-const TUNE_RANGE={ENGINE_POWER:[10,45,.2],TOTAL_MASS:[150,240,1],GRAVITY:[7,16,.01],SUSPENSION_STIFFNESS:[70,240,5],SUSPENSION_COMPRESSION:[3,22,.5],SUSPENSION_REBOUND:[4,28,.5],AIR_PITCH_TORQUE:[0,22,.5],AIR_THROTTLE_PITCH:[0,9,.2],AIR_PITCH_DAMPING:[.5,7,.1],AIR_SELF_LEVEL:[0,12,.2],WHEELIE_TORQUE:[0,28,.5],RUT_GRIP:[0,14,.5],WHIP_POWER:[0,7,.1],SCRUB:[0,.9,.02],LEG_ABSORB:[0,.4,.01],SEAT_BOUNCE:[0,3,.05],PRELOAD_POP:[0,3,.05],LANDING_ANGLE_LIMIT:[.35,1.4,.05],LANDING_IMPACT_LIMIT:[7,22,.2]};
-const TUNE={...TUNE_DEFAULTS};{const s=store.get('jarve-tune2')||{};for(const k in TUNE)if(Number.isFinite(s[k]))TUNE[k]=clamp(s[k],TUNE_RANGE[k][0],TUNE_RANGE[k][1])}
-const tuned=()=>Object.keys(TUNE).some(k=>TUNE[k]!==TUNE_DEFAULTS[k]);
+const TUNE={...TUNE_DEFAULTS};try{localStorage.removeItem('jarve-tune2')}catch(e){}
 const SAG=()=>TUNE.GRAVITY/TUNE.SUSPENSION_STIFFNESS; // vedru vajumine seistes; hoiab ratta kõrguse iga jäikusega samana
 let CN0=5,mode='menu',cnt=0,lapT=0,lapOn=false,best=null,bestG=null,rec=[],msgT=0,camMode=0,crashT=0,awayT=0,wrongT=0,laps=0,shake=0;
 /* Sõiduk: 0 = krossikas, 1 = külgvanker (oma parim aeg ja vari). Külgvankri erinevused on step() sees tingimusega SC; krossika füüsika on puutumata. */
@@ -1098,7 +1101,7 @@ const MP={on:false,auto:false};
 let hintT=0,hintU=0;function hint(t,d){const h=$('hint');h.textContent=t;h.hidden=false;hintT=d}
 function gateHit(fx,fz){if(GT.k>=.85)return;const[u,q]=gateL(B.x,B.z),gv=q+VGF;if(gv<-.02||gv>.6||Math.abs(u)>GATE.n/2)return;B.x-=fx*(gv+.02);B.z-=fz*(gv+.02);const vi=B.vf;B.vf=0;
   if(vi>.25){GT.lock=.95;GT.rb=.25+.40*vi;GT.hit=Math.min(3,vi);B.pv-=vi*.30;thump=Math.min(1,vi/3.5);if(vi>.8)shake=Math.max(shake,Math.min(.8,vi/4))}
-  if(!GT.fs||msgT<=0&&vi>.8){GT.fs=true;say('Vale start!',null,2.2);hint(touch?'Oota, kuni puu kukub':'Hoia sidurit (Shift) ja lase lahti alles siis, kui puu kukub',3.5)}}
+  if(!GT.fs||msgT<=0&&vi>.8){GT.fs=true;say('Vale start!',null,2.2);hint(touch?'Oota, kuni puu kukub':tt('Hoia sidurit ({clutch}) ja lase lahti alles siis, kui puu kukub'),3.5)}}
 function newRun(){GTreset();hintT=0;$('hint').hidden=true;B.cd=B.lc=0;if(rev)place(TR.fin-24);else{placeStart(GATE.i-3,-.5);const s=Math.sin(B.a),c=Math.cos(B.a);const v=gateL(B.x,B.z)[1]+(VEH?VGF+.64:1.72);B.x-=s*v;B.z-=c*v}lapOn=false;lapT=0;rec=[];CN0=cnt=rev?5:7.2+Math.random()*2.8;loadBest();$('now').textContent=fmt(0);camSnap=true}
 /* MENÜÜ: valitud sõiduk seisab stardis, sõitja jalg maas. Füüsika menüüs ei käi, ainult asend ja kaamera. */
 function stand(){newRun();for(const k in keys)keys[k]=0;const h=touch&&AG,q={...PAD};if(h)AG=false;for(const k of['gas','br','cl','st','bx','by'])PAD[k]=0;TB.st=TB.x=TB.y=0;for(let i=0;i<360;i++)step(1/240,false);Object.assign(PAD,q);if(h)AG=true;for(let i=0;i<90;i++)bike.pose(B,1/60);IP.ok=0;acc_=0;msgT=0;$('msg').textContent='';$('hint').hidden=true}
@@ -1113,7 +1116,7 @@ function pilot(){if(B.st&&!B.air){const v=B.vf,k=nearSt(B.x,B.z)[0]+Math.round((
   if(B.air)return{st:0,gas:.6,br:0};return{st:clamp(-d*2.6,-1,1),gas:v<vt-.3?1:0,br:v>vt+1?clamp((v-vt)*.4,0,1):0}}
 function crash(){if(crashT)return;crashT=1.9;say('Kukkusid!',null,1.5);shake=1;for(let i=0;i<14;i++)puff(B.x,B.y+.4,B.z,(rnd()-.5)*5,rnd()*2.5,(rnd()-.5)*5,1.4,1.3,.4);for(let i=0;i<30;i++)clod(B.x,B.y+.2,B.z,(rnd()-.5)*7,1+rnd()*4,(rnd()-.5)*7,.012+rnd()*.03)}
 /* Juhtimine nagu MX vs ATV Reflexis: üks käsi juhib ratast, teine sõitja keha.
-   Klaviatuur: W A D + tühik = ratas, nooled = keha, Shift = sidur. Pult: vasak hoob = ratas, parem hoob = keha, RT/LT = gaas/pidur, RB = sidur. */
+   Klaviatuur (vaikimisi, muudetav: KEYS): W A D + tühik = ratas, nooled = keha, Shift = sidur. Pult: vasak hoob = ratas, parem hoob = keha, RT/LT = gaas/pidur, RB = sidur. */
 /* TELEFON: mäng on alati külili. Kui telefon on püsti, pööratakse kogu pilt 90°. AG = gaas ise (mäng hoiab kurvides ka kiirust). */
 let ROT=false,AG=touch&&store.get('jarve-ag')===true;const VW=()=>ROT?innerHeight:innerWidth,VH=()=>ROT?innerWidth:innerHeight;let asN=0,asP=null;
 const PAD={st:0,bx:0,by:0,gas:0,br:0,cl:0,on:false,b:[]},TB={x:0,y:0,st:0};
@@ -1122,8 +1125,8 @@ function pollPad(){let p=null;try{p=[...(navigator.getGamepads?navigator.getGame
   const hit=(i,f)=>{const d=B_(i)>.5;if(d&&!PAD.b[i])f();PAD.b[i]=d};const go=()=>$(mode==='pause'?'bRes':'bGo').click();hit(9,()=>mode==='ride'?pause():go());hit(0,()=>{if(mode!=='ride')go()});hit(3,()=>{if(mode==='ride')view()});hit(2,()=>{if(mode==='ride'&&cnt<=0){respawn(0);camSnap=true}})}
 function input(){const k=keys,kx=(k.bright?1:0)-(k.bleft?1:0)+PAD.bx+TB.x,ky=(k.bfwd?1:0)-(k.bback?1:0)+PAD.by+TB.y,st=clamp((k.right?1:0)-(k.left?1:0)+PAD.st+TB.st,-1,1);return{st,gas:clamp((k.gas?1:0)+PAD.gas,0,1),br:clamp((k.brake?1:0)+PAD.br,0,1),bx:clamp(kx,-1,1),by:clamp(ky,-1,1),cl:k.clutch||PAD.cl?1:0,man:Math.abs(kx)>.1}}
 // päästmine: enne kukkumist aeg aeglustub ja nool näitab, kuhu keha visata
-const SVK={left:['←'],right:['→'],up:['↑'],down:['↓']};
-function trySave(dir,bad){if(crashT||B.sv)return;if(bad){crash();return}B.sv={dir,t:.95,arm:false,ph:0};shake=Math.max(shake,.8);const e=$('sv');e.className=dir;e.hidden=false;$('svk').textContent=touch?(dir==='up'?'Gaas':dir==='down'?'Pidur':''):SVK[dir][0]}
+const SVK={left:'bleft',right:'bright',up:'bfwd',down:'bback'};
+function trySave(dir,bad){if(crashT||B.sv)return;if(bad){crash();return}B.sv={dir,t:.95,arm:false,ph:0};shake=Math.max(shake,.8);const e=$('sv');e.className=dir;e.hidden=false;$('svk').textContent=touch?(dir==='up'?'Gaas':dir==='down'?'Pidur':''):kl(SVK[dir])}
 function endSave(ok){B.sv=null;$('sv').hidden=true;if(ok){B.vf*=.88;B.up*=.3;B.uv=-1;B.wh*=.3;B.wv=0;B.pv*=.3;say('Päästetud!',null,.9)}else crash()}
 const LAND_REB=24; // lisasummutus tagasitulekul pärast maandumist (1/s)
 const DRAG=()=>.5*1.22*.65/TUNE.TOTAL_MASS; // õhutakistus: a = DRAG·v²
@@ -1153,7 +1156,7 @@ function step(dt,auto){const SC=VEH===1;
       else if(hold&&gv>-GRUB+.004){const m=Math.min(.65*dt,gv+GRUB);B.x-=fx*m;B.z-=fz*m;B.spin-=m/.35;B.spinR-=m/.335}} // jalaga tagasi stardikohale
     if(cnt<=0){GT.t+=dt;if(up&&gv>-.30&&gv<.3){GT.blk+=dt;if(msgT<=0){say('Puu on kinni',null,.5);hint(touch?'Lase gaas lahti':'Võta sidur, ratas peab tagasi veerema',.8)}}else{GT.v+=62*dt;GT.k=Math.min(1,GT.k+GT.v*dt)}}
   }
-  if(!auto&&!rev&&B.st&&B.cd&&!GT.done&&GT.k>0){const gv=gateL(B.x,B.z)[1]+VGF;if(GT.rel===null&&c.gas>.15&&!c.cl)GT.rel=GT.t;if(gv>.35){GT.done=true;if(!GT.fs&&!touch&&GT.rel!==null){say(GT.rel<=.02?'Ideaalne start!':'Reaktsioon '+GT.rel.toFixed(2).replace('.',',')+' s',null,1.8);if(!B.lc)hint('Siduriga (Shift) saad kiiremini minema',3)}}}
+  if(!auto&&!rev&&B.st&&B.cd&&!GT.done&&GT.k>0){const gv=gateL(B.x,B.z)[1]+VGF;if(GT.rel===null&&c.gas>.15&&!c.cl)GT.rel=GT.t;if(gv>.35){GT.done=true;if(!GT.fs&&!touch&&GT.rel!==null){say(GT.rel<=.02?'Ideaalne start!':'Reaktsioon '+GT.rel.toFixed(2).replace('.',',')+' s',null,1.8);if(!B.lc)hint(tt('Siduriga ({clutch}) saad kiiremini minema'),3)}}}
   if(B.sv){const s=B.sv,on=s.dir==='left'?c.bx<-.5||c.st<-.5:s.dir==='right'?c.bx>.5||c.st>.5:s.dir==='up'?c.by>.5||(touch&&c.gas>.5):c.by<-.5||(touch&&c.br>.5);if(!on)s.arm=true;s.t-=dt;s.ph+=dt;if(on&&s.arm)endSave(true);else if(s.t<=0){endSave(false)}else{c.gas=c.br=c.st=0;B.yaw+=Math.sin(s.ph*13)*.9*dt}}
   // ilma keha juhtimata aitab sõitja ise natuke kaasa
   const mx=c.man?c.bx:0;B.bx+=((c.man?c.bx:c.st*.5)-B.bx)*Math.min(1,dt*9);B.by+=(c.by-B.by)*Math.min(1,dt*10);B.clOn=c.cl;
@@ -1191,7 +1194,7 @@ function step(dt,auto){const SC=VEH===1;
       /* Korvimees (B.pk -1…1) jõuab kohale hilinemisega. Ise kallutab ta 55%, nooltega saad ta lõpuni välja. Kui külgjõud on suurem, kui ta all hoiab, tõuseb korv; liiga kõrgel = päästa või käid üle. */
       B.pk+=((c.man?B.bx:clamp(B.steer*1.1,-1,1)*(touch?.90:.55))-B.pk)*Math.min(1,dt*3.4);
       {const bn=Math.atan(bank),ex=yr*v*Math.cos(bn)-TUNE.GRAVITY*Math.sin(bn)-(SKF.LIFT+(touch?.6:0)+SKF.LEAN*Math.max(0,B.pk)+1.2*Math.min(0,B.pk));B.uv+=(ex*.85+5*B.up-B.uv*1.8)*dt;B.up+=B.uv*dt;if(B.up<0){B.up=0;if(B.uv<-1.2&&v>4){B.skP=Math.max(-.4,B.uv*.12);shake=Math.max(shake,.25)}B.uv=0}
-        if(B.up>.44&&!crashT&&!B.sv&&!auto){B.up=.44;B.uv=Math.min(B.uv,.2);trySave('right',false)}B.up=Math.min(B.up,.5);if(B.up>.14&&!auto&&hintU<2&&hintT<=0&&mode==='ride'){hintU++;hint(touch?'Korv tõuseb! Keera vähem või lase gaas lahti':'Korv tõuseb! → kallutab korvimehe välja',2.6)}}
+        if(B.up>.44&&!crashT&&!B.sv&&!auto){B.up=.44;B.uv=Math.min(B.uv,.2);trySave('right',false)}B.up=Math.min(B.up,.5);if(B.up>.14&&!auto&&hintU<2&&hintT<=0&&mode==='ride'){hintU++;hint(touch?'Korv tõuseb! Keera vähem või lase gaas lahti':tt('Korv tõuseb! {bright} kallutab korvimehe välja'),2.6)}}
       const X=B.x+rx*1.03-fx*.60,Z=B.z+rz*1.03-fz*.60,hs=ground(X,Z,B.y+.6)+fdAt(X,Z)*.6;{const d=B.hs===undefined?0:clamp((hs-B.hs)/dt,0,5);B.hs=hs;if(B.up<.03&&v>3){B.a-=d*.028*dt;B.vf-=d*.22*dt}} // konks korvi ratta all kisub paremale ja võtab hoogu
       const hm=lerp(B.gr===undefined?hs:B.gr,B.gf===undefined?hs:B.gf,.134),up=B.up,tg=-clamp(Math.atan((hs-hm)/1.03),-.45,.45)-up+Math.max(0,-at-.2)*.05;
       if(B.skA){ /* maandumine viltu: üks pool lööb enne maha, vanker tõmbab küljele ja kaotab hoogu; väga viltu = päästa või kuku */
@@ -1268,7 +1271,7 @@ function step(dt,auto){const SC=VEH===1;
   const o0=TR.off(B.i,TR.fin),o1=TR.off(bi,TR.fin);B.i=bi;B.lat=B.st?99:bd;if(B.st){const e=TR.S[bi],ah=TR.off(bi,SJ());if(bd<3&&ah>-1||ah>8&&bd<8)B.st=false;else{B.i=SJ();if(!auto){const[k,m]=nearSt(B.x,B.z);if(m>STL[k].hw+6&&!crashT){awayT+=dt;if(awayT>1.2&&msgT<=0)say('Tagasi rajale!','',.5);if(awayT>3){respawn(0);camSnap=true}}else awayT=0}return}}
   if(!auto){if(o0<0&&o1>=0&&o1<20)finish();if(o0>=0&&o0<20&&o1<0)lapOn=false;
     const q=TR.S[bi];if(bd>8.5&&!crashT){awayT+=dt;if(awayT>1.2&&msgT<=0)say('Tagasi rajale!','',.5);if(awayT>3){place(bi);camSnap=true}}else awayT=0;
-    if(v>2&&fx*q.tx+fz*q.tz<-.4){wrongT+=dt;if(wrongT>1&&msgT<=0)say('Vale suund','Vajuta R, et tagasi saada',.5)}else wrongT=0}
+    if(v>2&&fx*q.tx+fz*q.tz<-.4){wrongT+=dt;if(wrongT>1&&msgT<=0)say('Vale suund',touch?'Keera ümber':tt('Vajuta {resp}, et tagasi saada'),.5)}else wrongT=0}
 }
 const RADA = [-339,576,-290,580,-240,584,-190,589,-140,593,-90,598,-41,604,9,608,59,607,109,601,157,588,203,568,245,541,282,508,314,470,343,429,368,385,388,340,406,293,418,245,426,195,431,146,432,96,422,47,390,9,344,-9,294,-9,244,-6,194,-5,144,-3,94,-3,45,-8,-4,-19,-50,-38,-89,-68,-112,-112,-104,-161,-67,-192,-17,-196,33,-193,82,-187,132,-178,181,-170,230,-162,280,-155,329,-148,379,-145,429,-150,478,-161,514,-193,519,-242,487,-279,442,-300,393,-311,343,-312,293,-312,243,-311,193,-311,143,-311,93,-311,43,-313,-7,-317,-56,-323,-104,-336,-144,-365,-158,-412,-135,-456,-92,-479,-42,-484,8,-482,58,-480,108,-476,157,-471,207,-466,257,-461,306,-456,356,-452,406,-448,456,-444,506,-441,556,-437,606,-436,653,-449,683,-486,649,-521,601,-534,551,-536,501,-539,451,-542,402,-546,352,-550,302,-554,252,-560,203,-567,153,-573,103,-578,54,-583,4,-587,-46,-589,-96,-590,-146,-589,-195,-582,-237,-555,-258,-510,-264,-461,-264,-411,-262,-361,-261,-311,-258,-261,-255,-211,-254,-161,-254,-111,-254,-61,-254,-11,-255,39,-257,89,-258,139,-258,189,-259,239,-259,289,-253,338,-239,386,-217,431,-182,466,-138,490,-91,506,-42,515,8,519,58,518,108,510,155,494,199,471,238,440,268,400,285,353,284,304,268,256,243,213,212,174,174,142,132,115,88,91,43,70,-4,52,-51,36,-99,21,-148,10,-197,2,-247,-2,-297,-3,-345,-16,-384,-46,-410,-89,-423,-137,-418,-186,-407,-235,-398,-284,-387,-333,-379,-382,-374,-432,-373,-482,-378,-532,-406,-572,-452,-576,-486,-540,-502,-493,-509,-443,-513,-393,-516,-344,-520,-294,-524,-244,-529,-194,-534,-144,-540,-95,-546,-45,-553,4,-560,54,-568,103,-575,153,-583,202,-591,251,-600,301,-606,350,-612,400,-615,450,-608,499,-579,540,-538,566,-489,578,-439,577,-389,575];
 const KIIR = [0,2,5,7,9,11,14,16,18,20,23,25,27,30,32,34,36,39,41,43,45,48,50,53,57,60,63,65,67,70,72,74,76,79,82,85,89,93,96,99,101,104,106,108,111,113,115,118,120,124,128,132,135,138,140,143,145,147,149,152,154,156,159,161,165,168,172,175,178,181,183,186,188,190,192,195,197,199,202,204,206,209,212,216,220,224,227,229,232,234,236,239,241,243,245,248,250,252,255,257,259,262,265,269,271,274,276,279,281,283,285,288,290,292,294,297,299,301,304,306,308,310,313,316,318,320,323,325,327,330,332,334,337,339,342,345,347,350,352,354,357,359,361,364,366,368,370,373,375,377,380,383,386,389,392,394,397,399,401,404,406,409,412,417,420,423,426,429,431,433,435,438,440,442,445,447,449,451,454,456,458,460,463,465,467,470,474,476,479,482,484]; // parima võimaliku sõitja aeg igas punktis, 0,1 s
@@ -1287,7 +1290,6 @@ function rajal(p, n) {
   return R[K - 1] >= 0 || R[K - 2] >= 0;
 }
 function finish(){
-  if(lapOn&&tuned()){laps++;say(fmt(lapT),'Häälestatud füüsika, rekordiks ei lähe',3);lapT=0;rec=[];return}
   if(lapOn){const t=lapT;laps++;const kf=rajal(i=>[rec[i][0],rec[i][2]],rec.length);if(kf)LB.lap(VEH,{t,g:rec});if(!kf)say(fmt(t),'Sõitsid rajast mööda, ring ei loe',3);else if(!best||t<best){const d=best?(best-t):0;best=t;bestG=rec;store.set(key(),{t,g:rec});say(fmt(t),d?'Uus rekord, '+d.toFixed(2)+' s kiirem':'Esimene ring käes',3)}else say(fmt(t),'+'+(t-best).toFixed(2)+' s parimast',3);bestT()}const t_=lapOn?lapT:0;lapOn=true;lapT=0;rec=[];LB.algus();if(MP.on)MP.ring(t_)}
 /* ============ MAAPINNA SÜVENEMINE ============ rööbas süveneb iga ringiga (kuni 14 cm), muld tõuseb servadesse; roopas on rohkem pidamist */
 const H0=H; // jäme maapind ei muutu; kõik jäljed lähevad peenkaardile FD
@@ -1357,7 +1359,7 @@ function draw_(dt){
   if(hintT>0&&mode==='ride'){hintT-=dt;if(hintT<=0)$('hint').hidden=true}
   if(mode!=='pause'){const vis=mode==='menu'||cnt>0;GIRLS.show(vis);if(vis){GIRLS.t=(GIRLS.t||0)+dt;GIRLS.update(mode==='menu'?0:CN0-cnt,GIRLS.t)}} // pärast starti on tüdrukud läinud
   {GATEM.k=mode==='menu'?1:rev?Math.max(0,GATEM.k-dt*3):GT.k;GT.hit*=Math.exp(-5*dt);GATEM.piv.rotation.x=-GATEM.k*1.53+(GATEM.k?0:GT.hit*.05*Math.abs(Math.cos(performance.now()*.03)))}
-  if(mode==='ride'&&cnt>0&&!rev&&!GT.hint){GT.hint=true;hint(touch?AG?'Mäng annab ise gaasi. Sina juhi vasaku pöidlaga':'Hoia gaasi. Mäng laseb siduri ise lahti, kui puu kukub':'Hoia sidurit (Shift) ja gaasi (W). Kui puu kukub, lase sidur lahti',6)}
+  if(mode==='ride'&&cnt>0&&!rev&&!GT.hint){GT.hint=true;hint(touch?AG?'Mäng annab ise gaasi. Sina juhi vasaku pöidlaga':'Hoia gaasi. Mäng laseb siduri ise lahti, kui puu kukub':tt('Hoia sidurit ({clutch}) ja gaasi ({gas}). Kui puu kukub, lase sidur lahti'),6)}
   const r=bike.root,fd_=bike.D.fd;let roll=B.lean-bike.D.sd*fd_*fd_*(3-2*fd_)*(B.grd?0:.20),yl=0;
   if(crashT){const k=sst(1.9,1.2,crashT);roll=B.lean+(B.lean<0?-1:1)*k*1.45;yl=k*.16;bike.rider.position.set((B.lean<0?-1:1)*k*.2,Math.sin(k*3.1)*.6-k*.35,k*1.5);bike.rider.rotation.x=k*1.35;if(bike.pas){bike.pas.position.set(-k*.9,Math.sin(k*3.1)*.5-k*.30,k*.7);bike.pas.rotation.x=k*.9}}else if(bike.pas){bike.pas.position.set(0,0,0);bike.pas.rotation.x=0}
   {B.ab+=((B.air?1:0)-B.ab)*Math.min(1,dt*9);const ry=B.a-B.yaw-B.wy,ph=B.wh*1.08,sh=.62*Math.sin(ph);r.position.set(B.x+Math.cos(ry)*sh,B.y+yl+.62*(1-Math.cos(ph))*B.ab*(1-Math.min(.55,B.scr)),B.z-Math.sin(ry)*sh);r.rotation.set(-B.pitch,ry,roll+ph);if(VEH){r.position.x+=Math.sin(ry)*.0815;r.position.z+=Math.cos(ry)*.0815;r.position.y+=Math.sin(B.pitch)*.0815}}B.sag=SAG();bike.pose(B,dt);
@@ -1416,11 +1418,10 @@ const GPU=(()=>{const g=R.getContext();let x=touch?null:g.getExtension('EXT_disj
   poll(){if(!q)return;if(g.getQueryParameter(q,g.QUERY_RESULT_AVAILABLE)){if(!g.getParameter(x.GPU_DISJOINT_EXT)){const m=g.getQueryParameter(q,g.QUERY_RESULT)/1e6;if(m>0){if(++o.c>3)o.ms=o.ms<0?m:lerp(o.ms,m,.2);bad=0}else if(++bad>40)x=null}g.deleteQuery(q);q=null}else if(++w>120){g.deleteQuery(q);q=null;if(++bad>5)x=null}},
   hard(){return !x||o.ok()&&(o.ms>12.5||o.js>10)},
   room(){if(gq>0||!x||lvl<3||pr>=1||up>5||!o.ok()||o.ms>8.5)return false;up++;pr=Math.min(1,pr*clamp(Math.sqrt(10.5/o.ms),1.1,1.3));R.setPixelRatio(pr);size();o.new();return true}};return o})();
-let fav=1/60,fdr=0,fpsN=0,fpsT=0;
+let fav=1/60,fdr=0;
 function frame(t){requestAnimationFrame(frame);if(window.__hold)return;const rd=(t-last)/1000||.016;last=t;
   // kaadri kestus silutakse: üksik hilinenud kaader ei tee hüpet, viga jaotatakse järgmistele laiali
   let dt=Math.min(.05,rd);if(rd<.1){fav=lerp(fav,rd,.06);fdr+=rd-fav;const f=clamp(fdr*.12,-.002,.002);fdr-=f;dt=Math.min(.05,fav+f);fdr=clamp(fdr,-.05,.05)}else fdr=0;
-  fpsN++;if(t-fpsT>500){const e=$('fps');if(e&&!$('tune').hidden)e.textContent=Math.round(fpsN*1000/(t-fpsT))+' kaadrit/s · '+R.domElement.width+'×'+R.domElement.height+(GPU.ms>0?' · '+GPU.ms.toFixed(1)+' ms':'');fpsN=0;fpsT=t}
   if(paint>0){paint--;bootT=t;slow=Math.min(slow,.0167);fmNew()}else if(!document.hidden&&rd<.5){if(++fN>0)fS+=rd;slow=lerp(slow,rd,.03);if(slow>(mode==='ride'?.030:.0235)&&t-bootT>(mode==='ride'?6000:1600)){if(GPU.hard()){ease();GPU.new()}else GPU.room();bootT=t;slow=.016}else if(t-bootT>5000&&GPU.room())bootT=t}
   GPU.poll();if(livTick()||MP.on&&(mode==='menu'||cnt>1.5)&&RM.paint()){GPU.new();paint=2}const j0=performance.now();tick(dt);const gq_=GPU.on();draw(mode==='pause'?0:dt);if(gq_)GPU.off();sound(dt);GPU.js=lerp(GPU.js,performance.now()-j0,.05)}
 function size(){RC=null;if(touch&&document.activeElement&&document.activeElement.tagName==='INPUT')return; // klaviatuur ees: paigutus ei muutu
@@ -1429,18 +1430,20 @@ function size(){RC=null;if(touch&&document.activeElement&&document.activeElement
 addEventListener('resize',size);if(touch){addEventListener('orientationchange',()=>{setTimeout(size,120);setTimeout(size,500)});for(const n of['gesturestart','dblclick'])addEventListener(n,e=>e.preventDefault())}
 R.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();const d=document.createElement('div');d.id='load';d.innerHTML='<div>Seadme mälu sai täis.<br><button class="go" style="margin-top:14px">Laadi uuesti</button></div>';d.querySelector('button').onclick=()=>location.reload();document.body.append(d)});
 
-/* ============ HÄÄLESTUSPANEEL (T) ============ */
-const TLBL={ENGINE_POWER:'Mootori võimsus, kW',TOTAL_MASS:'Ratas + sõitja, kg',GRAVITY:'Raskusjõud',SUSPENSION_STIFFNESS:'Vedru jäikus',SUSPENSION_COMPRESSION:'Summutus kokku',SUSPENSION_REBOUND:'Summutus tagasi',AIR_PITCH_TORQUE:'Keha mõju ninale õhus',AIR_THROTTLE_PITCH:'Gaasi mõju ninale õhus',AIR_PITCH_DAMPING:'Pöörlemise rahunemine',AIR_SELF_LEVEL:'Nina isesirgenemine',WHEELIE_TORQUE:'Nokale tõmbamine',RUT_GRIP:'Soone mõju',WHIP_POWER:'Whipi hoog',SCRUB:'Scrubi madalus',LEG_ABSORB:'Jalgadega neelamine',SEAT_BOUNCE:'Seat bounce',PRELOAD_POP:'Eellaadimine',LANDING_ANGLE_LIMIT:'Lubatud maandumisnurk',LANDING_IMPACT_LIMIT:'Lubatud löök'};
-const tuneTxt=()=>'const TUNE_DEFAULTS={\n'+Object.keys(TUNE).map(k=>'  '+k+':'+TUNE[k]).join(',\n')+'\n};';
-function tuneUI(){const box=$('tuneRows');box.textContent='';for(const k in TUNE){const[a,z,s]=TUNE_RANGE[k],w=document.createElement('label'),t=document.createElement('span'),v=document.createElement('output'),i=document.createElement('input'),c=document.createElement('code');t.textContent=TLBL[k];c.textContent=k;i.type='range';i.id='tn-'+k;i.min=a;i.max=z;i.step=s;i.value=TUNE[k];const show=()=>{v.textContent=String(+TUNE[k].toFixed(2));w.classList.toggle('ch',TUNE[k]!==TUNE_DEFAULTS[k])};show();i.oninput=()=>{TUNE[k]=+(+i.value).toFixed(3);show();store.set('jarve-tune2',TUNE)};i.onchange=()=>i.blur();w.append(t,v,i,c);box.append(w)}}
-function tuneT(){if(MP.on)return;const p=$('tune');p.hidden=!p.hidden;if(!p.hidden)tuneUI();else if(document.activeElement)document.activeElement.blur()}
-$('tnX').onclick=tuneT;$('tnR').onclick=()=>{Object.assign(TUNE,TUNE_DEFAULTS);store.set('jarve-tune2',TUNE);tuneUI();$('tnR').blur()};$('tnC').onclick=e=>{const b=e.currentTarget,ok=m=>{b.textContent=m;setTimeout(()=>b.textContent='Kopeeri',1400);b.blur()};const tx=tuneTxt(),alt=()=>{const a=$('tnT');a.hidden=false;a.value=tx;a.select();ok('Kopeeri kastist')};try{navigator.clipboard.writeText(tx).then(()=>ok('Kopeeritud'),alt)}catch(x){alt()}};
+
 let bootT=1e12;
 /* ============ JUHTIMINE ============ */
-const KM={ArrowUp:'bfwd',KeyW:'gas',ArrowDown:'bback',KeyS:'brake',Space:'brake',ArrowLeft:'bleft',KeyA:'left',ArrowRight:'bright',KeyD:'right',ShiftLeft:'clutch',ShiftRight:'clutch'};
+/* KLAHVID: [tegevus, nimi, vaikimisi klahvid]. Igal tegevusel kuni kaks klahvi, mängija saab need Seadetes muuta (jarve-klahvid). Esc on alati paus. */
+const KEYS=[['gas','Gaas','KeyW'],['brake','Pidur','Space','KeyS'],['left','Pööra vasakule','KeyA'],['right','Pööra paremale','KeyD'],['clutch','Sidur','ShiftLeft','ShiftRight'],['bfwd','Keha ette','ArrowUp'],['bback','Keha taha','ArrowDown'],['bleft','Keha vasakule','ArrowLeft'],['bright','Keha paremale','ArrowRight'],['view','Vaade','KeyC'],['resp','Tagasi rajale','KeyR'],['pause','Paus','KeyP']];
+const KDEF=()=>Object.fromEntries(KEYS.map(([a,,x='',y=''])=>[a,[x,y]])),KB={m:KDEF(),n:{},w:null};let KM={};
+{const q=store.get('jarve-klahvid');if(q&&q.m){const on=new Set(),okK=c=>typeof c==='string'&&/^[A-Za-z0-9]{1,24}$/.test(c)&&!on.has(c)&&on.add(c)?c:'';for(const[a]of KEYS)if(Array.isArray(q.m[a]))KB.m[a]=[0,1].map(i=>okK(q.m[a][i]));for(const c in q.n||{})if(typeof q.n[c]==='string')KB.n[c]=q.n[c].slice(0,12)}}
+const KNM={Space:'Tühik',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',ShiftLeft:'Shift',ShiftRight:'parem Shift',Enter:'Enter',Tab:'Tab',Backspace:'Backspace',CapsLock:'Caps Lock',PageUp:'Page Up',PageDown:'Page Down'};
+const kn=c=>!c?'':KNM[c]||KB.n[c]||(/^Key[A-Z]$/.test(c)?c[3]:/^Digit\d$/.test(c)?c[5]:/^Numpad/.test(c)?'Num '+c.slice(6):c); // klahvi nimi ekraanil
+const kl=a=>kn(KB.m[a][0]||KB.m[a][1])||'?',tt=s=>s.replace(/\{(\w+)\}/g,(_,a)=>a==='keha'?['bfwd','bback','bleft','bright'].every((k,i)=>KB.m[k][0]===['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'][i])?'Nooled':['bfwd','bback','bleft','bright'].map(kl).join(' '):kl(a));
+const kmap=()=>{KM={};for(const[a]of KEYS)for(const c of KB.m[a])if(c)KM[c]=a;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tt(e.dataset.t))};
 const inp=e=>e.target&&e.target.tagName==='INPUT'&&e.target.type!=='range';
-addEventListener('keydown',e=>{if(inp(e))return;const k=KM[e.code];if(k&&mode==='ride'){keys[k]=1;e.preventDefault()}if(e.repeat)return;if(e.code==='KeyT')tuneT();if(e.code==='KeyC')view();if(e.code==='KeyR'&&mode==='ride'&&cnt<=0){respawn(0);camSnap=true}if(e.code==='Escape'&&mode==='menu'&&vw==='koos'){MP.leave();show(home());return}if(e.code==='Escape'&&mode!=='ride'&&vw!==home()){show(home());return}if(e.code==='Escape'||e.code==='KeyP')mode==='ride'?pause():mode==='pause'&&ride()});
-addEventListener('keyup',e=>{const k=KM[e.code];if(k)keys[k]=0;if(e.code==='Space'&&mode==='ride')e.preventDefault()});
+addEventListener('keydown',e=>{if(KB.w){e.preventDefault();if(!e.repeat)kSet(e);return}if(inp(e))return;const k=KM[e.code];if(k&&mode==='ride'){keys[k]=1;e.preventDefault()}if(e.repeat)return;if(k==='view')view();if(k==='resp'&&mode==='ride'&&cnt<=0){respawn(0);camSnap=true}if(e.code==='Escape'&&mode==='menu'&&vw==='koos'){MP.leave();show(home());return}if(e.code==='Escape'&&mode!=='ride'&&vw!==home()){show(home());return}if(e.code==='Escape'||k==='pause')mode==='ride'?pause():mode==='pause'&&ride()});
+addEventListener('keyup',e=>{const k=KM[e.code];if(k){keys[k]=0;if(mode==='ride')e.preventDefault()}});
 const release=()=>{for(const k in keys)keys[k]=0;document.querySelectorAll('#pad .on').forEach(b=>b.classList.remove('on'))};
 addEventListener('blur',()=>{release();if(mode==='ride')pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='ride')pause()});
 // telefonis saab sõrme ühelt nupult teisele libistada
@@ -1465,10 +1468,10 @@ const rects=()=>RC||(RC=pads.map(b=>{const r=b.getBoundingClientRect();return{b,
 const near=(t,m)=>{let o=null;for(const r of rects()){const d=Math.hypot(Math.max(r.x0-t.clientX,0,t.clientX-r.x1),Math.max(r.y0-t.clientY,0,t.clientY-r.y1));if(d<m){m=d;o=r.b}}return o};
 const padSet=on=>{for(const b of pads){const v=on.has(b)?1:0;if(keys[b.dataset.k]!==v){keys[b.dataset.k]=v;b.classList.toggle('on',!!v)}}};
 function fing(e){if(mode!=='ride'||$('pad').hidden){rol.clear();return}
-  const top=e.target.closest&&e.target.closest('#tools,#tune');if(!top&&e.cancelable)e.preventDefault(); // muidu avab iPhone pikal vajutusel luubi ja katkestab puute
+  const top=e.target.closest&&e.target.closest('#tools');if(!top&&e.cancelable)e.preventDefault(); // muidu avab iPhone pikal vajutusel luubi ja katkestab puute
   const T=[...e.touches],on=new Set();let kt=null;for(const id of[...rol.keys()])if(!T.some(t=>t.identifier===id))rol.delete(id);
   for(const t of T){let r=rol.get(t.identifier);
-    if(r===undefined){r=0;if(!(t.target.closest&&t.target.closest('#tools,#tune'))){r=near(t,30)||0;if(!r&&![...rol.values()].includes('k')){const[x,y]=loc(t);if(x<=VW()*.5&&y>=VH()*.28){r='k';sx0=x;sy0=y;stk.style.left=clamp(x-86,4,VW())+'px';stk.style.bottom=clamp(VH()-y-52,4,VH()-110)+'px'}}}}
+    if(r===undefined){r=0;if(!(t.target.closest&&t.target.closest('#tools'))){r=near(t,30)||0;if(!r&&![...rol.values()].includes('k')){const[x,y]=loc(t);if(x<=VW()*.5&&y>=VH()*.28){r='k';sx0=x;sy0=y;stk.style.left=clamp(x-86,4,VW())+'px';stk.style.bottom=clamp(VH()-y-52,4,VH()-110)+'px'}}}}
     else if(r&&r!=='k')r=near(t,26)||r;
     rol.set(t.identifier,r);if(r==='k')kt=t;else if(r)on.add(r)}
   padSet(on);if(kt)sm(kt);else if(sid===null&&(TB.st||TB.y||stk.style.left))s0()}
@@ -1477,7 +1480,7 @@ const agT=()=>{$('bAG').textContent='Gaas: '+(AG?'ise':'nupuga');document.body.c
 const view=()=>{camMode=1-camMode;camSnap=true};
 /* Menüü lehed: algus, paus, tabel, juht, sead, autor */
 let vw='algus',lpv='algus';const home=()=>mode==='pause'?'paus':MP.on?'koos':'algus';
-function show(v){vw=v;document.querySelectorAll('#panel>section').forEach(q=>q.hidden=q.dataset.v!==v);$('panel').scrollTop=0;if(v==='tabel'){LB.v=VEH;LB.draw();LB.load()}}
+function show(v){vw=v;if(KB.w)KB.w=null;if(v==='nupud'){kS('');kUI()}document.querySelectorAll('#panel>section').forEach(q=>q.hidden=q.dataset.v!==v);$('panel').scrollTop=0;if(v==='tabel'){LB.v=VEH;LB.draw();LB.load()}}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));document.querySelectorAll('.bk').forEach(b=>b.onclick=()=>{if(vw==='koos')MP.leave();show(home())});
 function ui(){const p=mode==='ride';$('hud').hidden=!p;$('tools').hidden=!p;$('pad').hidden=!(p&&touch);$('menu').hidden=p;RC=null;$('koh').hidden=$('jrk').hidden=!(p&&MP.on);$('bRest').hidden=MP.on;$('pausK').hidden=!MP.on;$('bHome').textContent=MP.on?'Lahku sõidust':'Peamenüü';if(!p){show(home());if(mode==='menu')rekT()}}
 function ride(){if(document.activeElement)document.activeElement.blur();if(touch)full();audio();mode='ride';release();ui();document.activeElement&&document.activeElement.blur()}
@@ -1487,10 +1490,22 @@ const fsE=document.documentElement,fsR=fsE.requestFullscreen||fsE.webkitRequestF
 const fsL=()=>{try{const p=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');p&&p.catch&&p.catch(()=>{})}catch(x){}};
 const full=()=>{if(!fsR||fsA()||isApp)return;try{const p=fsR.call(fsE,{navigationUI:'hide'});p&&p.then?p.then(fsL,()=>{}):fsL()}catch(x){}};
 const fUI=()=>{$('bFull').hidden=!(touch&&fsR&&!fsA()&&!isApp);size()};for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,()=>{fUI();setTimeout(size,300)});$('bFull').onclick=full;
+/* ---- klahvide muutmine ---- */
+const kS=(m,bad)=>{const e=$('kS');e.textContent=m||'Vajuta klahvile ja siis uuele klahvile. Teine veerg on varuklahv.';e.classList.toggle('bad',!!bad)};
+function kUI(){const o=$('kL');o.textContent='';for(const[a,nimi]of KEYS){const l=document.createElement('li'),b=document.createElement('b');b.textContent=nimi;l.append(b);for(const i of[0,1]){const q=document.createElement('button'),c=KB.m[a][i],w=KB.w&&KB.w.a===a&&KB.w.i===i;q.textContent=w?'vajuta…':kn(c)||'+';q.className=(w?'w':'')+(c?'':' t');q.setAttribute('aria-label',nimi+(i?', teine klahv: ':': ')+(kn(c)||'puudub'));q.onclick=()=>{q.blur();KB.w=w?null:{a,i};kS(w?'':'Vajuta uut klahvi. Esc jätab vana alles'+(i&&c?', Delete eemaldab.':'.'));kUI()};l.append(q)}if(!KB.m[a][0]&&!KB.m[a][1])l.className='bad';o.append(l)}}
+const kSave=()=>{store.set('jarve-klahvid',{m:KB.m,n:KB.n});for(const k in keys)keys[k]=0;kmap();vUI();kUI()};
+function kSet(e){const{a,i}=KB.w,c=e.code,vana=KB.m[a][i];if(c==='Escape'){KB.w=null;kS('');kUI();return}
+  if((c==='Delete'||c==='Backspace')&&i&&vana){KB.w=null;KB.m[a][i]='';kS('');kSave();return}
+  if(!c||/^(Control|Alt|Meta|OS|ContextMenu|F\d|PrintScreen|Pause|ScrollLock|NumLock)/.test(c)){kS('See klahv ei sobi, brauser kasutab seda ise. Vajuta mõnda teist.',1);return}
+  KB.w=null;if(c===vana){kS('');kUI();return}if(!KNM[c]&&e.key&&e.key.length===1&&e.key.trim())KB.n[c]=e.key.toUpperCase();
+  let m='';for(const[b,nimi]of KEYS)for(const j of[0,1])if(KB.m[b][j]===c){KB.m[b][j]=b===a?'':vana;if(b!==a)m=vana?nimi+' on nüüd '+kn(vana)+'.':KB.m[b][0]||KB.m[b][1]?kn(c)+' võeti ära: '+nimi+'.':nimi+' jäi klahvita, vali sellele uus.'}
+  KB.m[a][i]=c;if(!KB.m[a][0]){KB.m[a][0]=KB.m[a][1];KB.m[a][1]=''}kSave();kS(m,/klahvita/.test(m))}
+$('kR').onclick=()=>{KB.w=null;KB.m=KDEF();KB.n={};kSave();kS('Algsed klahvid on tagasi.');$('kR').blur()};
+document.querySelector('[data-v=nupud] .bk').onclick=()=>{KB.w=null;kS('');show('sead')};
 $('ios').hidden=!(isIph&&!fsR&&!isApp&&self===top);
 $('bGo').onclick=()=>{while(livTick());newRun();ride()};$('bRes').onclick=()=>ride();$('bRest').onclick=()=>{newRun();ride()};$('bHome').onclick=()=>{if(MP.on)MP.leave();mode='menu';stand();MC.n=0;ui()};
 /* ---- valikud ---- */
-const vUI=()=>{for(const i of[0,1])$('v'+i).setAttribute('aria-checked',String(VEH===i));$('dA').textContent=VEH?'pööra; gaas kisub korvi, pidur tsikli poole':'pööra; whip: hoia juba hüppe nõlval';$('dK').textContent=VEH?'↑ ↓ keha; ← → korvimees: hoiab kurvis korvi all, õgvendab hüppes':'sõitja keha: ette, taha, külgedele';
+const vUI=()=>{for(const i of[0,1])$('v'+i).setAttribute('aria-checked',String(VEH===i));$('dA').textContent=VEH?'pööra; gaas kisub korvi, pidur tsikli poole':'pööra; whip: hoia juba hüppe nõlval';$('dK').textContent=VEH?tt('{bfwd} {bback} keha; {bleft} {bright} korvimees: hoiab kurvis korvi all, õgvendab hüppes'):'sõitja keha: ette, taha, külgedele';
   for(const[c,on]of[['kr',!VEH],['skt',VEH===1]])document.querySelectorAll('.'+c).forEach(e=>e.classList.toggle('off',!on));$('nr').value=LIV.n[VEH]};
 for(const i of[0,1])$('v'+i).onclick=()=>{if(VEH===i)return;nrOk();setVeh(i);stand();mcSet();vUI();rekT();MP.kesT&&MP.kesT();$('v'+i).blur()};
 const hx=a=>typeof a==='string'?a:`rgb(${a})`;
@@ -1541,8 +1556,8 @@ if(touch)for(const id of['nr','nm'])$(id).addEventListener('blur',()=>setTimeout
   if(had&&!LB.mine(0)&&!LB.mine(1)){S('Kas viin „'+o+'” ajad selle nime alla? ');for(const[t,f]of[['Jah',async()=>{move(o,v);rekT();S('Viin ajad üle…');await LB.koli(o,v);both()}],['Ei, uus sõitja',()=>S('')]]){const b=document.createElement('button');b.className='lnk';b.textContent=t;b.onclick=f;$('nmS').append(b,' ')}}else{S(okT());both()}};nm.onchange=ok;nm.onblur=ok;
  if(url)setTimeout(async()=>{await LB.load(true);await LB.send(0,true);await LB.send(1,true)},1200)}
 const rekT=()=>{const o=$('rek'),me=LB.mine(VEH),q=LB.rek(VEH);o.textContent='';const x=(a,t,n)=>{for(const[g,v]of[['span',a],['b',t],['span',n]]){const e=document.createElement(g);e.textContent=v;o.append(e)}};if(q)x('Raja rekord',fmt(q.t),q.n);if(me)x('Sinu parim',fmt(me.t),'')};
-document.querySelectorAll('#tools button').forEach(x=>x.addEventListener('click',()=>x.blur()));$('bTune').onclick=tuneT;$('bCam').onclick=view;$('bMenu').onclick=pause;const sT=()=>$('bSnd').textContent=$('bSn2').textContent='Heli: '+(mute?'väljas':'sees');$('bSnd').onclick=$('bSn2').onclick=()=>{mute=!mute;store.set('jarve-mute',mute);sT()};
-setVeh(VEH);vUI();sT();fUI();mapInit();stand();mcSet();size();ui();setTimeout(()=>{mask('plast');mask('fact')},1500);
+document.querySelectorAll('#tools button').forEach(x=>x.addEventListener('click',()=>x.blur()));$('bCam').onclick=view;$('bMenu').onclick=pause;const sT=()=>$('bSnd').textContent=$('bSn2').textContent='Heli: '+(mute?'väljas':'sees');$('bSnd').onclick=$('bSn2').onclick=()=>{mute=!mute;store.set('jarve-mute',mute);sT()};
+kmap();setVeh(VEH);vUI();sT();fUI();mapInit();stand();mcSet();size();ui();setTimeout(()=>{mask('plast');mask('fact')},1500);
 
 /* ============ SÕIDA KOOS ============
    Server: api/koos.js (WebSocket), lähtekood server/koos/koos.src.js. Füüsika käib igaühe enda seadmes, server saadab ainult asukohti edasi.
@@ -1613,7 +1628,7 @@ const RM=(()=>{const A=touch?640:1280,U_=A/16;
     for(const[k,r]of MP.R)if(!on.has(k)){RM.put(r);r.e.remove();MP.R.delete(k)}},
   /* start: igaüks oma kohal puu taga, puu kukub kõigil samal hetkel (serveri kell) */
   koht(i,n){const s=Math.min(VEH?1.80:1.62,12.4/Math.max(1,n-1));return(i-(n-1)/2)*s+(VEH?.42:0)},
-  start(){if(VEH!==MP.v){setVeh(MP.v);vUI()}if(tuned())Object.assign(TUNE,TUNE_DEFAULTS);$('tune').hidden=true;MP.auto=false;MP.done=false;MP.fin=0;MP.c=0;MP.prog=-1;MP.uksi=0;$('tul').hidden=true;const i=Math.max(0,MP.L.findIndex(l=>l[0]===MP.me));
+  start(){if(VEH!==MP.v){setVeh(MP.v);vUI()}MP.auto=false;MP.done=false;MP.fin=0;MP.c=0;MP.prog=-1;MP.uksi=0;$('tul').hidden=true;const i=Math.max(0,MP.L.findIndex(l=>l[0]===MP.me));
     newRun();MP.rivi(MP.koht(i,MP.L.length));CN0=cnt=Math.max(.05,(MP.go-MP.now())/1000);for(const r of MP.R.values()){r.S=[];r.dl=.25}MP.riders();ride();document.body.classList.add('koos');say('Sõidate '+MP.L.length+'-kesi',MP.ringe+' ringi. Start, kui puu kukub',3);MP.hud(1);MP.tiitel(document.hidden?'START! ':'')},
   rivi(u){placeStart(GATE.i-3,u);const s=Math.sin(B.a),c=Math.cos(B.a),v=gateL(B.x,B.z)[1]+(VEH?VGF+.64:1.72);B.x-=s*v;B.z-=c*v;camSnap=true},
   tick(){if(MP.ph!=='soit')return;if(cnt>0)cnt=Math.max(1e-6,(MP.go-MP.now())/1000)},
