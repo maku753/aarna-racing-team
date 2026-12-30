@@ -1351,10 +1351,14 @@ const GQ=[['Automaatne',1.25,4096,1,1,4],['Madal',1,1024,.35,0,0],['Keskmine',1.
 let gq=touch?0:Math.max(0,Math.min(4,store.get('jarve-gfx')|0));const FLD=[GRASS,...GRASS2],FLN=FLD.map(f=>f.geometry.instanceCount),FLM=FLD.map(f=>f.geometry.attributes.aI.count);
 /* Lihtsamad varjud: liikuvasse varjukaarti jäävad ainult tsikkel ja sõitja, muu vari tuleb liikumatust kaardist. Valgusteid EI TOHI sõidu ajal sisse-välja lülitada: siis kompileeritakse kõik varjutajad uuesti ja mäng seisab sekundeid. */
 let CAST=null;const cast=on=>{if(!CAST){if(on)return;CAST=[];sc.traverse(o=>{if(o.castShadow&&o.isMesh){let p=o;while(p&&p!==BIKES[0].root&&p!==BIKES[1].root)p=p.parent;if(!p)CAST.push(o)}})}CAST.forEach(o=>o.castShadow=on)};
-function setGfx(k){gq=k;const[,p,sm,gr,ao,ms]=GQ[k];lvl=0;slow=0;pr=Math.min(devicePixelRatio||1,touch?1.6:p);if(k===4)pr=Math.max(pr,Math.min(2,(devicePixelRatio||1)*1.25));FLD.forEach((f,i)=>f.geometry.instanceCount=Math.min(FLM[i],Math.floor(FLN[i]*gr)));
+function setGfx(k){gq=k;const[,p,sm,gr,ao,ms]=GQ[k];lvl=0;slow=0;eL=0;pr=Math.min(devicePixelRatio||1,touch?1.6:p);if(k===4)pr=Math.max(pr,Math.min(2,(devicePixelRatio||1)*1.25));FLD.forEach((f,i)=>f.geometry.instanceCount=Math.min(FLM[i],Math.floor(FLN[i]*gr)));
   cast(true);if(!touch){if(sun.shadow.mapSize.x!==sm){sun.shadow.mapSize.set(sm,sm);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}post&&post.q(ao,ms)}R.setPixelRatio(pr);size();$('bGfx').textContent='Graafika: '+GQ[k][0].toLowerCase()}
 $('bGfx').onclick=e=>{setGfx((gq+1)%5);store.set('jarve-gfx',gq);e.currentTarget.blur()};
 /* Automaatne graafika: kõigepealt see, mis graafikakaardilt kõige rohkem aega võtab ja silma kõige vähem hakkab; pildi teravus viimasena. */
+let fS=0,fN=0,eM=0,eN=0,eL=0,eS=0,paint=0;const fmNew=()=>{fS=0;fN=-4};
+function ease(){const fm=fN>5?fS/fN:slow;fmNew();if(eL){if(fm<eL*1.25)return;eL=0}
+  if(eS&&!GPU.tm()){eS=0;eN=fm>eM*.93?eN+1:0;if(eN>1){const L=lvl-2;setGfx(0);for(let i=0;i<L;i++)easier();eL=fm;eN=0;return}} // kaks sammu ei andnud midagi: need võetakse tagasi
+  if(mode!=='ride'&&lvl>1)return;eM=fm;eS=1;easier()}
 function easier(){if(gq>0)return;lvl++;const gr=k=>{for(const f of FLD)f.geometry.instanceCount=Math.floor(f.geometry.instanceCount*k)};
   if(lvl===1){pr=Math.min(pr,1);post&&post.q(1,2)}
   else if(lvl===2){gr(.6);if(!touch)for(const g of GEO)if(g.userData.l){g.setIndex(g.userData.l());g.userData.l=null}post&&post.q(0,2)}
@@ -1362,7 +1366,7 @@ function easier(){if(gq>0)return;lvl++;const gr=k=>{for(const f of FLD)f.geometr
   else if(lvl===5){cast(false);pr=Math.min(pr,.85)}
   else pr=Math.max(.6,pr*(GPU.ms>0?clamp(Math.sqrt(12/GPU.ms),.72,.93):.88));R.setPixelRatio(pr);size()}
 /* Graafikakaardi päris aeg (kus brauser seda näitab): kui pilt hakib muul põhjusel (akurežiim, teine programm, brauser ise), siis pildi udusemaks tegemine ei aita ja seda ei tehta. Kui varu on, läheb pilt teravamaks tagasi. */
-const GPU=(()=>{const g=R.getContext();let x=touch?null:g.getExtension('EXT_disjoint_timer_query_webgl2'),q=null,w=0,n=0,bad=0,up=0;const o={ms:-1,js:0,c:0,new(){o.ms=-1;o.c=0},ok:()=>o.c>9,
+const GPU=(()=>{const g=R.getContext();let x=touch?null:g.getExtension('EXT_disjoint_timer_query_webgl2'),q=null,w=0,n=0,bad=0,up=0;const o={ms:-1,js:0,c:0,new(){o.ms=-1;o.c=0},ok:()=>o.c>9,tm:()=>!!x,
   on(){if(!x||q||n++%4)return false;q=g.createQuery();g.beginQuery(x.TIME_ELAPSED_EXT,q);return true},off(){g.endQuery(x.TIME_ELAPSED_EXT);w=0},
   poll(){if(!q)return;if(g.getQueryParameter(q,g.QUERY_RESULT_AVAILABLE)){if(!g.getParameter(x.GPU_DISJOINT_EXT)){const m=g.getQueryParameter(q,g.QUERY_RESULT)/1e6;if(m>0){if(++o.c>3)o.ms=o.ms<0?m:lerp(o.ms,m,.2);bad=0}else if(++bad>40)x=null}g.deleteQuery(q);q=null}else if(++w>120){g.deleteQuery(q);q=null;if(++bad>5)x=null}},
   hard(){return !x||o.ok()&&(o.ms>12.5||o.js>10)},
@@ -1372,8 +1376,8 @@ function frame(t){requestAnimationFrame(frame);if(window.__hold)return;const rd=
   // kaadri kestus silutakse: üksik hilinenud kaader ei tee hüpet, viga jaotatakse järgmistele laiali
   let dt=Math.min(.05,rd);if(rd<.1){fav=lerp(fav,rd,.06);fdr+=rd-fav;const f=clamp(fdr*.12,-.002,.002);fdr-=f;dt=Math.min(.05,fav+f);fdr=clamp(fdr,-.05,.05)}else fdr=0;
   fpsN++;if(t-fpsT>500){const e=$('fps');if(e&&!$('tune').hidden)e.textContent=Math.round(fpsN*1000/(t-fpsT))+' kaadrit/s · '+R.domElement.width+'×'+R.domElement.height+(GPU.ms>0?' · '+GPU.ms.toFixed(1)+' ms':'');fpsN=0;fpsT=t}
-  if(!document.hidden&&rd<.5){slow=lerp(slow,rd,.03);if(slow>(mode==='ride'?.030:.0235)&&t-bootT>(mode==='ride'?6000:1600)){if(GPU.hard()){easier();GPU.new()}else GPU.room();bootT=t;slow=.016}else if(t-bootT>5000&&GPU.room())bootT=t}
-  GPU.poll();const j0=performance.now();if(livTick())GPU.new();tick(dt);const gq_=GPU.on();draw(mode==='pause'?0:dt);if(gq_)GPU.off();sound(dt);GPU.js=lerp(GPU.js,performance.now()-j0,.05)}
+  if(paint>0){paint--;bootT=t;slow=Math.min(slow,.0167);fmNew()}else if(!document.hidden&&rd<.5){if(++fN>0)fS+=rd;slow=lerp(slow,rd,.03);if(slow>(mode==='ride'?.030:.0235)&&t-bootT>(mode==='ride'?6000:1600)){if(GPU.hard()){ease();GPU.new()}else GPU.room();bootT=t;slow=.016}else if(t-bootT>5000&&GPU.room())bootT=t}
+  GPU.poll();if(livTick()){GPU.new();paint=2}const j0=performance.now();tick(dt);const gq_=GPU.on();draw(mode==='pause'?0:dt);if(gq_)GPU.off();sound(dt);GPU.js=lerp(GPU.js,performance.now()-j0,.05)}
 function size(){if(touch&&document.activeElement&&document.activeElement.tagName==='INPUT')return; // klaviatuur ees: paigutus ei muutu
   if(touch){ROT=innerHeight>innerWidth;const b=document.body,w=VW(),h=VH();b.classList.toggle('rot',ROT);b.classList.toggle('ph',Math.min(w,h)<=560);b.classList.toggle('low',Math.min(w,h)<352);b.style.width=w+'px';b.style.height=h+'px';b.style.transform=ROT?`translate(${innerWidth}px,0) rotate(90deg)`:''}
   R.setSize(VW(),VH(),false);if(post)post.size(Math.round(VW()*pr),Math.round(VH()*pr));cam.aspect=VW()/VH();cam.updateProjectionMatrix()}
