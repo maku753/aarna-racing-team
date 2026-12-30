@@ -1380,7 +1380,7 @@ function frame(t){requestAnimationFrame(frame);if(window.__hold)return;const rd=
   fpsN++;if(t-fpsT>500){const e=$('fps');if(e&&!$('tune').hidden)e.textContent=Math.round(fpsN*1000/(t-fpsT))+' kaadrit/s · '+R.domElement.width+'×'+R.domElement.height+(GPU.ms>0?' · '+GPU.ms.toFixed(1)+' ms':'');fpsN=0;fpsT=t}
   if(paint>0){paint--;bootT=t;slow=Math.min(slow,.0167);fmNew()}else if(!document.hidden&&rd<.5){if(++fN>0)fS+=rd;slow=lerp(slow,rd,.03);if(slow>(mode==='ride'?.030:.0235)&&t-bootT>(mode==='ride'?6000:1600)){if(GPU.hard()){ease();GPU.new()}else GPU.room();bootT=t;slow=.016}else if(t-bootT>5000&&GPU.room())bootT=t}
   GPU.poll();if(livTick()){GPU.new();paint=2}const j0=performance.now();tick(dt);const gq_=GPU.on();draw(mode==='pause'?0:dt);if(gq_)GPU.off();sound(dt);GPU.js=lerp(GPU.js,performance.now()-j0,.05)}
-function size(){if(touch&&document.activeElement&&document.activeElement.tagName==='INPUT')return; // klaviatuur ees: paigutus ei muutu
+function size(){RC=null;if(touch&&document.activeElement&&document.activeElement.tagName==='INPUT')return; // klaviatuur ees: paigutus ei muutu
   if(touch){ROT=innerHeight>innerWidth;const b=document.body,w=VW(),h=VH();b.classList.toggle('rot',ROT);b.classList.toggle('ph',Math.min(w,h)<=560);b.classList.toggle('low',Math.min(w,h)<352);b.style.width=w+'px';b.style.height=h+'px';b.style.transform=ROT?`translate(${innerWidth}px,0) rotate(90deg)`:''}
   R.setSize(VW(),VH(),false);if(post)post.size(Math.round(VW()*pr),Math.round(VH()*pr));cam.aspect=VW()/VH();cam.updateProjectionMatrix()}
 addEventListener('resize',size);if(touch){addEventListener('orientationchange',()=>{setTimeout(size,120);setTimeout(size,500)});for(const n of['gesturestart','dblclick'])addEventListener(n,e=>e.preventDefault())}
@@ -1404,7 +1404,8 @@ addEventListener('blur',()=>{release();if(mode==='ride')pause()});document.addEv
 const ptr=new Map(),pads=[...document.querySelectorAll('#pad button')];
 const sync=()=>{for(const b of pads){const on=[...ptr.values()].includes(b);b.classList.toggle('on',on);keys[b.dataset.k]=on?1:0}};
 const hitP=e=>pads.find(b=>{const r=b.getBoundingClientRect();return e.clientX>r.left-12&&e.clientX<r.right+12&&e.clientY>r.top-24&&e.clientY<r.bottom+30});
-addEventListener('pointerdown',e=>{if(mode!=='ride'||$('pad').hidden)return;const b=hitP(e);if(b){ptr.set(e.pointerId,b);sync()}});
+const TE='ontouchstart'in window,tch=e=>TE&&e.pointerType==='touch'; // sõrmed tulevad touch-sündmustest (allpool), hiir ja pliiats siit
+addEventListener('pointerdown',e=>{if(tch(e)||mode!=='ride'||$('pad').hidden)return;const b=hitP(e);if(b){ptr.set(e.pointerId,b);sync()}});
 addEventListener('pointermove',e=>{if(ptr.has(e.pointerId)){const b=hitP(e);if(b)ptr.set(e.pointerId,b);else ptr.delete(e.pointerId);sync()}});
 for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(ptr.delete(e.pointerId))sync()});
 addEventListener('contextmenu',e=>e.preventDefault());
@@ -1412,17 +1413,32 @@ addEventListener('contextmenu',e=>e.preventDefault());
 const stk=$('stick'),knb=stk.querySelector('i');let sid=null,sx0=0,sy0=0;const loc=e=>ROT?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY];
 const s0=()=>{sid=null;TB.st=TB.y=0;knb.style.transform='';stk.style.left=stk.style.bottom=''};
 const sm=e=>{const[x,y]=loc(e);let d=(x-sx0)/50;if(Math.abs(d)>1.15){sx0=x-Math.sign(d)*57.5;d=Math.sign(d)*1.15}const v=(sy0-y)/62,a=Math.min(1,Math.abs(d));TB.st=Math.sign(d)*a**1.3;const u=Math.abs(v)-.75;TB.y=u>0?Math.sign(v)*Math.min(1,.5+u*1.6):0;knb.style.transform=`translate(${Math.sign(d)*a*50}px,${-clamp(v,-1,1)*18}px)`};
-addEventListener('pointerdown',e=>{if(mode!=='ride'||$('pad').hidden||sid!==null||e.target.closest&&e.target.closest('button'))return;const[x,y]=loc(e);if(x>VW()*.5||y<VH()*.28)return;sid=e.pointerId;sx0=x;sy0=y;stk.style.left=clamp(x-86,4,VW())+'px';stk.style.bottom=clamp(VH()-y-52,4,VH()-110)+'px';sm(e)});
-addEventListener('pointermove',e=>{if(e.pointerId===sid)sm(e)});for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(e.pointerId===sid)s0()});
-const agT=()=>{$('bAG').textContent='Gaas: '+(AG?'ise':'nupuga');document.body.classList.toggle('ag',AG)};$('bAG').onclick=()=>{AG=!AG;store.set('jarve-ag',AG);agT()};agT();
+addEventListener('pointerdown',e=>{if(tch(e)||mode!=='ride'||$('pad').hidden||sid!==null||e.target.closest&&e.target.closest('button'))return;const[x,y]=loc(e);if(x>VW()*.5||y<VH()*.28)return;sid=e.pointerId;sx0=x;sy0=y;stk.style.left=clamp(x-86,4,VW())+'px';stk.style.bottom=clamp(VH()-y-52,4,VH()-110)+'px';sm(e)});
+addEventListener('pointermove',e=>{if(!tch(e)&&e.pointerId===sid)sm(e)});for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(!tch(e)&&e.pointerId===sid)s0()});
+/* SÕRMED. e.touches on alati täielik nimekiri ekraanil olevatest sõrmedest. Nuppude ja kangi olek tehakse sellest iga kord uuesti, nii ei saa miski kinni jääda ka siis, kui telefon mõne sõrme tõusu teatamata jätab.
+   Nupule vajutanud sõrm jääb nupu omaks kuni tõusuni: pöidla libisemine nupu servast välja gaasi ei katkesta, teisele nupule saab libistada. */
+const rol=new Map();let RC=null; // sõrm -> nupp, 'k' = kang, 0 = muu
+const rects=()=>RC||(RC=pads.map(b=>{const r=b.getBoundingClientRect();return{b,x0:r.left,x1:r.right,y0:r.top,y1:r.bottom}}).filter(r=>r.x1-r.x0>1));
+const near=(t,m)=>{let o=null;for(const r of rects()){const d=Math.hypot(Math.max(r.x0-t.clientX,0,t.clientX-r.x1),Math.max(r.y0-t.clientY,0,t.clientY-r.y1));if(d<m){m=d;o=r.b}}return o};
+const padSet=on=>{for(const b of pads){const v=on.has(b)?1:0;if(keys[b.dataset.k]!==v){keys[b.dataset.k]=v;b.classList.toggle('on',!!v)}}};
+function fing(e){if(mode!=='ride'||$('pad').hidden){rol.clear();return}
+  const top=e.target.closest&&e.target.closest('#tools,#tune');if(!top&&e.cancelable)e.preventDefault(); // muidu avab iPhone pikal vajutusel luubi ja katkestab puute
+  const T=[...e.touches],on=new Set();let kt=null;for(const id of[...rol.keys()])if(!T.some(t=>t.identifier===id))rol.delete(id);
+  for(const t of T){let r=rol.get(t.identifier);
+    if(r===undefined){r=0;if(!(t.target.closest&&t.target.closest('#tools,#tune'))){r=near(t,30)||0;if(!r&&![...rol.values()].includes('k')){const[x,y]=loc(t);if(x<=VW()*.5&&y>=VH()*.28){r='k';sx0=x;sy0=y;stk.style.left=clamp(x-86,4,VW())+'px';stk.style.bottom=clamp(VH()-y-52,4,VH()-110)+'px'}}}}
+    else if(r&&r!=='k')r=near(t,26)||r;
+    rol.set(t.identifier,r);if(r==='k')kt=t;else if(r)on.add(r)}
+  padSet(on);if(kt)sm(kt);else if(sid===null&&(TB.st||TB.y||stk.style.left))s0()}
+if(TE)for(const n of['touchstart','touchmove','touchend','touchcancel'])addEventListener(n,fing,{passive:false});
+const agT=()=>{$('bAG').textContent='Gaas: '+(AG?'ise':'nupuga');document.body.classList.toggle('ag',AG)};$('bAG').onclick=()=>{RC=null;AG=!AG;store.set('jarve-ag',AG);agT()};agT();
 const view=()=>{camMode=1-camMode;camSnap=true};
 /* Menüü lehed: algus, paus, tabel, juht, sead, autor */
 let vw='algus',lpv='algus';const home=()=>mode==='pause'?'paus':'algus';
 function show(v){vw=v;document.querySelectorAll('#panel>section').forEach(q=>q.hidden=q.dataset.v!==v);$('panel').scrollTop=0;if(v==='tabel'){LB.v=VEH;LB.draw();LB.load()}}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));document.querySelectorAll('.bk').forEach(b=>b.onclick=()=>show(home()));
-function ui(){const p=mode==='ride';$('hud').hidden=!p;$('tools').hidden=!p;$('pad').hidden=!(p&&touch);$('menu').hidden=p;if(!p){show(home());if(mode==='menu')rekT()}}
+function ui(){const p=mode==='ride';$('hud').hidden=!p;$('tools').hidden=!p;$('pad').hidden=!(p&&touch);$('menu').hidden=p;RC=null;if(!p){show(home());if(mode==='menu')rekT()}}
 function ride(){if(document.activeElement)document.activeElement.blur();if(touch)full();audio();mode='ride';release();ui();document.activeElement&&document.activeElement.blur()}
-function pause(){mode='pause';s0();release();ptr.clear();ui()}
+function pause(){mode='pause';s0();release();ptr.clear();rol.clear();ui()}
 /* Täisekraan. Android ja iPad: brauser lubab. iPhone'i Safari lubab seda ainult videol, seal aitab mängu lisamine avakuvale. */
 const fsE=document.documentElement,fsR=fsE.requestFullscreen||fsE.webkitRequestFullscreen,fsA=()=>document.fullscreenElement||document.webkitFullscreenElement,isApp=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches,isIph=/iPhone|iPod/.test(navigator.userAgent);
 const fsL=()=>{try{const p=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');p&&p.catch&&p.catch(()=>{})}catch(x){}};
