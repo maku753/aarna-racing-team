@@ -1102,14 +1102,14 @@ const LAND_REB=24; // lisasummutus tagasitulekul pärast maandumist (1/s)
 const DRAG=()=>.5*1.22*.65/TUNE.TOTAL_MASS; // õhutakistus: a = DRAG·v²
 /* KÜLGVANKRI TUNNE: ~370 kg koos kahe mehega. Kõik, mis teeb vankri krossikast raskemaks, on siin. */
 const SKF={
-  PW:.77,      // võimsus kilo kohta võrreldes krossikaga
-  GR:.86,      // vedava ratta pidamine
+  PW:.90,      // võimsus kilo kohta võrreldes krossikaga
+  GR:.93,      // vedava ratta pidamine
   RR:.18,      // veeretakistus: kolm ratast pehmes mullas (krossikal .14)
   BR:.70,      // pidur (krossikal .85)
   TR:3.3,      // väikseim pöörderaadius, m (krossikal 2.6)
   LIM:.88,     // külgpidamine võrreldes krossikaga
   PG:.012,PB:.012, // gaasiga kisub korvi poole, piduriga tsikli poole (rad/s iga m/s² kohta)
-  LIFT:3.7,LEAN:3.0, // m/s² külgjõudu, millest korv paremkurvis tõuseb: ilma korvimeheta ja kui palju ta juurde annab
+  LIFT:3.9,LEAN:3.0, // m/s² külgjõudu, millest korv paremkurvis tõuseb: ilma korvimeheta ja kui palju ta juurde annab
   JUMP:.72,    // hüppe tõuge: raske vanker lendab madalamalt ja lühemalt
   LAND:.018    // hoo kadu maandumisel iga m/s löögi kohta (krossikal .007)
 };
@@ -1174,7 +1174,7 @@ function step(dt,auto){const SC=VEH===1;
       {const so=B.skS>0&&B.lean<tg;B.lv+=((tg-B.lean)*(so?55:150)-B.lv*(so?11:19))*dt}B.lean+=B.lv*dt;B.ws+=(clamp(hs-hm+Math.sin(B.lean)*1.03,-.12,.12)-B.ws)*Math.min(1,dt*14);B.sx=X;B.sz=Z;B.yr=yr
     }else{const tl=clamp(Math.atan(yr*v/9.8)*1.0,-.88,.88)-bank*.15+(c.man?B.bx*.13:0);B.lv+=((tl-B.lean)*85-B.lv*15)*dt;B.lean+=B.lv*dt;B.yr=yr}
   }else{ // õhus: vasak/parem = whip; enne maandumist aitab mäng ratta sirgeks
-    {const q=TR.S[(B.i+Math.round((3+v*.5)/TR.ds))%TR.N],d=wrap(Math.atan2(q.x-B.x,q.z-B.z)-B.a);if(B.lat<7&&Math.abs(d)<1.2)B.a+=clamp(d*2.2,-.6,.6)*(SC?.5:1)*dt}B.yaw*=1-dt*2;if(!SC){B.lv+=(-B.lean*30-B.lv*9)*dt;B.lean+=B.lv*dt}const hg=Math.max(0,B.y-ground(B.x+fx*v*.25,B.z+fz*v*.25,B.y+.4)),tt=(B.vy+Math.sqrt(Math.max(0,B.vy*B.vy+2*TUNE.GRAVITY*hg)))/TUNE.GRAVITY,u=SC?0:clamp(c.st+mx*.45,-1,1);
+    if(SC){const q=TR.S[(B.i+Math.round((3+v*.5)/TR.ds))%TR.N],d=wrap(Math.atan2(q.x-B.x,q.z-B.z)-B.a);if(B.lat<7&&Math.abs(d)<1.2)B.a+=clamp(d*1.1,-.3,.3)*dt}else if(touch){const q=TR.S[(B.i+Math.round(v*.35/TR.ds))%TR.N],d=wrap(Math.atan2(q.tx,q.tz)-B.a);if(B.lat<7&&Math.abs(d)<.9)B.a+=clamp(d*1.6,-.45,.45)*dt} /* telefonis õgvendab ainult suunda piki rada, keskele ei too */ B.yaw*=1-dt*2;if(!SC){B.lv+=(-B.lean*30-B.lv*9)*dt;B.lean+=B.lv*dt}const hg=Math.max(0,B.y-ground(B.x+fx*v*.25,B.z+fz*v*.25,B.y+.4)),tt=(B.vy+Math.sqrt(Math.max(0,B.vy*B.vy+2*TUNE.GRAVITY*hg)))/TUNE.GRAVITY,u=SC?0:clamp(c.st+mx*.45,-1,1);
     if(SC){ /* KORV ÕHUS. Kalle tuleb hüppelt: viltu nõlv, viltu suund või lenks serval. Korvimees õgvendab: → surub korvi alla, ← tõstab üles (telefonis juhtnupp). Ilma abita jääb natuke viltu. */
       const X=B.x-fz*1.03-fx*.60,Z=B.z+fx*1.03-fz*.60,ct=auto?0:c.man?c.bx:touch&&Math.abs(c.st)>.15?c.st*.62:0;
       if(B.airT<.045&&B.airT+dt>=.045&&B.fm>.06){const q=TR.S[B.i],dr=clamp(-wrap(B.a-Math.atan2(q.tx,q.tz)),-.45,.45);B.lv=B.lv*.4+clamp(B.lean*1.9+dr*1.4-B.steer*.65*clamp(v/12,.5,1.1),-.8,.8)*clamp(B.fm/.25,.3,1)}
@@ -1340,9 +1340,11 @@ let acc_=0,last=0,slow=0,lvl=0;
 const IK=['x','y','z','pitch','lean','yaw','wh','wy','xf','xr','spin','spinR','bx','by','steer'],IP={},IS={};let ia=1;
 function smoothOn(){if(!IP.ok||Math.hypot(B.x-IP.x,B.z-IP.z)>.5)return false;for(const k of IK){IS[k]=B[k];if(Number.isFinite(IP[k])&&Number.isFinite(B[k]))B[k]=lerp(IP[k],B[k],ia)}IS.a=B.a;B.a=IP.a+wrap(B.a-IP.a)*ia;return true}
 function smoothOff(){for(const k of IK)B[k]=IS[k];B.a=IS.a}
+let skX=0,skZ=0,skT=0;
+function stuck(h){if(cnt>0||B.st||crashT||Math.hypot(B.x-skX,B.z-skZ)>1.5){skX=B.x;skZ=B.z;skT=0;return}if(B.sv||B.gas<.3||(B.cd||0)>.3)return;skT+=h;if(skT>2.5){skT=0;respawn(0);camSnap=true;say('Tagasi rajale!','',.8)}}
 function tick(dt){pollPad();if(mode==='pause')return;if(mode==='menu'){IP.ok=0;const t=MC.t;B.steer=.07*Math.sin(t*.47)+.05*Math.sin(t*.31+1);B.by=.04*Math.sin(t*1.15);return}if(B.sv)dt*=.34;acc_+=dt;const h=1/240;
   while(acc_>=h){acc_-=h;for(const k of IK)IP[k]=B[k];IP.a=B.a;IP.ok=1;step(h,false);
-    if(mode==='ride'){if(cnt>0){const a=Math.ceil(cnt);cnt-=h;if(cnt<=0)say('Läks!',null,.8);else if(rev&&a<=3&&$('msg').textContent!==String(a))say(String(a),null,1)}if(!lapOn&&cnt<=0)lapT+=h;if(lapOn){lapT+=h;if(rec.length<=lapT*10&&rec.length<3000)rec.push([B.x,B.y+.62*(1-Math.cos(B.wh*1.08)),B.z,B.a-B.yaw-B.wy,B.pitch,B.lean+B.wh*1.08].map(v=>Math.round(v*100)/100))}}}
+    if(mode==='ride'){if(cnt>0){const a=Math.ceil(cnt);cnt-=h;if(cnt<=0)say('Läks!',null,.8);else if(rev&&a<=3&&$('msg').textContent!==String(a))say(String(a),null,1)}stuck(h);if(!lapOn&&cnt<=0)lapT+=h;if(lapOn){lapT+=h;if(rec.length<=lapT*10&&rec.length<3000)rec.push([B.x,B.y+.62*(1-Math.cos(B.wh*1.08)),B.z,B.a-B.yaw-B.wy,B.pitch,B.lean+B.wh*1.08].map(v=>Math.round(v*100)/100))}}}
   ia=clamp(acc_/h,0,1);
   if(msgT>0){msgT-=dt;if(msgT<=0)$('msg').textContent=''}}
 // kui arvuti või telefon ei jõua, vähendame samm-sammult koormust
