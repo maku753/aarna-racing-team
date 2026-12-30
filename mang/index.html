@@ -93,12 +93,12 @@ input.t::placeholder{color:#cfc8baa8}input.t:focus{outline:3px solid #fff;outlin
 .foot{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:8px}
 .hd{display:flex;align-items:center;gap:14px;margin:0 0 14px}.hd button{width:46px;height:46px;border-radius:50%;background:#ffffff1c;padding:0;display:grid;place-items:center;flex:none}.hd svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .col{display:grid;gap:10px}.col .opt,.col .go{width:100%}
-#tb{list-style:none;margin:0;padding:0;background:#14120fe6;border-radius:12px;font-variant-numeric:tabular-nums;max-height:min(52vh,470px);overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff40 #0000}
-#tb li{display:grid;grid-template-columns:34px 46px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:42px;padding:0 10px 0 6px;border-radius:10px}#tb li+li{border-top:1px solid #ffffff1a}
-#tb li>span:first-child{font-weight:800;color:#cfc8ba;text-align:right}#tb li:nth-child(-n+3)>span:first-child{color:var(--gold)}
-#tb em{font:800 15px/1 Barlow,system-ui,sans-serif;display:grid;place-items:center;height:26px;border-radius:6px;background:var(--a);color:var(--b)}
-#tb b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#tb span:last-child{font-weight:800;font-size:18px}
-#tb li.me{background:#d0ab5c33}
+.tb{list-style:none;margin:0;padding:0;background:#14120fe6;border-radius:12px;font-variant-numeric:tabular-nums;max-height:min(52vh,470px);overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff40 #0000}
+.tb li{display:grid;grid-template-columns:34px 46px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:42px;padding:0 10px 0 6px;border-radius:10px}.tb li+li{border-top:1px solid #ffffff1a}
+.tb li>span:first-child{font-weight:800;color:#cfc8ba;text-align:right}.tb li:nth-child(-n+3)>span:first-child{color:var(--gold)}
+.tb em{font:800 15px/1 Barlow,system-ui,sans-serif;display:grid;place-items:center;height:26px;border-radius:6px;background:var(--a);color:var(--b)}
+.tb b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tb span:last-child{font-weight:800;font-size:18px}
+.tb li.me{background:#d0ab5c33}
 .not{margin-top:12px;font-size:14px;line-height:1.4;color:#cfc8ba}.not:empty{display:none}
 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:15px;line-height:1.35;color:#e4ded2}dt{font-weight:600;color:#fff;white-space:nowrap}dd{margin:0}.touch dl{display:none}
 .kr.off,.skt.off{display:none!important}
@@ -113,10 +113,23 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:1
 .ph .nn{display:flex;gap:10px;align-items:center}.ph .nr{margin:1px 0;gap:3px}.ph .nr button{width:40px;min-height:42px;height:42px}.ph .nr input{width:54px;height:42px;font-size:19px}.ph .nm{margin:1px 0;height:42px}
 .ph .row{gap:8px}.ph .go{min-height:48px;font-size:19px;padding:0 24px}.ph .row .go{flex:1 1 120px}.ph .opt{min-height:48px;padding:0 16px;font-size:15px}
 .ph .rek{margin-top:6px;font-size:13px}.ph .foot{margin-top:0;gap:0 16px}.ph .lnk{font-size:13px;min-height:40px}
-.ph h2{font-size:22px}.ph .hd{margin-bottom:8px;gap:10px}.ph .hd button{width:42px;height:42px;min-height:42px}.ph #tb{max-height:none}.ph #tb li{min-height:36px}.ph #tb span:last-child{font-size:16px}.ph .not{margin-top:8px;font-size:13px}.ph .cred{font-size:13px}.ph .set>#nmS{font-size:12.5px;margin:0}
+.ph h2{font-size:22px}.ph .hd{margin-bottom:8px;gap:10px}.ph .hd button{width:42px;height:42px;min-height:42px}.ph .tb{max-height:none}.ph .tb li{min-height:36px}.ph .tb span:last-child{font-size:16px}.ph .not{margin-top:8px;font-size:13px}.ph .cred{font-size:13px}.ph .set>#nmS{font-size:12.5px;margin:0}
 .low .set{grid-template-columns:58px 134px minmax(0,1fr)}.low .sw{grid-column:2/4}.low label[for=nm]{display:none}.low .set>#nmS{grid-column:1/4}.low .go,.low .opt{min-height:46px}.low .foot .lnk{min-height:36px}.low #panel{padding-top:4px;padding-bottom:2px}
 .low h1{font-size:22px;margin-bottom:4px}.low .rek{margin-top:3px}
 .rek2{display:block;font-size:.85em;color:#fff;font-weight:500;opacity:.85}
+/* ============ SÕIDA KOOS ============ */
+.row.r3 .go{flex:1 1 150px}#bKoos{flex:1 1 150px;background:#fff;color:#14120e;font-weight:800}#bKoos{position:relative}#koN{position:absolute;right:4px;top:-11px;padding:4px 9px;border-radius:12px;background:#1f7a37;color:#fff;font-size:14px;font-weight:600}#koN[hidden]{display:none}
+.koi{font-size:16px;line-height:1.4;margin:0 0 12px}.koS{margin:12px 0 14px;font-weight:600;color:#fff;min-height:1.4em}.koS.bad{color:#ffb199}
+.go:disabled{background:#3a372f;color:#a9a294;cursor:default}
+.tb li.off{opacity:.45}.tb li i{font-style:normal;font-weight:500;font-size:14px;color:#cfc8ba}
+#koh{position:absolute;left:18px;top:86px;display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:6px}#koh[hidden]{display:none}#kohP{font-size:52px;font-weight:800;line-height:1;color:var(--gold)}#kohN{font-size:20px;font-weight:600}#kohR{grid-column:1/-1;font-size:18px;font-weight:600}
+#jrk{list-style:none;position:absolute;left:18px;top:176px;margin:0;padding:0;font-size:16px;font-weight:600}#jrk[hidden]{display:none}#jrk li{display:grid;grid-template-columns:20px 34px auto;gap:6px;align-items:center;height:27px}#jrk li.me{color:var(--gold)}#jrk em{font:800 13px/1 Barlow,system-ui,sans-serif;display:grid;place-items:center;height:20px;border-radius:5px;background:var(--a);color:var(--b);text-shadow:none}#jrk li.off{opacity:.5}
+#nimed{position:absolute;inset:0;overflow:hidden}#nimed span{position:absolute;left:0;top:0;padding:2px 8px;border-radius:9px;background:#0b0a08a6;font-size:14px;font-weight:600;line-height:1.3;white-space:nowrap;will-change:transform}
+#tul{position:fixed;inset:0;display:grid;place-items:center;padding:14px;z-index:2;touch-action:pan-y}#tul[hidden]{display:none}#tul>div{width:min(440px,100%);max-height:100%;overflow:auto;background:#14120ff2;border-radius:18px;padding:20px}#tul h2{margin-bottom:12px}#tul .row{margin-top:16px}#tul *{touch-action:pan-y}
+.ph .row.r3{flex-wrap:nowrap}.ph .row.r3 .go{flex:1 1 96px;padding:0 10px}.ph #bKoos{flex:1 1 118px;padding:0 10px}.ph .row.r3 .opt{padding:0 12px}.ph #koN{padding:3px 8px;font-size:12px;top:-10px}
+.ph section[data-v=koos]:not([hidden]),#tul>div{display:flex;flex-direction:column;max-height:100%}#koL,#tulL{flex:0 1 auto;min-height:72px}section[data-v=koos]>:not(ol),#tul>div>:not(ol){flex:none}
+.ph .koi{font-size:13.5px;margin-bottom:6px}.ph .koS{font-size:14px;margin:6px 0 8px}.ph .tb{max-height:none}.ph .tb li{min-height:36px}.ph .tb span:last-child{font-size:16px}
+.ph #koh{left:calc(16px + var(--sl));top:calc(116px + var(--st));column-gap:4px}.ph #kohP{font-size:32px}.ph #kohN{font-size:15px}.ph #kohR{font-size:14px;line-height:1.2}.ph #jrk{display:none}.ph #nimed span{font-size:12px;padding:1px 6px}.ph #tul>div{padding:12px 16px}.ph #tul .row{margin-top:10px}
 </style>
 </head>
 <body>
@@ -128,6 +141,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:1
   <canvas id="map" width="264" height="264"></canvas>
   <div id="hint" hidden></div>
   <div id="speed"><span id="kmh">0</span><small>km/h</small><i><b id="rpm"></b></i><small id="gear"></small></div>
+  <div id="koh" hidden><b id="kohP"></b><span id="kohN"></span><small id="kohR"></small></div><ol id="jrk" hidden></ol><div id="nimed"></div>
   <div id="msg" role="status"></div><div id="sv" hidden><svg viewBox="0 0 24 24"><path d="M11 2 1 12l10 10v-6h12V8H11z"/></svg><b id="svk"></b></div>
 </div>
 <div id="tools" hidden><button id="bCam">Vaade</button><button id="bSnd">Heli: sees</button><button id="bFull" hidden aria-label="Täisekraan"><svg viewBox="0 0 24 24" width="18" height="18" style="display:block;fill:none;stroke:currentColor;stroke-width:2.4"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="bMenu">Paus</button></div>
@@ -136,6 +150,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:1
   <button data-k="brake">Pidur</button>
   <button data-k="gas">Gaas</button>
 </div>
+<div id="tul" hidden><div><h2 id="tulH">Tulemused</h2><ol class="tb" id="tulL"></ol><div class="row"><button class="go" id="tulU">Uus sõit</button><button class="opt" id="tulM">Peamenüü</button></div></div></div>
 <div id="tune" hidden><h2>Füüsika häälestus</h2><small id="fps"></small><div id="tuneRows"></div><div class="b"><button id="tnC">Kopeeri</button><button id="tnR">Algväärtused</button><button id="tnX">Sulge</button></div><textarea id="tnT" hidden readonly aria-label="Väärtused"></textarea></div>
 <div id="menu"><div id="panel">
 <section data-v="algus">
@@ -148,19 +163,27 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:1
     <label for="nr">Number</label><div class="nr"><button id="nrA" aria-label="Number väiksemaks">−</button><input class="t" id="nr" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="Number"><button id="nrB" aria-label="Number suuremaks">+</button></div>
     <label for="nm">Nimi</label><input class="t nm" id="nm" maxlength="16" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Sinu nimi" aria-label="Nimi edetabeli jaoks"><span id="nmS" role="status"></span>
   </div>
-  <div class="row"><button class="go" id="bGo">Sõida</button><button class="opt" data-go="tabel">Edetabel</button></div>
+  <div class="row r3"><button class="go" id="bGo">Sõida</button><button class="opt" id="bKoos">Sõida koos<span id="koN" hidden></span></button><button class="opt" data-go="tabel">Edetabel</button></div>
   <div class="rek" id="rek"></div>
   <div class="foot"><button class="lnk" data-go="juht">Juhtimine</button><button class="lnk" data-go="sead">Seaded</button><button class="lnk" data-go="autor">Autorid</button><a class="lnk" href="/">Aarna Racing Team</a></div>
 </section>
+<section data-v="koos" hidden>
+  <div class="hd"><button class="bk" aria-label="Lahku lobist"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Sõida koos</h2></div>
+  <p class="koi" id="koI"></p>
+  <ol class="tb" id="koL"></ol>
+  <p class="koS" id="koS" role="status"></p>
+  <div class="row"><button class="go" id="koGo" disabled>Start</button><button class="opt" id="koLink">Kutsu sõber</button></div>
+</section>
 <section data-v="paus" hidden>
   <div class="hd"><h2>Paus</h2></div>
+  <p class="koi" id="pausK" hidden>Teised sõidavad edasi.</p>
   <div class="col"><button class="go" id="bRes">Jätka</button><button class="opt" id="bRest">Alusta uuesti</button><button class="opt" id="bHome">Peamenüü</button></div>
   <div class="foot"><button class="lnk" data-go="tabel">Edetabel</button><button class="lnk" data-go="juht">Juhtimine</button><button class="lnk" data-go="sead">Seaded</button></div>
 </section>
 <section data-v="tabel" hidden>
   <div class="hd"><button class="bk" aria-label="Tagasi"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Edetabel</h2></div>
   <div class="veh" role="tablist" aria-label="Sõiduk"><button role="tab" id="t0">Krossikas</button><button role="tab" id="t1">Külgvanker</button></div>
-  <ol id="tb"></ol><p class="not" id="tbS" role="status"></p>
+  <ol class="tb" id="tb"></ol><p class="not" id="tbS" role="status"></p>
 </section>
 <section data-v="juht" hidden>
   <div class="hd"><button class="bk" aria-label="Tagasi"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Juhtimine</h2></div>
@@ -183,7 +206,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:1
 <script>
 window.__as=(async()=>{const l=document.getElementById('load'),bad=m=>{l.textContent=m;return new Promise(()=>{})};
 if(!(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('importmap')&&window.DecompressionStream))return bad('Mäng vajab uuemat brauserit. Uuenda telefoni või brauseri tarkvara ja proovi uuesti.');
-try{const r=await fetch('andmed.js?v=d8be2e33f8');if(!r.ok)throw 0;const n=15416320,d=r.body.getReader(),p=[];let k=0;for(;;){const q=await d.read();if(q.done)break;p.push(q.value);k+=q.value.length;__ld('Laen rada… '+Math.min(99,Math.round(k/n*100))+' %',.02+.56*Math.min(1,k/n))}
+try{const r=await fetch('andmed.js?v=115de28df2');if(!r.ok)throw 0;const n=15693680,d=r.body.getReader(),p=[];let k=0;for(;;){const q=await d.read();if(q.done)break;p.push(q.value);k+=q.value.length;__ld('Laen rada… '+Math.min(99,Math.round(k/n*100))+' %',.02+.56*Math.min(1,k/n))}
 const u=URL.createObjectURL(new Blob(p,{type:'text/javascript'}));await new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.append(s)});URL.revokeObjectURL(u);__ld('Panen raja kokku…',.60)}
 catch(e){l.innerHTML='<div>Raja laadimine katkes.<br><button class="go" style="margin-top:14px" onclick="location.reload()">Proovi uuesti</button></div>';return new Promise(()=>{})}})();
 </script>
@@ -625,9 +648,9 @@ const KC={ // m põhivärv, d tume triip, l peen joon, h hele joon, w särk, w2 
   must:{n:'Must',m:'#17181b',d:'#d0ab5c',l:'#f1f1ee',h:'#8d7440',w:'#2b2d31',w2:'#222428',p:'#26282c',p2:'#3a3d42',num:'#f1f1ee',hb:'#1c1d21',hk:'#d0ab5c',hg:'#4a4d53',g:0x141518}};
 const LIV={b:'valge',k:'pruun',n:['8','76']},okNr=v=>/^[1-9]\d{0,2}$/.test(v);
 {const q=store.get('jarve-liv')||{};if(Object.hasOwn(BC,q.b))LIV.b=q.b;if(Object.hasOwn(KC,q.k))LIV.k=q.k;if(Array.isArray(q.n))q.n.forEach((v,i)=>{if(i<2&&okNr(String(v)))LIV.n[i]=String(v)})}
-const cB=()=>BC[LIV.b],cK=()=>KC[LIV.k],LC={};
+const cB=()=>BC[LIV.b],cK=()=>KC[LIV.k],LC={},LP={};
 // ümbervärvitav lõuend. own = joonis ei tohi maailma juhuarve nihutada
-const lcan=(k,w,h,f,own)=>{const s0=seed,t=canvas(w,h,f);if(own)seed=s0;LC[k]=()=>{const q=seed,c=document.createElement('canvas'),o=t.image,g=o.getContext('2d');c.width=w;c.height=h;seed=s0;f(c.getContext('2d'),w,h);seed=q;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,o.width,o.height);g.imageSmoothingQuality='high';g.drawImage(c,0,0,o.width,o.height);t.needsUpdate=true};return t};
+const lcan=(k,w,h,f,own)=>{const s0=seed,t=canvas(w,h,f);if(own)seed=s0;LP[k]=(g)=>{const q=seed;seed=s0;f(g,w,h);seed=q;return[w,h]};LP[k].w=w;LP[k].h=h;LC[k]=()=>{const q=seed,c=document.createElement('canvas'),o=t.image,g=o.getContext('2d');c.width=w;c.height=h;seed=s0;f(c.getContext('2d'),w,h);seed=q;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,o.width,o.height);g.imageSmoothingQuality='high';g.drawImage(c,0,0,o.width,o.height);t.needsUpdate=true};return t};
 // number mahub alati oma kohta: mx = suurim laius
 const nrX=(g,s,mx,k=1)=>Math.min(k,mx/Math.max(1,g.measureText(s).width));
 const polyF=(g,X,Y)=>(c,...p)=>{g.fillStyle=c;g.beginPath();p.forEach((q,i)=>i?g.lineTo(X(q[0]),Y(q[1])):g.moveTo(X(q[0]),Y(q[1])));g.closePath();g.fill()};
@@ -723,7 +746,7 @@ const b64=(q,T)=>new T(Uint8Array.from(atob(q),c=>c.charCodeAt(0)).buffer);
 const FAX=V3(0,.3565,.7385),RAX=V3(0,.3315,-.7385),STP=V3(0,1.0,.339),SWP=V3(0,.438,-.176),FDIR=V3(0,-1,.51).normalize(),SAX=FDIR.clone().negate();
 const GEO=MODEL.parts.map(p=>{const g=new T3.BufferGeometry(),q=b64(p.p,Int16Array),f=new Float32Array(q.length),o={wf:FAX,wr:RAX}[p.g];for(let i=0;i<q.length;i+=3){f[i]=q[i]/8192;f[i+1]=q[i+1]/8192-(o?o.y:0);f[i+2]=q[i+2]/8192-(o?o.z:0)}g.setAttribute('position',new T3.BufferAttribute(f,3));g.setAttribute('normal',new T3.BufferAttribute(b64(p.n,Int8Array),3,true));g.setAttribute('color',new T3.BufferAttribute(b64(p.c,Uint8Array),4,true));if(p.u){const u=b64(p.u,Int16Array),k=MM[p.m][4]||[1,0,0,1,0,0],w=new Float32Array(u.length);for(let i=0;i<u.length;i+=2){w[i]=u[i]/8192*k[0]+k[2];let y=u[i+1]/8192;if(p.m==='plastw'||p.m==='swing'){const L=y>.9?1:0,[a,b]=p.m==='swing'?[.25,.3]:[.28,.42];w[i+1]=(clamp((y-L*.8-a)/b,.004,.996)+L)/2}else w[i+1]=y*k[3]+k[5]}g.setAttribute('uv',new T3.BufferAttribute(w,2))}if(p.bi){g.setAttribute('skinIndex',new T3.BufferAttribute(b64(p.bi,Uint8Array),4));{const w8=b64(p.bw,Uint8Array),wf=new Float32Array(w8.length);for(let i=0;i<w8.length;i+=4){const s=w8[i]+w8[i+1]+w8[i+2]+w8[i+3]||1;for(let j=0;j<4;j++)wf[i+j]=w8[i+j]/s}g.setAttribute('skinWeight',new T3.BufferAttribute(wf,4))}}if(!touch&&p.l)g.userData.l=()=>new T3.BufferAttribute(b64(p.l,p.w?Uint32Array:Uint16Array),1);const ix=b64(touch&&p.l||p.f,p.w?Uint32Array:Uint16Array);if(touch&&p.l){ // telefonis kergem mudel: ainult vajalikud tipud
     const n=g.attributes.position.count,mp=new Int32Array(n).fill(-1),us=[];for(let i=0;i<ix.length;i++){const k=ix[i];if(mp[k]<0){mp[k]=us.length;us.push(k)}ix[i]=mp[k]}
-    for(const k in g.attributes){const a=g.attributes[k],z=a.itemSize,o=new a.array.constructor(us.length*z);us.forEach((q,i)=>{for(let j=0;j<z;j++)o[i*z+j]=a.array[q*z+j]});g.setAttribute(k,new T3.BufferAttribute(o,z,a.normalized))}}
+    for(const k in g.attributes){const a=g.attributes[k],z=a.itemSize,o=new a.array.constructor(us.length*z);us.forEach((q,i)=>{for(let j=0;j<z;j++)o[i*z+j]=a.array[q*z+j]});g.setAttribute(k,new T3.BufferAttribute(o,z,a.normalized))}g.userData.mp=mp}
   g.setIndex(new T3.BufferAttribute(ix,1));return g});
 const SHU=V3(0,.775,-.167),SHL=V3(0,.345,-.289);
 const JT={};for(const k in MODEL.J)JT[k]=V3(...MODEL.J[k]);
@@ -815,7 +838,7 @@ function makeBike(ghost,side){
   const root=new T3.Group(),G={};const add=(k,p)=>(G[k]=new T3.Group(),p.add(G[k]),G[k]);add('c',root);add('w',root);add('sp',root);add('wr',root);add('s',root);add('f',G.s);add('wf',G.f);G.wf.position.copy(FAX);G.wr.position.copy(side?SRX:RAX);const rider=add('r',root);
   const bones=MODEL.bones.map(()=>{const b=new T3.Bone();b.matrixAutoUpdate=false;rider.add(b);return b}),fpHide=[];let fpOn=false;const INVIS=new T3.MeshBasicMaterial({colorWrite:false,depthWrite:false}); // kiivrivaates pead ei joonistata, aga vari jääb alles
 
-  const cache={};const mat=(k,pp)=>{const ck=pp?k+'#':k;if(cache[ck])return cache[ck];const[c,r,m,map0]=MM[k],map=side&&k==='jersey'?JER76:side&&k==='hplast'?MOTO.plastS:map0;const M=ghost?new T3.MeshStandardMaterial({color:0xe6e8ea,roughness:.6,transparent:true,opacity:.16,depthWrite:false}):new(/^(helm|peak|lens|jersey|pants)$|plast|fend|hfact/.test(k)?T3.MeshPhysicalMaterial:T3.MeshStandardMaterial)({color:c,roughness:r,metalness:m,map:map||null,vertexColors:true});
+  const cache={};const mat=(k,pp)=>{const ck=pp?k+'#':k;if(cache[ck])return cache[ck];const[c,r,m,map0]=MM[k],map=side&&k==='jersey'?JER76:side&&k==='hplast'?MOTO.plastS:map0;const M=ghost===2?Object.assign(new T3.MeshBasicMaterial(),{kk:k}):ghost?new T3.MeshStandardMaterial({color:0xe6e8ea,roughness:.6,transparent:true,opacity:.16,depthWrite:false}):new(/^(helm|peak|lens|jersey|pants)$|plast|fend|hfact/.test(k)?T3.MeshPhysicalMaterial:T3.MeshStandardMaterial)({color:c,roughness:r,metalness:m,map:map||null,vertexColors:true});
     if(!ghost){if(k==='helm'||k==='peak')M.clearcoat=.55,M.clearcoatRoughness=.16;if(/jersey|pants/.test(k)){M.sheen=.10;M.sheenRoughness=.8;M.sheenColor=new T3.Color(0xffffff)}if(/plast$|fend|hfact/.test(k))M.clearcoat=.35,M.clearcoatRoughness=.3;if(k==='lens'){M.iridescence=1;M.iridescenceIOR=1.8}
       const mud=/rubber|boot|sole|w$|frame|engine|pipe|sil|alu|steel|swing|plast|fend|buck|pants|rim|chain|magnes|disc|fork/.test(k)?1:.25;M.onBeforeCompile=s=>{s.uniforms.uFP=pp?{value:0}:U.fp;if(BMP[k])s.uniforms.bT={value:BMP[k][0]};const cl=k==='jersey';if(cl){s.uniforms.uT=U.time;s.uniforms.uW=U.wind}s.vertexShader=`varying vec3 lp;${cl?FLT:''}\n`+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nlp=position;'+(cl?'vLo=color.r;transformed+=objectNormal*vLo*uW*(.008+.010*flt(position));':''));s.fragmentShader=`varying vec3 lp;${cl?FLT:''}uniform float uFP;uniform sampler2D bT;float mudk=0.;${NOISE}\n`+s.fragmentShader.replace('#include <color_fragment>',`${k==='jersey'?'if(uFP>.5&&abs(lp.x)<.235)discard;':''}diffuseColor.rgb*=${k==='jersey'?'vec3(1.)':'vColor.rgb'}*mix(.74,1.,vColor.a);${SURF(k)[0]}{float n=fb(lp.zy*9.+lp.x*5.)*.6+fb(lp.zy*37.+lp.xx*21.)*.4;${/^h(plast|fact|poly|alloy|dec)$/.test(k)?`mudk=smoothstep(.56,.80,n+clamp((.55-lp.y)*.25,-.2,.10)+(1.-vColor.a)*.10-.05)*${k==='hpoly'?'.50':/halloy|hdec/.test(k)?'.30':'.26'}`:`mudk=smoothstep(.50,.72,n+(.62-lp.y)*.34*${mud.toFixed(2)}+(1.-vColor.a)*.12-.10)*${(mud*(/plast|fend/.test(k)?.38:/rubber/.test(k)?.44:/chrome|pipe|sil|disc|fork|swing/.test(k)?.45:.60)).toFixed(2)}`};diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.215,.138,.083)*(.55+.9*n),mudk);}`).replace('#include <aomap_fragment>','reflectedLight.indirectDiffuse*=vColor.a;reflectedLight.indirectSpecular*=vColor.a*vColor.a;').replace('#include <roughnessmap_fragment>',`float roughnessFactor=mix(clamp(roughness+(fb(lp.zy*vec2(70.,9.)+lp.xx*31.)-.45)*.16+(${SURF(k)[1]}),.05,1.),.97,mudk);`).replace('#include <metalnessmap_fragment>','float metalnessFactor=metalness*(1.-mudk);').replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
         {${/jersey|pants|glove/.test(k)?`float a1=vn(vec2(lp.x*5.+lp.z*6.,lp.y*15.)+vn(lp.xy*4.+lp.z*5.)*1.6),a2=vn(vec2(lp.x*11.-lp.z*9.,lp.y*21.+lp.z*8.)+7.);float hh=(1.-sqrt((a1*2.-1.)*(a1*2.-1.)+.05))*.0024+smoothstep(0.,1.,a2)*.0012;${k==='jersey'?'hh+=vLo*uW*.010*flt(lp);':''}${BMP[k]?`hh+=(texture2D(bT,vMapUv).r-.5)*${BMP[k][1]};`:''}float wv=(sin(lp.x*2600.+lp.z*2600.)*sin(lp.y*2600.))*.00006*smoothstep(1.6,.7,vViewPosition.z);hh+=wv;`
@@ -823,7 +846,7 @@ function makeBike(ghost,side){
         vec3 dX=dFdx(-vViewPosition),dY=dFdy(-vViewPosition),r1=cross(dY,normal),r2=cross(normal,dX);float dt=dot(dX,r1);vec3 gr=sign(dt)*(dFdx(hh)*r1+dFdy(hh)*r2);normal=normalize(abs(dt)*normal-gr*smoothstep(26.,9.,vViewPosition.z));}`)};M.customProgramCacheKey=()=>'mud'+mud+k}
     if(!ghost&&/halloy|hdec/.test(k))M.color.setRGB(1.45,1.45,1.45);if(!ghost&&k==='glove')GLV.push(M);return cache[ck]=M};
   const sk=new T3.Skeleton(bones,bones.map(()=>new T3.Matrix4()));
-  MODEL.parts.forEach((p,i)=>{let o;if(ghost&&!/^(hplast|hfact|hpoly|plast|ffend|rfend|plastw|numb|seat|rubber|fork|chrome|bar|swing|pants|jersey|boot|helm|peak|glove)$/.test(p.m))return;if(p.g==='r'){o=new T3.SkinnedMesh(GEO[i],mat(p.m));o.bind(sk,new T3.Matrix4());o.frustumCulled=false;if(/helm|peak|lens|strap|gogf/.test(p.m)||p.m==='black')fpHide.push(o)}else o=new T3.Mesh(GEO[i],mat(p.m));o.castShadow=!ghost&&!/^(chain|kill|cap|buckb?|disc|rad|lens|strap|glovek|bootw|hose)$/.test(p.m);o.receiveShadow=!ghost;G[p.g].add(o)});
+  MODEL.parts.forEach((p,i)=>{let o;if(ghost===true&&!/^(hplast|hfact|hpoly|plast|ffend|rfend|plastw|numb|seat|rubber|fork|chrome|bar|swing|pants|jersey|boot|helm|peak|glove)$/.test(p.m))return;if(p.g==='r'){o=new T3.SkinnedMesh(GEO[i],mat(p.m));o.bind(sk,new T3.Matrix4());o.frustumCulled=false;if(/helm|peak|lens|strap|gogf/.test(p.m)||p.m==='black')fpHide.push(o)}else o=new T3.Mesh(GEO[i],mat(p.m));o.castShadow=!ghost&&!/^(chain|kill|cap|buckb?|disc|rad|lens|strap|glovek|bootw|hose)$/.test(p.m);o.receiveShadow=!ghost;G[p.g].add(o)});
   const SK=side?{}:null;if(side){for(const m of G.w.children){m.scale.z=SRZ;m.position.z=SWP.z*(1-SRZ)}G.wr.scale.x=1.55;G.wf.scale.x=1.15;const dc=new T3.Group();
     for(const k in SKG){const[g,m]=k.split(':');if(!m)continue;const o=new T3.Mesh(SKG[k],mat(m));o.castShadow=!ghost;o.receiveShadow=!ghost;(g==='s'?G.s:g==='f'?G.f:g==='d'?dc:root).add(o)}
     const sw=SK.sw=new T3.Group();sw.position.copy(SKW);root.add(sw);const wh=SK.wh=new T3.Group();wh.scale.set(1.45,.85,.85);sw.add(wh);for(const m of G.wf.children){const o=new T3.Mesh(m.geometry,m.material);o.castShadow=m.castShadow;o.receiveShadow=m.receiveShadow;wh.add(o)}SK.dc=dc;sw.add(dc);
@@ -848,7 +871,7 @@ function makeBike(ghost,side){
     root.userData.hd=hd}
   const REST={hx:0,hy:0,hz:0,tp:0,ty:0,tl:0,hp:0,hyaw:0,hl:0,st:0,oL:0,oR:0,L:0};solve(REST,true);
   /* KORVIMEES: sama keha teise luustikuga, asendid all (SP). */
-  let pas=null;if(side){const g2=add('p',root),b2=MODEL.bones.map(()=>{const b=new T3.Bone();b.matrixAutoUpdate=false;g2.add(b);return b}),s2=new T3.Skeleton(b2,sk.boneInverses.map(m=>m.clone()));MODEL.parts.forEach((p,i)=>{if(p.g!=='r'||ghost&&!/^(pants|jersey|boot|helm|peak|glove)$/.test(p.m))return;const o=new T3.SkinnedMesh(GEO[i],mat(p.m,p.m==='jersey'));o.bind(s2,new T3.Matrix4());o.frustumCulled=false;o.castShadow=!ghost&&/^(pants|jersey|boot|helm|peak|glove)$/.test(p.m);o.receiveShadow=!ghost;g2.add(o)});pas={g:g2,b:b2}}
+  let pas=null;if(side){const g2=add('p',root),b2=MODEL.bones.map(()=>{const b=new T3.Bone();b.matrixAutoUpdate=false;g2.add(b);return b}),s2=new T3.Skeleton(b2,sk.boneInverses.map(m=>m.clone()));MODEL.parts.forEach((p,i)=>{if(p.g!=='r'||ghost===true&&!/^(pants|jersey|boot|helm|peak|glove)$/.test(p.m))return;const o=new T3.SkinnedMesh(GEO[i],mat(p.m,p.m==='jersey'));o.bind(s2,new T3.Matrix4());o.frustumCulled=false;o.castShadow=!ghost&&/^(pants|jersey|boot|helm|peak|glove)$/.test(p.m);o.receiveShadow=!ghost;g2.add(o)});pas={g:g2,b:b2}}
   const HD={n:0,v:new T3.Vector3()},sub=new T3.Vector3(),sgd=(a,b,c,d)=>{const u=b.clone().sub(a),v=d.clone().sub(c),w=a.clone().sub(c),A=u.dot(u)+1e-9,B=u.dot(v),C=v.dot(v)+1e-9,E_=u.dot(w),F=v.dot(w);let p=clamp((B*F-C*E_)/(A*C-B*B+1e-9),0,1);const q=clamp((B*p+F)/C,0,1);p=clamp((B*q-E_)/A,0,1);return w.addScaledVector(u,p).addScaledVector(v,-q).length()},bp=n=>V3(0,0,0).setFromMatrixPosition(bones[BI[n]].matrix);
   function solveP(s){const hip=s.hip.clone(),hands=[['L',s.gL,s.yL,s.nL],['R',s.gR,s.yR,s.nR]],feet={L:s.fL,R:s.fR};let ch,nk,hq=new T3.Quaternion();Q.setFromEuler(E.set(s.tp,s.ty,s.tl,'YXZ'));E.order='XYZ';hq.setFromEuler(E.set(s.tp*.45,s.py,s.tl*s.pk,'YXZ'));E.order='XYZ';const wr={},dp=bp('pel'),dc=bp('uaL').add(bp('uaR')).multiplyScalar(.5),dh=bp('hed'),dn=dh.clone().sub(dc).normalize();dh.addScaledVector(dn,.11);dp.lerp(dc,.05);
     // keha tuleb nii palju järele, et käed ja jalad ulatuksid
@@ -907,7 +930,7 @@ function makeBike(ghost,side){
        3 = kiire kurv: sõiduasend jalgadel, jalg jääb peale; 0 = püsti hüppe nõlval, õhus ja kohe pärast maandumist (või kui keha on nooltega ette viidud). */
     const La=Math.abs(L),v_=b.vf||0;if(!ghost&&dt>0&&b.x!==undefined&&!b.grd){const fx=Math.sin(b.a),fz=Math.cos(b.a),d=clamp(v_*.42,2.2,6.5),h=q=>ground(b.x+fx*q,b.z+fz*q,b.y+.5),sl=(h(d+1.3)-h(d))/1.3;D.fs+=((b.fc||0)-D.fs)*k(1.2);
       if(v_>5&&(sl-D.fs>.17||(b.fc||0)-D.fs>.13))D.up=Math.max(D.up,.55);if(air&&(b.airT||0)>.10)D.up=.42}D.up-=dt;
-    const cr=La>(D.md>1?.22:.32),fast=v_>(D.md===3?10.4:11.4);{const go=!ghost&&!side&&!air&&v_<(D.fd>.5?1.5:.7)&&!(b.wt>0);if(go&&D.fd<.02)D.sd=b.lean>.06?-1:1;D.fd=clamp(D.fd+dt*(go?2.6:-5.5),0,1)}const fd=D.fd*D.fd*(3-2*D.fd);
+    const cr=La>(D.md>1?.22:.32),fast=v_>(D.md===3?10.4:11.4);{const go=ghost!==true&&!side&&!air&&v_<(D.fd>.5?1.5:.7)&&!(b.wt>0);if(go&&D.fd<.02)D.sd=b.lean>.06?-1:1;D.fd=clamp(D.fd+dt*(go?2.6:-5.5),0,1)}const fd=D.fd*D.fd*(3-2*D.fd);
     const nm=air||D.up>0&&!cr?0:side?1:cr?(fast||D.up>0&&v_>9?3:2):(b.by||0)>.35?0:1;D.mt-=dt;if(nm!==D.md&&(D.mt<=0||nm===0&&air)){D.md=nm;D.mt=.36}D.seat=D.md===2?1:0;const sb_=(b.sit||0)>0&&!air,sit=sb_||D.md===1,seat=D.seat||(sit?1:0),fc_=D.md===3;
     if(!ghost)U.wind.value+=(clamp((b.vf||0)/17,0,1.15)-U.wind.value)*(dt>0?k(3):0);
     const X=b.bx||0,Yb=b.by||0,pt=b.pitch||0;
@@ -1068,6 +1091,8 @@ const respawn=d=>B.st?placeStart(Math.max(nearSt(B.x,B.z)[0]-d,GATE.i-4)):place(
    Puu kukub sõitja poole, seega ei saa ta kukkuda, kuni ratas on ees: enne peab tagasi laskma. Telefonis hoiab sidurit mäng ise. */
 const GT={k:0,v:0,t:0,blk:0,rb:0,hit:0,lock:0,fs:false,rel:null,done:false,hint:false},GRUB=.64;
 const GTreset=()=>Object.assign(GT,{k:0,v:0,t:0,blk:0,rb:0,hit:0,lock:0,fs:false,rel:null,done:false,hint:false});
+/* Sõida koos: täidab koos.js */
+const MP={on:false,auto:false};
 let hintT=0,hintU=0;function hint(t,d){const h=$('hint');h.textContent=t;h.hidden=false;hintT=d}
 function gateHit(fx,fz){if(GT.k>=.85)return;const[u,q]=gateL(B.x,B.z),gv=q+VGF;if(gv<-.02||gv>.6||Math.abs(u)>GATE.n/2)return;B.x-=fx*(gv+.02);B.z-=fz*(gv+.02);const vi=B.vf;B.vf=0;
   if(vi>.25){GT.lock=.95;GT.rb=.25+.40*vi;GT.hit=Math.min(3,vi);B.pv-=vi*.30;thump=Math.min(1,vi/3.5);if(vi>.8)shake=Math.max(shake,Math.min(.8,vi/4))}
@@ -1245,7 +1270,7 @@ function step(dt,auto){const SC=VEH===1;
 }
 function finish(){
   if(lapOn&&tuned()){laps++;say(fmt(lapT),'Häälestatud füüsika, rekordiks ei lähe',3);lapT=0;rec=[];return}
-  if(lapOn){const t=lapT;laps++;if(!best||t<best){const d=best?(best-t):0;best=t;bestG=rec;store.set(key(),{t,g:rec});LB.lap(VEH);say(fmt(t),d?'Uus rekord, '+d.toFixed(2)+' s kiirem':'Esimene ring käes',3)}else say(fmt(t),'+'+(t-best).toFixed(2)+' s parimast',3);bestT()}lapOn=true;lapT=0;rec=[]}
+  if(lapOn){const t=lapT;laps++;if(!best||t<best){const d=best?(best-t):0;best=t;bestG=rec;store.set(key(),{t,g:rec});LB.lap(VEH);say(fmt(t),d?'Uus rekord, '+d.toFixed(2)+' s kiirem':'Esimene ring käes',3)}else say(fmt(t),'+'+(t-best).toFixed(2)+' s parimast',3);bestT()}const t_=lapOn?lapT:0;lapOn=true;lapT=0;rec=[];if(MP.on)MP.ring(t_)}
 /* ============ MAAPINNA SÜVENEMINE ============ rööbas süveneb iga ringiga (kuni 14 cm), muld tõuseb servadesse; roopas on rohkem pidamist */
 const H0=H; // jäme maapind ei muutu; kõik jäljed lähevad peenkaardile FD
 const fdAt=(x,z)=>{const u=(x-G0)/FS-.5,v=(z-G0)/FS-.5,i=Math.floor(u),j=Math.floor(v);if(i<0||j<0||i>=FN-1||j>=FN-1)return 0;const f=u-i,g=v-j,k=j*FN+i;return lerp(lerp(FD[k],FD[k+1],f),lerp(FD[k+FN],FD[k+FN+1],f),g)};
@@ -1327,10 +1352,10 @@ function draw_(dt){
     const wx_=B.x-s*.80,wz_=B.z-c*.80,wy=ground(wx_,wz_,B.y+.4)+.05;
     for(;roostAcc>=1;roostAcc--){const e=Math.random(),u=3.2+e*(4.5+B.wsp*.55),up=1.8+Math.random()*(3.0+pw*1.3),q=(Math.random()-.5)*(1.1+pw*.5)+B.yaw*7;roost(wx_+(Math.random()-.5)*.13,wy,wz_+(Math.random()-.5)*.13,s*(B.vf*.55-u)+c*q,up,c*(B.vf*.55-u)-s*q,.014+Math.random()*Math.random()*.062);if(Math.random()<.055)clod(wx_,wy,wz_,s*(B.vf*.5-u)+c*q,up*1.05,c*(B.vf*.5-u)-s*q,.007+Math.random()*Math.random()*.028)}}
   particles(dt);
-  const g=ghost.root;g.visible=false;if(mode==='ride'&&lapOn&&bestG){const u=lapT*10,i=Math.floor(u),a=bestG[i],b=bestG[i+1];if(a&&b){const f=u-i;g.position.set(lerp(a[0],b[0],f),lerp(a[1],b[1],f),lerp(a[2],b[2],f));g.rotation.set(-lerp(a[4],b[4],f),a[3]+wrap(b[3]-a[3])*f,lerp(a[5],b[5],f));g.visible=Math.hypot(g.position.x-B.x,g.position.z-B.z)>(camMode?4:2);if(g.visible){gS.lean=g.rotation.z;gS.pitch=a[4];gS.spin+=dt*30;ghost.pose(gS,dt)}}}
+  const g=ghost.root;g.visible=false;if(MP.on)MP.draw(dt);else if(mode==='ride'&&lapOn&&bestG){const u=lapT*10,i=Math.floor(u),a=bestG[i],b=bestG[i+1];if(a&&b){const f=u-i;g.position.set(lerp(a[0],b[0],f),lerp(a[1],b[1],f),lerp(a[2],b[2],f));g.rotation.set(-lerp(a[4],b[4],f),a[3]+wrap(b[3]-a[3])*f,lerp(a[5],b[5],f));g.visible=Math.hypot(g.position.x-B.x,g.position.z-B.z)>(camMode?4:2);if(g.visible){gS.lean=g.rotation.z;gS.pitch=a[4];gS.spin+=dt*30;ghost.pose(gS,dt)}}}
   r.updateMatrixWorld(true);camera(dt);U.time.value+=dt;U.cpos.value.copy(cam.position);
   const S=2*SHR/SMS*8;sun.target.position.set(Math.round((B.x+Math.sin(ca)*11)/S)*S,Math.round(B.y),Math.round((B.z+Math.cos(ca)*11)/S)*S);sun.position.copy(sun.target.position).addScaledVector(SUN,95);
-  if(mode!=='menu'){$('now').textContent=fmt(lapT);$('kmh').textContent=Math.round(B.vf*3.6);mc.clearRect(0,0,264,264);mc.drawImage(mapBg,0,0);const dot=(x,z,c,q)=>{mc.beginPath();mc.arc(MX(x),MZ(z),q,0,7);mc.fillStyle='#000';mc.fill();mc.beginPath();mc.arc(MX(x),MZ(z),q-3,0,7);mc.fillStyle=c;mc.fill()};if(g.visible)dot(g.position.x,g.position.z,'#bbb',9);dot(B.x,B.z,'#d0ab5c',12)}
+  if(mode!=='menu'){$('now').textContent=fmt(lapT);$('kmh').textContent=Math.round(B.vf*3.6);mc.clearRect(0,0,264,264);mc.drawImage(mapBg,0,0);const dot=(x,z,c,q)=>{mc.beginPath();mc.arc(MX(x),MZ(z),q,0,7);mc.fillStyle='#000';mc.fill();mc.beginPath();mc.arc(MX(x),MZ(z),q-3,0,7);mc.fillStyle=c;mc.fill()};if(g.visible)dot(g.position.x,g.position.z,'#bbb',9);if(MP.on)MP.dots(dot);dot(B.x,B.z,'#d0ab5c',12)}
   if(!draw_.s){draw_.s=1;staticShadows()}
   sc.environmentIntensity=mode==='menu'?VEH?.85:.55:.44; // menüüs natuke rohkem taevavalgust: külgvankrit näeb varjupoolelt
   post?post.render(mode==='ride'?clamp(B.vf/20,0,1)**1.5:0):R.render(sc,cam)}
@@ -1343,7 +1368,7 @@ function smoothOff(){for(const k of IK)B[k]=IS[k];B.a=IS.a}
 let skX=0,skZ=0,skT=0;
 function stuck(h){if(cnt>0||B.st||crashT||Math.hypot(B.x-skX,B.z-skZ)>1.5){skX=B.x;skZ=B.z;skT=0;return}if(B.sv||B.gas<.3||(B.cd||0)>.3)return;skT+=h;if(skT>2.5){skT=0;respawn(0);camSnap=true;say('Tagasi rajale!','',.8)}}
 function tick(dt){pollPad();if(mode==='pause')return;if(mode==='menu'){IP.ok=0;const t=MC.t;B.steer=.07*Math.sin(t*.47)+.05*Math.sin(t*.31+1);B.by=.04*Math.sin(t*1.15);return}if(B.sv)dt*=.34;acc_+=dt;const h=1/240;
-  while(acc_>=h){acc_-=h;for(const k of IK)IP[k]=B[k];IP.a=B.a;IP.ok=1;step(h,false);
+  if(MP.on)MP.tick(dt);while(acc_>=h){acc_-=h;for(const k of IK)IP[k]=B[k];IP.a=B.a;IP.ok=1;step(h,MP.auto);
     if(mode==='ride'){if(cnt>0){const a=Math.ceil(cnt);cnt-=h;if(cnt<=0)say('Läks!',null,.8);else if(rev&&a<=3&&$('msg').textContent!==String(a))say(String(a),null,1)}stuck(h);if(!lapOn&&cnt<=0)lapT+=h;if(lapOn){lapT+=h;if(rec.length<=lapT*10&&rec.length<3000)rec.push([B.x,B.y+.62*(1-Math.cos(B.wh*1.08)),B.z,B.a-B.yaw-B.wy,B.pitch,B.lean+B.wh*1.08].map(v=>Math.round(v*100)/100))}}}
   ia=clamp(acc_/h,0,1);
   if(msgT>0){msgT-=dt;if(msgT<=0)$('msg').textContent=''}}
@@ -1379,7 +1404,7 @@ function frame(t){requestAnimationFrame(frame);if(window.__hold)return;const rd=
   let dt=Math.min(.05,rd);if(rd<.1){fav=lerp(fav,rd,.06);fdr+=rd-fav;const f=clamp(fdr*.12,-.002,.002);fdr-=f;dt=Math.min(.05,fav+f);fdr=clamp(fdr,-.05,.05)}else fdr=0;
   fpsN++;if(t-fpsT>500){const e=$('fps');if(e&&!$('tune').hidden)e.textContent=Math.round(fpsN*1000/(t-fpsT))+' kaadrit/s · '+R.domElement.width+'×'+R.domElement.height+(GPU.ms>0?' · '+GPU.ms.toFixed(1)+' ms':'');fpsN=0;fpsT=t}
   if(paint>0){paint--;bootT=t;slow=Math.min(slow,.0167);fmNew()}else if(!document.hidden&&rd<.5){if(++fN>0)fS+=rd;slow=lerp(slow,rd,.03);if(slow>(mode==='ride'?.030:.0235)&&t-bootT>(mode==='ride'?6000:1600)){if(GPU.hard()){ease();GPU.new()}else GPU.room();bootT=t;slow=.016}else if(t-bootT>5000&&GPU.room())bootT=t}
-  GPU.poll();if(livTick()){GPU.new();paint=2}const j0=performance.now();tick(dt);const gq_=GPU.on();draw(mode==='pause'?0:dt);if(gq_)GPU.off();sound(dt);GPU.js=lerp(GPU.js,performance.now()-j0,.05)}
+  GPU.poll();if(livTick()||MP.on&&(mode==='menu'||cnt>1.5)&&RM.paint()){GPU.new();paint=2}const j0=performance.now();tick(dt);const gq_=GPU.on();draw(mode==='pause'?0:dt);if(gq_)GPU.off();sound(dt);GPU.js=lerp(GPU.js,performance.now()-j0,.05)}
 function size(){RC=null;if(touch&&document.activeElement&&document.activeElement.tagName==='INPUT')return; // klaviatuur ees: paigutus ei muutu
   if(touch){ROT=innerHeight>innerWidth;const b=document.body,w=VW(),h=VH();b.classList.toggle('rot',ROT);b.classList.toggle('ph',Math.min(w,h)<=560);b.classList.toggle('low',Math.min(w,h)<352);b.style.width=w+'px';b.style.height=h+'px';b.style.transform=ROT?`translate(${innerWidth}px,0) rotate(90deg)`:''}
   R.setSize(VW(),VH(),false);if(post)post.size(Math.round(VW()*pr),Math.round(VH()*pr));cam.aspect=VW()/VH();cam.updateProjectionMatrix()}
@@ -1390,13 +1415,13 @@ R.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();const d=
 const TLBL={ENGINE_POWER:'Mootori võimsus, kW',TOTAL_MASS:'Ratas + sõitja, kg',GRAVITY:'Raskusjõud',SUSPENSION_STIFFNESS:'Vedru jäikus',SUSPENSION_COMPRESSION:'Summutus kokku',SUSPENSION_REBOUND:'Summutus tagasi',AIR_PITCH_TORQUE:'Keha mõju ninale õhus',AIR_THROTTLE_PITCH:'Gaasi mõju ninale õhus',AIR_PITCH_DAMPING:'Pöörlemise rahunemine',AIR_SELF_LEVEL:'Nina isesirgenemine',WHEELIE_TORQUE:'Nokale tõmbamine',RUT_GRIP:'Soone mõju',WHIP_POWER:'Whipi hoog',SCRUB:'Scrubi madalus',LEG_ABSORB:'Jalgadega neelamine',SEAT_BOUNCE:'Seat bounce',PRELOAD_POP:'Eellaadimine',LANDING_ANGLE_LIMIT:'Lubatud maandumisnurk',LANDING_IMPACT_LIMIT:'Lubatud löök'};
 const tuneTxt=()=>'const TUNE_DEFAULTS={\n'+Object.keys(TUNE).map(k=>'  '+k+':'+TUNE[k]).join(',\n')+'\n};';
 function tuneUI(){const box=$('tuneRows');box.textContent='';for(const k in TUNE){const[a,z,s]=TUNE_RANGE[k],w=document.createElement('label'),t=document.createElement('span'),v=document.createElement('output'),i=document.createElement('input'),c=document.createElement('code');t.textContent=TLBL[k];c.textContent=k;i.type='range';i.id='tn-'+k;i.min=a;i.max=z;i.step=s;i.value=TUNE[k];const show=()=>{v.textContent=String(+TUNE[k].toFixed(2));w.classList.toggle('ch',TUNE[k]!==TUNE_DEFAULTS[k])};show();i.oninput=()=>{TUNE[k]=+(+i.value).toFixed(3);show();store.set('jarve-tune2',TUNE)};i.onchange=()=>i.blur();w.append(t,v,i,c);box.append(w)}}
-function tuneT(){const p=$('tune');p.hidden=!p.hidden;if(!p.hidden)tuneUI();else if(document.activeElement)document.activeElement.blur()}
+function tuneT(){if(MP.on)return;const p=$('tune');p.hidden=!p.hidden;if(!p.hidden)tuneUI();else if(document.activeElement)document.activeElement.blur()}
 $('tnX').onclick=tuneT;$('tnR').onclick=()=>{Object.assign(TUNE,TUNE_DEFAULTS);store.set('jarve-tune2',TUNE);tuneUI();$('tnR').blur()};$('tnC').onclick=e=>{const b=e.currentTarget,ok=m=>{b.textContent=m;setTimeout(()=>b.textContent='Kopeeri',1400);b.blur()};const tx=tuneTxt(),alt=()=>{const a=$('tnT');a.hidden=false;a.value=tx;a.select();ok('Kopeeri kastist')};try{navigator.clipboard.writeText(tx).then(()=>ok('Kopeeritud'),alt)}catch(x){alt()}};
 let bootT=1e12;
 /* ============ JUHTIMINE ============ */
 const KM={ArrowUp:'bfwd',KeyW:'gas',ArrowDown:'bback',KeyS:'brake',Space:'brake',ArrowLeft:'bleft',KeyA:'left',ArrowRight:'bright',KeyD:'right',ShiftLeft:'clutch',ShiftRight:'clutch'};
 const inp=e=>e.target&&e.target.tagName==='INPUT'&&e.target.type!=='range';
-addEventListener('keydown',e=>{if(inp(e))return;const k=KM[e.code];if(k&&mode==='ride'){keys[k]=1;e.preventDefault()}if(e.repeat)return;if(e.code==='KeyT')tuneT();if(e.code==='KeyC')view();if(e.code==='KeyR'&&mode==='ride'&&cnt<=0){respawn(0);camSnap=true}if(e.code==='Escape'&&mode!=='ride'&&vw!==home()){show(home());return}if(e.code==='Escape'||e.code==='KeyP')mode==='ride'?pause():mode==='pause'&&ride()});
+addEventListener('keydown',e=>{if(inp(e))return;const k=KM[e.code];if(k&&mode==='ride'){keys[k]=1;e.preventDefault()}if(e.repeat)return;if(e.code==='KeyT')tuneT();if(e.code==='KeyC')view();if(e.code==='KeyR'&&mode==='ride'&&cnt<=0){respawn(0);camSnap=true}if(e.code==='Escape'&&mode==='menu'&&vw==='koos'){MP.leave();show(home());return}if(e.code==='Escape'&&mode!=='ride'&&vw!==home()){show(home());return}if(e.code==='Escape'||e.code==='KeyP')mode==='ride'?pause():mode==='pause'&&ride()});
 addEventListener('keyup',e=>{const k=KM[e.code];if(k)keys[k]=0;if(e.code==='Space'&&mode==='ride')e.preventDefault()});
 const release=()=>{for(const k in keys)keys[k]=0;document.querySelectorAll('#pad .on').forEach(b=>b.classList.remove('on'))};
 addEventListener('blur',()=>{release();if(mode==='ride')pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='ride')pause()});
@@ -1433,10 +1458,10 @@ if(TE)for(const n of['touchstart','touchmove','touchend','touchcancel'])addEvent
 const agT=()=>{$('bAG').textContent='Gaas: '+(AG?'ise':'nupuga');document.body.classList.toggle('ag',AG)};$('bAG').onclick=()=>{RC=null;AG=!AG;store.set('jarve-ag',AG);agT()};agT();
 const view=()=>{camMode=1-camMode;camSnap=true};
 /* Menüü lehed: algus, paus, tabel, juht, sead, autor */
-let vw='algus',lpv='algus';const home=()=>mode==='pause'?'paus':'algus';
+let vw='algus',lpv='algus';const home=()=>mode==='pause'?'paus':MP.on?'koos':'algus';
 function show(v){vw=v;document.querySelectorAll('#panel>section').forEach(q=>q.hidden=q.dataset.v!==v);$('panel').scrollTop=0;if(v==='tabel'){LB.v=VEH;LB.draw();LB.load()}}
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));document.querySelectorAll('.bk').forEach(b=>b.onclick=()=>show(home()));
-function ui(){const p=mode==='ride';$('hud').hidden=!p;$('tools').hidden=!p;$('pad').hidden=!(p&&touch);$('menu').hidden=p;RC=null;if(!p){show(home());if(mode==='menu')rekT()}}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));document.querySelectorAll('.bk').forEach(b=>b.onclick=()=>{if(vw==='koos')MP.leave();show(home())});
+function ui(){const p=mode==='ride';$('hud').hidden=!p;$('tools').hidden=!p;$('pad').hidden=!(p&&touch);$('menu').hidden=p;RC=null;$('koh').hidden=$('jrk').hidden=!(p&&MP.on);$('bRest').hidden=MP.on;$('pausK').hidden=!MP.on;$('bHome').textContent=MP.on?'Lahku sõidust':'Peamenüü';if(!p){show(home());if(mode==='menu')rekT()}}
 function ride(){if(document.activeElement)document.activeElement.blur();if(touch)full();audio();mode='ride';release();ui();document.activeElement&&document.activeElement.blur()}
 function pause(){mode='pause';s0();release();ptr.clear();rol.clear();ui()}
 /* Täisekraan. Android ja iPad: brauser lubab. iPhone'i Safari lubab seda ainult videol, seal aitab mängu lisamine avakuvale. */
@@ -1445,7 +1470,7 @@ const fsL=()=>{try{const p=screen.orientation&&screen.orientation.lock&&screen.o
 const full=()=>{if(!fsR||fsA()||isApp)return;try{const p=fsR.call(fsE,{navigationUI:'hide'});p&&p.then?p.then(fsL,()=>{}):fsL()}catch(x){}};
 const fUI=()=>{$('bFull').hidden=!(touch&&fsR&&!fsA()&&!isApp);size()};for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,()=>{fUI();setTimeout(size,300)});$('bFull').onclick=full;
 $('ios').hidden=!(isIph&&!fsR&&!isApp&&self===top);
-$('bGo').onclick=()=>{while(livTick());newRun();ride()};$('bRes').onclick=()=>ride();$('bRest').onclick=()=>{newRun();ride()};$('bHome').onclick=()=>{mode='menu';stand();MC.n=0;ui()};
+$('bGo').onclick=()=>{while(livTick());newRun();ride()};$('bRes').onclick=()=>ride();$('bRest').onclick=()=>{newRun();ride()};$('bHome').onclick=()=>{if(MP.on)MP.leave();mode='menu';stand();MC.n=0;ui()};
 /* ---- valikud ---- */
 const vUI=()=>{for(const i of[0,1])$('v'+i).setAttribute('aria-checked',String(VEH===i));$('dA').textContent=VEH?'pööra; gaas kisub korvi, pidur tsikli poole':'pööra; whip: hoia juba hüppe nõlval';$('dK').textContent=VEH?'↑ ↓ keha; ← → korvimees: hoiab kurvis korvi all, õgvendab hüppes':'sõitja keha: ette, taha, külgedele';
   for(const[c,on]of[['kr',!VEH],['skt',VEH===1]])document.querySelectorAll('.'+c).forEach(e=>e.classList.toggle('off',!on));$('nr').value=LIV.n[VEH]};
@@ -1492,6 +1517,123 @@ const rekT=()=>{const o=$('rek'),me=LB.mine(VEH),q=LB.rek(VEH);o.textContent='';
 document.querySelectorAll('#tools button').forEach(x=>x.addEventListener('click',()=>x.blur()));$('bTune').onclick=tuneT;$('bCam').onclick=view;$('bMenu').onclick=pause;const sT=()=>$('bSnd').textContent=$('bSn2').textContent='Heli: '+(mute?'väljas':'sees');$('bSnd').onclick=$('bSn2').onclick=()=>{mute=!mute;store.set('jarve-mute',mute);sT()};
 setVeh(VEH);vUI();sT();fUI();mapInit();stand();mcSet();size();ui();setTimeout(()=>{mask('plast');mask('fact')},1500);
 
+/* ============ SÕIDA KOOS ============
+   Server: api/koos.js (WebSocket), lähtekood server/koos/koos.src.js. Füüsika käib igaühe enda seadmes, server saadab ainult asukohti edasi.
+   RM = teised sõitjad pildil: terve ratas koos sõitjaga on üks võrk ja üks pilt (atlas), seega üks joonistuskäsk sõitja kohta. */
+const RM=(()=>{const A=touch?640:1280,U_=A/16;
+  // pildi osad 16 x 16 ruudustikus: x, y, laius, kõrgus
+  const TL={hplast:[0,0,8,8],jersey:[8,0,4,8],pants:[12,0,4,4],helm:[12,4,4,4],hfact:[0,8,4,4],peak:[4,8,3,3],boot:[7,8,3,3],hpoly:[10,8,2,2],halloy:[10,10,2,2],strap:[12,8,3,1],splastd:[12,9,2,2],splast:[0,12,6,4],splastw:[6,12,3,3],splastf:[9,12,1,4],hdec:[10,8,2,2]},WH=[15,8,1,1],GL=[15,9,1,1];
+  let KA=null;const TY=[null,null],base=[null,null],free=[[],[]],jobs=[],SC={};
+  const read=async()=>{if(KA)return;const b=new Uint8Array(await new Response(new Blob([Uint8Array.from(atob(AS.kaug),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());let p=0;const v=()=>{let r=0,s=1,c;do{c=b[p++];r+=(c&127)*s;s*=128}while(c>127);return r};const o=[];for(let i=v();i>0;i--){const t=[];for(let j=0;j<2;j++){const a=new Uint32Array(v());let l=0;for(let k=0;k<a.length;k++){const d=v();l+=d&1?-(d+1)/2:d/2;a[k]=l}t.push(a)}o.push(t)}KA=o};
+  /* makeBike(2) annab õiged liigesed; siin korjatakse tema osad kokku ja iga osa jääb oma liigese külge */
+  function lahti(b){const bones=[],inv=[],ix=new Map(),it=[],L=[],B_=(o,m)=>{if(!ix.has(o)){ix.set(o,bones.length);bones.push(o);inv.push(m||new T3.Matrix4())}return ix.get(o)};b.root.traverse(o=>{if(o.isMesh)L.push(o)});
+    for(const o of L){const k=o.material.kk,g=o.geometry;if(o.isSkinnedMesh){it.push({g,k,mp:o.skeleton.bones.map((q,i)=>B_(q,o.skeleton.boneInverses[i].clone()))});o.parent.remove(o)}else if(!o.matrixAutoUpdate){it.push({g,k,b:B_(o)});o.visible=false}else{o.updateMatrix();it.push({g,k,b:B_(o.parent),m:o.matrix.clone()});o.parent.remove(o)}}return{bones,inv,it}}
+  const grid=(ix,p,c)=>{const m=new Map(),r=[],f=i=>{const k=Math.round(p.getX(i)/c)+','+Math.round(p.getY(i)/c)+','+Math.round(p.getZ(i)/c);if(!m.has(k))m.set(k,i);return m.get(k)};for(let i=0;i<ix.length;i+=3){const a=f(ix[i]),b=f(ix[i+1]),d=f(ix[i+2]);if(a!==b&&b!==d&&a!==d)r.push(a,b,d)}return r};
+  function kokku(it,lod){const P=[],N=[],T=[],C=[],S=[],W=[],I=[],v=V3(),n=V3(),nm=new T3.Matrix3(),c=new T3.Color();let o=0;
+    for(const q of it){const g=q.g,at=g.attributes,gi=GEO.indexOf(g),mp=g.userData.mp,M=MM[q.k],tl=M[3]&&at.uv&&TL[q.k]||(q.k==='glove'?GL:WH),tx=tl!==WH&&tl!==GL;let ix=gi>=0?KA[gi][lod]:g.index?g.index.array:Uint32Array.from({length:at.position.count},(_,i)=>i);if(gi>=0&&mp)ix=ix.map(i=>mp[i]);if(gi<0)ix=grid(ix,at.position,lod?.05:touch?.012:.006);
+      const to=new Int32Array(at.position.count).fill(-1);c.set(q.k==='glove'?0xffffff:M[0]);if(q.m)nm.getNormalMatrix(q.m);const met=M[2]>.7?.80:1,jr=q.k==='jersey';
+      for(const i of ix){if(to[i]<0){to[i]=o++;v.fromBufferAttribute(at.position,i);n.fromBufferAttribute(at.normal,i);const a=at.color?at.color.getW(i):1,sh=(.74+.26*a)*(.6+.4*a)*met,md=clamp((.62-v.y)*.8,0,.42)*(.55+.45*Math.sin(i*12.9898)**2)*(q.b!==undefined||/boot|pants/.test(q.k)?1:0);if(q.m){v.applyMatrix4(q.m);n.applyMatrix3(nm).normalize()}
+          P.push(v.x,v.y,v.z);N.push(n.x*127,n.y*127,n.z*127);const[x,y,w,h]=tl,u0=tx?clamp(at.uv.getX(i),.004,.996):.5,v0=tx?clamp(at.uv.getY(i),.004,.996):.5;T.push((x+u0*w)/16*65535,(1-(y+(1-v0)*h)/16)*65535);
+          const cr=at.color&&!jr,z=(q_,w_,e)=>clamp(lerp(q_*w_*sh,(tx?w_*.42:.05)*e,md),0,1)*65535;C.push(z(c.r,cr?at.color.getX(i):1,1.25),z(c.g,cr?at.color.getY(i):1,.88),z(c.b,cr?at.color.getZ(i):1,.56),clamp(M[1],.12,1)*65535);
+          if(q.mp){const w=[0,1,2,3].map(j=>Math.round(at.skinWeight.getComponent(i,j)*255));w[w.indexOf(Math.max(...w))]+=255-w[0]-w[1]-w[2]-w[3];for(let j=0;j<4;j++){S.push(q.mp[at.skinIndex.getComponent(i,j)]||0);W.push(w[j])}}else{S.push(q.b,0,0,0);W.push(255,0,0,0)}}I.push(to[i])}}
+    const g=new T3.BufferGeometry(),s=(k,T_,a,z,nr)=>g.setAttribute(k,new T3.BufferAttribute(new T_(a),z,nr));s('position',Float32Array,P,3);s('normal',Int8Array,N,3,true);s('uv',Uint16Array,T,2,true);s('color',Uint16Array,C,4,true);s('skinIndex',Uint8Array,S,4);s('skinWeight',Uint8Array,W,4,true);g.setIndex(new T3.BufferAttribute(new Uint32Array(I),1));g.boundingSphere=new T3.Sphere(V3(0,.9,0),2.2);return g}
+  const scr=(w,h)=>{const k=w+'x'+h;if(!SC[k]){SC[k]=document.createElement('canvas');SC[k].width=w;SC[k].height=h}const g=SC[k].getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,w,h);return[SC[k],g]};
+  const put=(g,im,t)=>{g.imageSmoothingQuality='high';g.drawImage(im,t[0]*U_,t[1]*U_,t[2]*U_,t[3]*U_)};
+  function alus(v){const c=document.createElement('canvas');c.width=c.height=A;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,A,A);for(const[k,t]of[['boot',BOO],['hpoly',MOTO.poly],['halloy',MOTO.alloy],['strap',STR],['splastd',SDC]])if(v||k!=='splastd')put(g,t.image,TL[k]);return c}
+  function uus(v){const b=makeBike(2,v===1),q=lahti(b);if(!TY[v])TY[v]=[kokku(q.it,0),kokku(q.it,1)];if(!base[v])base[v]=alus(v);
+    const c=document.createElement('canvas');c.width=c.height=A;const g=c.getContext('2d');g.drawImage(base[v],0,0);const t=new T3.CanvasTexture(c);t.colorSpace=T3.SRGBColorSpace;t.anisotropy=touch?2:8;
+    const m=new T3.MeshStandardMaterial({map:t,vertexColors:true,roughness:1,metalness:0});const uF={value:1};m.onBeforeCompile=s=>{s.uniforms.uF=uF;s.fragmentShader='uniform float uF;\n'+s.fragmentShader.replace('#include <map_fragment>','if(uF<.99&&fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))))>uF)discard;\n#include <map_fragment>').replace('#include <roughnessmap_fragment>','float roughnessFactor=vColor.a;')};m.customProgramCacheKey=()=>'kaug';
+    const sk=new T3.Skeleton(q.bones,q.inv),ms=TY[v].map((ge,i)=>{const o=new T3.SkinnedMesh(ge,m);o.bind(sk,new T3.Matrix4());o.boundingSphere=ge.boundingSphere;o.castShadow=true;o.receiveShadow=true;o.visible=!i;b.root.add(o);return o});b.root.visible=false;
+    return{v,b,uF,root:b.root,ms,c,g,t,liv:'',ok:false,S:[],dt:0,n:0}}
+  /* värvid ja number samadest joonistest, millega mängija enda ratas värvitakse; üks pilt kaadri kohta */
+  async function varvi(r,l){const k=[l.b,l.k,l.nr].join();if(r.liv===k)return;r.liv=k;r.ok=false;if(l.b!=='valge'){await mask('plast');await mask('fact')}if(r.liv!==k)return;const v=r.v,J=f=>jobs.push([r,k,l,f]),W=touch?640:1024;
+    const lc=(n,t)=>J(()=>{const[c,g]=scr(LP[n].w,LP[n].h);LP[n](g);put(r.g,c,TL[t])}),mo=(n,t,sd)=>J(()=>{const[c]=scr(W,W);const[x,y,w,h]=TL[t];moto(n,{image:c},sd);r.g.clearRect(x*U_,y*U_,w*U_,h*U_);r.g.fillStyle='#fff';r.g.fillRect(x*U_,y*U_,w*U_,h*U_);put(r.g,c,TL[t])});
+    mo('plast','hplast',v);mo('fact','hfact',0);lc(v?'JER76':'JER','jersey');lc('PAN','pants');lc('HEL','helm');lc('PEK','peak');if(v){lc('SCT','splast');lc('SPW','splastw');lc('SFD','splastf')}
+    J(()=>{r.g.fillStyle='#'+new T3.Color(cK().g).getHexString();r.g.fillRect(GL[0]*U_,GL[1]*U_,U_,U_);r.t.needsUpdate=true;r.ok=true})}
+  return{TY,async prep(v){await read();if(!free[v].length&&!TY[v]){const r=uus(v);free[v].push(r)}},
+    async warm(v){await this.prep(v);const r=free[v][0];if(!r||TY[v].w)return;TY[v].w=1;const o=r.ms.map(m=>m.visible);r.root.visible=true;r.ms.forEach(m=>m.visible=true);r.root.position.set(B.x,B.y-60,B.z);try{const rt=R.getRenderTarget();R.setRenderTarget(post?post.rt:null);const p=R.compileAsync(r.root,cam,sc);R.setRenderTarget(rt);r.root.visible=false;await p}catch(e){}r.root.visible=false;r.ms.forEach((m,i)=>m.visible=o[i])},
+    get(v,l){const r=free[v].pop()||uus(v);r.S=[];r.off=null;varvi(r,l);return r},varvi,put(r){r.root.visible=false;free[r.v].push(r)},
+    paint(){const j=jobs.shift();if(!j)return false;const[r,k,l,f]=j;if(r.liv!==k)return true;const o=[LIV.b,LIV.k,LIV.n];LIV.b=l.b;LIV.k=l.k;LIV.n=[String(l.nr),String(l.nr)];try{f()}finally{[LIV.b,LIV.k,LIV.n]=o}return true},
+    get ootel(){return jobs.length}}})();
+
+{const host=location.hostname,url=/(^|\.)aarnaracingteam\.com$|\.vercel\.app$|^localhost$/.test(host)?(location.protocol==='https:'?'wss://':'ws://')+location.host+'/api/koos':null,N_=$('nimed'),pn=()=>performance.now();
+ let id='';try{id=sessionStorage.getItem('jarve-koos')||''}catch(e){}if(!/^[0-9a-f]{24}$/.test(id)){id=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');try{sessionStorage.setItem('jarve-koos',id)}catch(e){}}
+ const S=(m,bad)=>{const e=$('koS');if(e.textContent!==m)e.textContent=m;e.classList.toggle('bad',!!bad)},send=o=>{const s=typeof o==='string'?o:JSON.stringify(o);let n=0;for(const w of[MP.ws,MP.w0])if(w&&w.readyState===1){w.send(s);n++}return n},len=()=>TR.N*TR.ds;
+ Object.assign(MP,{ws:null,w0:null,ph:'',r:null,me:'',L:[],R:new Map(),go:0,off:0,rt:1e9,rtT:0,c:0,fin:0,ringe:3,min:2,max:8,prog:0,sT:0,hT:0,tr:0,vahe:27e4,url,
+  now:()=>pn()+MP.off,
+  open(){if(!LB.nm){const e=$('nmS');e.textContent='Kirjuta enne oma nimi, siis teavad teised, kes sa oled.';e.classList.add('bad');$('nm').focus();return}
+    nrOk();MP.on=true;MP.ph='';MP.L=[];MP.v=VEH;MP.alone=0;show('koos');MP.list();if(!url){S('Koos sõitmine töötab kodulehel aarnaracingteam.com/mang.');return}S('Ühendan…');RM.warm(VEH).then(()=>MP.riders());MP.conn()},
+  /* ühendus. Vercel sulgeb ühenduse 5 minuti järel, seepärast avatakse 4,5 minuti pealt vaikselt uus ja vana suletakse, kui uus töötab */
+  conn(vahetus){if(!MP.on||!url)return;const w=new WebSocket(url);w.t0=pn();clearTimeout(MP.rT);if(!vahetus)MP.ws=w;w.onopen=()=>{w.send(JSON.stringify({a:'tere',v:MP.v,id,n:LB.nm,nr:+LIV.n[MP.v],b:LIV.b,k:LIV.k,r:MP.ph==='soit'?MP.r:undefined}));for(let i=0;i<4;i++)setTimeout(()=>MP.ping(w),i*160)};
+    w.onmessage=e=>{let q;try{q=JSON.parse(e.data)}catch(x){return}w.seen=pn();if(q.a==='pong')MP.pong(q);else if(q.a==='p')MP.pos(q);else if(q.a==='tuba'){if(w!==MP.ws){if(!vahetus||w.kasutusel)return;w.kasutusel=1;const o=MP.ws;MP.ws=w;MP.w0=o;setTimeout(()=>{if(MP.w0===o)MP.w0=null;try{o.onclose=null;o.close()}catch(x){}},7000)}MP.tr=0;MP.tuba(q)}else if(q.a==='viga')MP.viga(q.m)};
+    w.onclose=()=>{if(w===MP.w0){MP.w0=null;return}if(w!==MP.ws)return;MP.ws=null;if(!MP.on||MP.ph==='tais')return;MP.tr++;if(MP.ph!=='soit')S(MP.tr>2?'Ei saa ühendust. Proovin uuesti…':'Ühendan…',MP.tr>2);MP.rT=setTimeout(()=>{if(!document.hidden)MP.conn()},Math.min(5000,250*2**MP.tr))}},
+  ping(w=MP.ws){if(w&&w.readyState===1)w.send('{"a":"ping","c":'+pn().toFixed(1)+'}')},
+  pong(q){const t=pn(),rt=t-q.c,o=q.s+rt/2-t;if(rt<MP.rt+4||t-MP.rtT>30000){MP.off=MP.rt>1e8||MP.ph!=='soit'||Math.abs(o-MP.off)>400?o:MP.off+clamp(o-MP.off,-6,6);MP.rt=Math.min(rt,MP.rt+4);MP.rtT=t}},
+  viga(m){if(m==='tais'){MP.ph='tais';S('Lobi on täis. Proovin kohe uuesti…',1);clearTimeout(MP.rT);MP.rT=setTimeout(()=>{if(MP.on&&MP.ph==='tais'){MP.ph='';const w=MP.ws;MP.ws=null;try{w&&w.close()}catch(x){}MP.conn()}},4000);return}
+    MP.leave();show('algus');const e=$('nmS');e.textContent='See nimi ei sobi. Vali teine.';e.classList.add('bad')},
+  tuba(q){if(MP.rt>1e8)MP.off=q.s-pn();MP.max=q.max;MP.min=q.min;MP.ringe=q.ringe;
+    if(q.ph==='ootab'){if(MP.ph==='soit'&&!MP.tahab){MP.uksi=1;send({a:'head'});return}MP.ph='ootab';MP.tahab=0;MP.uksi=0;MP.r=q.r;MP.me=q.me;MP.L=q.L;MP.list();MP.riders();return}
+    MP.me=q.me;MP.L=q.L;MP.r=q.r;MP.go=q.go;if(MP.ph!=='soit'){MP.ph='soit';MP.start()}else MP.riders();MP.tul()},
+  /* lobi */
+  list(){const o=$('koL');o.textContent='';for(const l of MP.L)o.append(MP.rida(o.children.length+1,l,l[0]===MP.me?'sina':''));const n=MP.L.length;$('koGo').disabled=MP.ph!=='ootab'||n<MP.min;$('koLink').hidden=!url;
+    $('koI').textContent=(MP.v?'Külgvankrite':'Krossikate')+' sõit: start puu tagant, '+MP.ringe+' ringi, kuni '+MP.max+' sõitjat.';if(MP.ph==='ootab')S(n<MP.min?'Ootan teisi. Saada sõbrale link, et ta siia saaks.':n+' sõitjat kohal. Igaüks võib stardi anda.');MP.alone=n<2?MP.alone||pn():0},
+  rida(k,l,x){const e=document.createElement('li'),c=BC[Object.hasOwn(BC,l[3])?l[3]:'valge'],a=(g,s)=>{const q=document.createElement(g);q.textContent=s;e.append(q);return q};a('span',k);const m=a('em',l[2]);m.style.setProperty('--a',hx(c.bd));m.style.setProperty('--b',hx(c.ink));a('b',l[1]);a('span',x);if(l[0]===MP.me)e.className='me';if(l[6]&&!l[7])e.classList.add('off');return e},
+  /* teised sõitjad: igale oma ratas õiges värvis */
+  riders(){if(!RM.TY[MP.v]||!MP.on)return;const on=new Set();for(const l of MP.L){if(l[0]===MP.me||on.size>=MP.max-1)continue;on.add(l[0]);let r=MP.R.get(l[0]);if(!r){r=RM.get(MP.v,{b:l[3],k:l[4],nr:l[2]});r.e=document.createElement('span');r.e.hidden=true;N_.append(r.e);MP.R.set(l[0],r)}else RM.varvi(r,{b:l[3],k:l[4],nr:l[2]});r.l=l;r.e.textContent=l[1]}
+    for(const[k,r]of MP.R)if(!on.has(k)){RM.put(r);r.e.remove();MP.R.delete(k)}},
+  /* start: igaüks oma kohal puu taga, puu kukub kõigil samal hetkel (serveri kell) */
+  koht(i,n){const s=Math.min(VEH?1.80:1.62,12.4/Math.max(1,n-1));return(i-(n-1)/2)*s+(VEH?.42:0)},
+  start(){if(VEH!==MP.v){setVeh(MP.v);vUI()}if(tuned())Object.assign(TUNE,TUNE_DEFAULTS);$('tune').hidden=true;MP.auto=false;MP.done=false;MP.fin=0;MP.c=0;MP.prog=-1;MP.uksi=0;$('tul').hidden=true;const i=Math.max(0,MP.L.findIndex(l=>l[0]===MP.me));
+    newRun();MP.rivi(MP.koht(i,MP.L.length));CN0=cnt=Math.max(.05,(MP.go-MP.now())/1000);for(const r of MP.R.values()){r.S=[];r.dl=.25}MP.riders();ride();document.body.classList.add('koos');say('Sõidate '+MP.L.length+'-kesi',MP.ringe+' ringi. Start, kui puu kukub',3);MP.hud(1)},
+  rivi(u){placeStart(GATE.i-3,u);const s=Math.sin(B.a),c=Math.cos(B.a),v=gateL(B.x,B.z)[1]+(VEH?VGF+.64:1.72);B.x-=s*v;B.z-=c*v;camSnap=true},
+  tick(){if(MP.ph!=='soit')return;if(cnt>0)cnt=Math.max(1e-6,(MP.go-MP.now())/1000)},
+  /* edenemine ringides: -0,2 = stardisirgel, 0 = esimest korda üle finišijoone, 3 = lõpp */
+  edu(){const n=TR.N;let f;if(B.st){const k=nearSt(B.x,B.z)[0];f=-((TR.fin-SJ()+n)%n+(STL.length-1-k)*.5/TR.ds)/n}else f=((B.i-TR.fin+n)%n)/n+(MP.c-1);if(!B.st&&MP.prog>-1){if(f-MP.prog>.5)f-=1;else if(MP.prog-f>.5)f+=1}return MP.prog=f},
+  ring(t){if(MP.ph!=='soit'||MP.done||MP.c&&t<40)return;MP.c++; // alla 40 s ring = käis tagurpidi üle joone
+    const R_=MP.ringe;if(MP.c<=R_){const m=MP.c===R_?'Viimane ring!':'Ring '+MP.c+'/'+R_;MP.c===1?say(m,null,1.4):say(fmt(t),m,2.4);return}
+    MP.done=true;MP.fin=MP.now()-MP.go;send({a:'fin',t:Math.round(MP.fin)});const k=MP.jrk().findIndex(q=>q.me)+1;say(k+'. koht!',fmt(MP.fin/1000),4);MP.auto=true;release();$('pad').hidden=true;setTimeout(()=>{if(MP.done&&MP.on){$('tul').hidden=false;$('hud').hidden=true;$('tools').hidden=true;MP.tul()}},2600)},
+  jrk(){const t=MP.now(),o=MP.L.map(l=>{const me=l[0]===MP.me,r=MP.R.get(l[0]),s=r&&r.S[r.S.length-1];return{l,me,fin:me&&MP.fin?MP.fin:l[7]||0,off:!!l[6]&&!l[7],p:me?MP.prog:s?s[14]+s[7]*clamp((t-MP.go-s[0])/1000,0,1.2)/len():-1}});return o.sort((a,b)=>a.fin||b.fin?(a.fin||1e12)-(b.fin||1e12):a.off-b.off||b.p-a.p)},
+  tul(){if($('tul').hidden)return;const J=MP.jrk(),o=$('tulL'),t0=J[0].fin;o.textContent='';J.forEach((q,i)=>{const e=MP.rida(q.off?'–':i+1,q.l,q.fin?i&&t0?'+'+((q.fin-t0)/1000).toFixed(2):fmt(q.fin/1000):q.off?'katkestas':'ring '+clamp(Math.floor(q.p)+1,1,MP.ringe)+'/'+MP.ringe);if(!q.fin)e.lastChild.style.cssText='font-weight:500;font-size:14px;color:#cfc8ba';o.append(e)});const k=J.findIndex(q=>q.me)+1;$('tulH').textContent=k===1?'Võit!':k+'. koht'},
+  hud(f){const t=pn();if(!f&&t-MP.hT<200)return;MP.hT=t;const J=MP.jrk(),k=J.findIndex(q=>q.me)+1;$('kohP').textContent=k+'.';$('kohN').textContent='/ '+J.length;$('kohR').textContent=MP.c?'Ring '+Math.min(MP.c,MP.ringe)+'/'+MP.ringe:MP.ringe+' ringi';
+    if(!touch){const o=$('jrk'),s=J.map(q=>q.l[0]+q.off).join();if(o.dataset.s!==s||f){o.dataset.s=s;o.textContent='';J.forEach((q,i)=>{const e=MP.rida(i+1,q.l,'');e.lastChild.remove();o.append(e)})}}if(MP.done)MP.tul()},
+  /* asukohad: [aeg stardist ms, x,y,z, kalded 3, kiirus, lenks, gaas-pidur, whip, pööre, vedrud, lipud, ringid, kalle] */
+  saada(){const t=pn();if(t-MP.sT<62)return;MP.sT=t;const r=bike.root,p=r.position,q=r.rotation,f=(v,k)=>Math.round(v*k)/k;MP.edu();send(JSON.stringify({a:'p',d:[Math.round(MP.now()-MP.go),f(p.x,100),f(p.y,1000),f(p.z,100),f(q.x,1000),f(wrap(q.y),1000),f(wrap(q.z),1000),f(B.vf,100),f(B.steer,100),f(B.gas-B.br,100),f(B.wh,100),f(B.turn||0,100),Math.round(clamp(B.xf,0,.9)*1000)*1000+Math.round(clamp(B.xr,0,.9)*1000),(B.air?1:0)|(crashT?2:0)|(B.grd?4:0),f(MP.prog,10000),f(B.lean,100)]}))},
+  pos(q){const now=MP.now()-MP.go,add=(k,p)=>{const r=MP.R.get(k);if(!r||!Array.isArray(p)||p.length!==16)return;const S_=r.S,l=S_[S_.length-1];if(l&&p[0]<=l[0])return;p.g=p[13]&3?null:p[2]-ground(p[1],p[3],p[2]+.5);S_.push(p);if(S_.length>40)S_.shift();r.mx=Math.max(r.mx||0,now-p[0])};for(const k in q.D)add(k,q.D[k]);if(q.J)for(const[k,L]of q.J)for(const p of L)add(k,p)},
+  /* asend ajahetkel t: sujuv kõver kahe saabunud punkti vahel. Kui uut punkti veel ei ole, sõidab ta kuni 0,5 s samas suunas edasi */
+  asend(r,t){const S_=r.S,n=S_.length;if(!n)return null;let i=n-1;while(i>0&&S_[i][0]>t)i--;const a=S_[i],b=S_[i+1],o=r.p||(r.p=a.slice());if(!b||S_[i][0]>t){const d=clamp((t-a[0])/1000,0,.5),v=a[7];for(let j=0;j<16;j++)o[j]=a[j];r.ex=1;o[1]+=a.m?a.m[0]*d*1000:Math.sin(a[5])*v*d;o[3]+=a.m?a.m[2]*d*1000:Math.cos(a[5])*v*d;if(a.g===null&&a.m)o[2]+=a.m[1]*d*1000-4.9*d*d;if(a.g!==null)o[2]=ground(o[1],o[3],a[2]+.5)+a.g;return o}
+    const dt=b[0]-a[0],u=clamp((t-a[0])/dt,0,1),p=S_[i-1],q=S_[i+2],jump=Math.hypot(b[1]-a[1],b[3]-a[3])>Math.max(4,dt*.03);if(jump){for(let j=0;j<16;j++)o[j]=(u<.5?a:b)[j];return o}
+    /* puutujad jäävad punktile külge: hiljem saabuv punkt ei tohi juba joonistatud lõiku muuta */if(!a.m)a.m=[1,2,3].map(j=>p?(b[j]-p[j])/(b[0]-p[0]):(b[j]-a[j])/dt);if(!b.m)b.m=[1,2,3].map((j,k)=>q?(q[j]-a[j])/(q[0]-a[0]):lerp((b[j]-a[j])/dt,2*(b[j]-a[j])/dt-a.m[k],.4));
+    for(let j=1;j<=3;j++){const m0=a.m[j-1]*dt,m1=b.m[j-1]*dt,u2=u*u,u3=u2*u;o[j]=(2*u3-3*u2+1)*a[j]+(u3-2*u2+u)*m0+(-2*u3+3*u2)*b[j]+(u3-u2)*m1}
+    for(let j=4;j<=6;j++)o[j]=a[j]+wrap(b[j]-a[j])*u;for(const j of[0,7,8,9,10,11,14,15])o[j]=lerp(a[j],b[j],u);const xa=a[12]/1e6,xb=b[12]/1e6;o[12]=lerp(Math.floor(xa*1000),Math.floor(xb*1000),u)/1000;o[16]=lerp(a[12]%1000,b[12]%1000,u)/1000;o[13]=(u<.5?a:b)[13];if(a.g!==null&&b.g!==null)o[2]=ground(o[1],o[3],o[2]+.5)+lerp(a.g,b.g,u);return o},
+  draw(dt){const race=MP.ph==='soit',t=MP.now()-MP.go,fx=Math.sin(ca),fz=Math.cos(ca);if(race&&mode==='ride'){MP.saada();MP.hud()}let k=0;const nr=[];
+    const ord=MP.L.filter(l=>l[0]!==MP.me);
+    for(const[id_,r]of MP.R){const root=r.root;let p=null;if(!r.ok||r.l[6]&&!r.l[7]){root.visible=false;r.e.hidden=true;continue}
+      if(race&&r.S.length){/* viivitus kohaneb ühendusega: nii väike, kui võimalik, aga punktid ei tohi otsa saada */if(r.mx){r.dl=lerp(r.dl||.25,clamp(r.mx/1000+.09,.12,1.4),r.mx/1000+.09>(r.dl||0)?.25:.004);r.mx=0}r.tm=r.tm===undefined||Math.abs(r.tm-(t-r.dl*1000))>900?t-r.dl*1000:r.tm+dt*1000+clamp((t-r.dl*1000-r.tm-dt*1000)*.03,-70*dt,70*dt);const e0=r.ex,q=r.q0;r.ex=0;p=MP.asend(r,r.tm);if(e0&&!r.ex&&q&&dt>0&&Math.hypot(q[0]-p[1],q[2]-p[3])<4)r.eo=[0,1,2].map(j=>q[j]+(q[j+3]||0)*dt-p[j+1]);if(r.eo){const k=Math.exp(-7*dt);let m=0;for(let j=0;j<3;j++){r.eo[j]*=k;p[j+1]+=r.eo[j];m+=Math.abs(r.eo[j])}if(m<.004)r.eo=null}if(dt>0)r.q0=[p[1],p[2],p[3],...(q?[(p[1]-q[0])/dt,(p[2]-q[1])/dt,(p[3]-q[2])/dt]:[0,0,0])]}
+      if(!p){const n=race?MP.L.length:0,i=race?MP.L.indexOf(r.l):0;let u,sx=0;if(race)u=MP.koht(i,n);else{const j=ord.indexOf(r.l);u=(j%2?1:-1)*(1+(j>>1))*(VEH?2.0:1.7)}const q=MP.paik(u,race);p=r.p=[0,q[0],q[1],q[2],0,q[3],0,0,0,0,0,0,0,0,-1,0,0];p[12]=p[16]=SAG()}
+      else if(p.length<17||p===r.p&&p[16]===undefined)p[16]=SAG();if(p[12]>1){const x=p[12];p[12]=Math.floor(x/1000)/1000;p[16]=(x%1000)/1000}
+      root.position.set(p[1],p[2],p[3]);root.rotation.set(p[4],p[5],p[6]);const dx=p[1]-cam.position.x,dz=p[3]-cam.position.z,d=Math.hypot(dx,dz),front=dx*fx+dz*fz>-2||d<9||!race;root.visible=front;r.d=d;r.dt+=dt;r.spin=(r.spin||0)+p[7]*dt/.35;
+      {/* kes on sinu ja kaamera vahel või sinuga kohakuti, muutub läbipaistvaks */const ex=p[1]-B.x,ez=p[3]-B.z,rl=ex*fx+ez*fz,q=Math.abs(ex*fz-ez*fx),k=Math.max(0,-rl),n=race&&!MP.done?(1-sst(.45+.12*k,1.05+.18*k,q))*(1-sst(.3,1.6,rl)):0;r.uF.value+=(1-.80*n-r.uF.value)*Math.min(1,dt*9)}
+      const lo=d>(touch?14:30)||touch&&r.rk>2;r.ms[0].visible=!lo;r.ms[1].visible=lo;const sh=d<(touch?12:40)&&!(touch&&r.rk>2)&&(!CAST||lvl<5);r.ms[0].castShadow=r.ms[1].castShadow=sh;
+      if(front&&++r.n%(d<(touch?14:45)?1:d<60?2:4)===0){const air=p[13]&1;r.at=air?(r.at||0)+r.dt:0;const v=p[7],e=Math.sin(p[5]);r.b.pose({a:p[5],x:p[1],y:p[2],z:p[3],air,airT:r.at,ay:0,vf:v,steer:p[8],gas:Math.max(0,p[9]),br:Math.max(0,-p[9]),wh:p[10],turn:p[11],lean:p[15],pitch:-p[4],xf:p[12],xr:p[16],sag:SAG(),spin:r.spin,grd:p[13]&4?1:0,bx:0,by:0,wy:0,vs:0},Math.min(.1,r.dt));r.dt=0}
+      if(race&&dt>0&&d<(touch?14:26)&&front&&!(p[13]&1)&&p[9]>.4&&p[7]>2){const s=Math.sin(p[5]),c=Math.cos(p[5]);r.ra=(r.ra||0)+dt*(touch?22:70);for(;r.ra>=1;r.ra--)roost(p[1]-s*.8+(Math.random()-.5)*.14,p[2]+.06,p[3]-c*.8,s*(p[7]*.55-4-Math.random()*3)+(Math.random()-.5),1.6+Math.random()*3,c*(p[7]*.55-4-Math.random()*3)+(Math.random()-.5),.014+Math.random()*Math.random()*.05);if(Math.random()<dt*14)puff(p[1]-s*.9,p[2]+.1,p[3]-c*.9,-s*p[7]*.1,.5+Math.random()*.6,-c*p[7]*.1,.6+p[7]*.03,1.2,.2)}
+      nr.push(r)}
+    nr.sort((a,b)=>a.d-b.d);const olid=[];nr.forEach((r,i)=>{const p=r.p;r.rk=i;MP.V.set(p[1],p[2]+(VEH?2.05:1.95),p[3]).project(cam);const v=MP.V,X=(v.x*.5+.5)*VW(),Y=(.5-v.y*.5)*VH();let on=race&&mode==='ride'&&i<(touch?4:8)&&v.z<1&&r.uF.value>.7&&!(X<(touch?150:200)&&Y<(touch?120:290))&&r.d>3.2&&r.d<80&&Math.abs(v.x)<1.05&&Math.abs(v.y)<1.05;if(on){if(olid.some(q=>Math.abs(q[0]-X)<70&&Math.abs(q[1]-Y)<20))on=false;else olid.push([X,Y])}if(r.e.hidden===on)r.e.hidden=!on;if(on)r.e.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px) translate(-50%,-100%) scale(${clamp(1.12-r.d/110,.62,1).toFixed(2)})`})},
+  V:V3(),
+  paik(u,race){const s=Math.sin(B.a),c=Math.cos(B.a);if(!race){const x=B.x+c*u,z=B.z-s*u;return[x,ground(x,z,B.y+1),z,B.a]}const p=STL[GATE.i-3],a=Math.atan2(p.tx,p.tz),S_=Math.sin(a),C_=Math.cos(a);let x=p.x+C_*u,z=p.z-S_*u;const v=gateL(x,z)[1]+(VEH?VGF+.64:1.72);x-=S_*v;z-=C_*v;return[x,ground(x,z,B.y+2),z,a]},
+  dots(dot){if(MP.ph!=='soit')return;for(const r of MP.R.values())if(r.p&&!(r.l[6]&&!r.l[7])){const c=BC[Object.hasOwn(BC,r.l[3])?r.l[3]:'valge'];dot(r.p[1],r.p[3],r.l[3]==='must'?'#8b8d94':hx(c.bd),10)}},
+  leave(){if(!MP.on)return;send({a:'head'});MP.on=MP.auto=MP.done=false;MP.ph='';clearTimeout(MP.rT);for(const w of[MP.ws,MP.w0])if(w){w.onclose=null;setTimeout(()=>{try{w.close()}catch(e){}},60)}MP.ws=MP.w0=null;for(const r of MP.R.values()){RM.put(r);r.e.remove()}MP.R.clear();MP.L=[];$('tul').hidden=true;document.body.classList.remove('koos')},
+  uuesti(){MP.tahab=1;MP.auto=MP.done=false;$('tul').hidden=true;MP.L=[];MP.alone=0;for(const r of MP.R.values()){RM.put(r);r.e.remove()}MP.R.clear();const w=MP.ws&&MP.ws.readyState===1&&!MP.uksi;MP.ph='';MP.uksi=0;mode='menu';stand();MC.n=0;ui();MP.list();S('Ühendan…');if(w)send({a:'uus'});else{const o=MP.ws;MP.ws=null;if(o){o.onclose=null;o.close()}MP.conn()}}});
+ $('bKoos').onclick=()=>{if(touch)full();audio();MP.open()};$('koGo').onclick=()=>{if(touch)full();audio();send({a:'go'});$('koGo').disabled=true;S('Start!')};
+ $('tulU').onclick=()=>MP.uuesti();$('tulM').onclick=()=>{MP.leave();mode='menu';stand();MC.n=0;ui()};
+ $('koLink').onclick=async()=>{const u=location.origin+'/mang/?koos='+MP.v,b=$('koLink'),ok=m=>{b.textContent=m;setTimeout(()=>b.textContent='Kutsu sõber',2200)};try{if(touch&&navigator.share){await navigator.share({title:'Järve krossirada',text:'Tule sõida minuga Järve rajal!',url:u});return}await navigator.clipboard.writeText(u);ok('Link kopeeritud')}catch(e){if(e&&e.name==='AbortError')return;ok(u.replace(/^https?:\/\//,''))}};
+ // mitu sõitjat praegu lobis ootab (peamenüü nupul)
+ let cN=0;const oota=async()=>{if(!url||mode!=='menu'||MP.on||document.hidden||cN>60)return;cN++;try{const r=await fetch('/api/koos'),j=await r.json(),n=j.ootab[VEH]|0,e=$('koN');MP.oot=j.ootab;e.hidden=!n;e.textContent=n+' ootab'}catch(e){}};MP.oota=oota;
+ setInterval(()=>{if(!MP.on)return;const w=MP.ws,t=pn();if(w&&w.readyState===1){if(t-w.t0>MP.vahe&&!MP.w0&&!w.vah){w.vah=1;MP.conn(true)}else if(MP.ph==='soit'&&t-(w.seen||t)>7000&&!document.hidden){w.onclose=null;try{w.close()}catch(e){}MP.ws=null;MP.conn()}else if(t-(w.pt||0)>(MP.ph==='soit'?1900:4500)){w.pt=t;MP.ping()}}else if(!w&&!document.hidden&&MP.tr===0&&MP.ph!=='tais'&&url)MP.conn();
+  if(MP.alone&&MP.ph==='ootab'&&t-MP.alone>6e5){MP.leave();show('algus');$('nmS').textContent='Kedagi ei tulnud. Kui tahad edasi oodata, vajuta uuesti „Sõida koos“.'}},1000);
+ setTimeout(oota,1500);setInterval(oota,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&MP.on&&!MP.ws&&url){MP.tr=0;MP.conn()}if(!document.hidden)oota()});
+ addEventListener('pagehide',()=>{if(MP.on)send({a:'head'})});
+ // kutse lingiga: /mang/?koos=0 (krossikas) või ?koos=1 (külgvanker)
+ const kq=/[?&]koos=([01])/.exec(location.search);if(kq){const v=+kq[1];if(v!==VEH){setVeh(v);stand();mcSet();vUI();rekT()}try{history.replaceState(null,'',location.pathname)}catch(e){}{const t=setInterval(()=>{if($('load')||window.__hold)return;clearInterval(t);MP.open()},200)}}}
 /* Kõik varjutajad, pildid ja võrgud valmis ENNE mängu, taustal (KHR_parallel_shader_compile). Mängu ajal ei tohi midagi kompileeruda: test lk.py. */
 {const LD=__ld,nap=ms=>new Promise(r=>setTimeout(r,ms));
 setGfx(gq);LD('Valmistan graafikat…',.70);await nap(30);
