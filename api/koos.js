@@ -2770,7 +2770,7 @@ async function redis(cmds) {
     return q.result;
   });
 }
-var T = /* @__PURE__ */ new Map(), kohal = [null, null], viga = (e) => console.error("koos:", e && e.message), paev = () => E + "n:" + (/* @__PURE__ */ new Date()).toISOString().slice(0, 10), kaske = 0, paevas = 0, LUA_V = "redis.call('HSET',KEYS[1],ARGV[1],ARGV[2]) redis.call('EXPIRE',KEYS[1],300) local n=0 if tonumber(ARGV[3])>0 then n=redis.call('INCRBY',KEYS[2],ARGV[3]) redis.call('EXPIRE',KEYS[2],172800) end return {n,redis.call('HGETALL',KEYS[1])}", LUA_O = "local o={} for v=0,1 do local g=tonumber(redis.call('GET',ARGV[1]..'g:'..v) or '1') for i=0,2 do o[v*3+i+1]=redis.call('HGETALL',ARGV[1]..'r:'..v..'.'..(g-i)) end end return o";
+var T = /* @__PURE__ */ new Map(), kohal = [null, null], viga = (e) => console.error("koos:", e && e.message), paev = () => E + "n:" + (/* @__PURE__ */ new Date()).toISOString().slice(0, 10), kaske = 0, paevas = 0, LUA_J = "redis.call('RPUSH',KEYS[1],ARGV[1]) redis.call('LTRIM',KEYS[1],-30,-1) redis.call('EXPIRE',KEYS[1],600) return 1", LUA_V = "redis.call('HSET',KEYS[1],ARGV[1],ARGV[2]) redis.call('EXPIRE',KEYS[1],300) local n=0 if tonumber(ARGV[3])>0 then n=redis.call('INCRBY',KEYS[2],ARGV[3]) redis.call('EXPIRE',KEYS[2],172800) end local c={} if ARGV[4]~='-' then local e=redis.call('LINDEX',KEYS[3],-1) if e and e~=ARGV[4] then c=redis.call('LRANGE',KEYS[3],0,-1) end end return {n,redis.call('HGETALL',KEYS[1]),c}", LUA_O = "local o={} for v=0,1 do local g=tonumber(redis.call('GET',ARGV[1]..'g:'..v) or '1') for i=0,2 do o[v*3+i+1]=redis.call('HGETALL',ARGV[1]..'r:'..v..'.'..(g-i)) end end return o";
 async function lobi(v) {
   let g = kohal[v] ? kohal[v].g : 1;
   if (DB) try {
@@ -2805,6 +2805,40 @@ function teata(R) {
   let L = nimekiri(R);
   for (let m of R.M.values()) saada(m, { a: "tuba", r: R.id, v: R.v, ph: R.ph, me: m.pub, go: R.go, s: now(), max: MAX, min: MIN, ringe: RINGE, L });
 }
+var JU = [{ L: [], tail: "" }, { L: [], tail: "" }], JAEG = 6e5, JIP = /* @__PURE__ */ new Map(), LINK = /https?:|www\.|[\p{L}\p{N}-]\.(com|ee|net|org|ru|info|io|gg|me|tv|xyz|eu|fi|lv|link|site|online|app)(?![\p{L}\p{N}])/iu, ROPP2 = /^(vitu(?!al)|persse|pers(e|est|es)$|lits(i|id|iks)?$|türa(?!n))/, ASE = { 0: "o", 1: "i", 3: "e", 4: "a", 5: "s", 7: "t", "@": "a", $: "s" };
+function ropp(t) {
+  let W = t.toLowerCase().split(/[^\p{L}\p{N}@$]+/u).filter(Boolean), S = [], u = "";
+  for (let w of [...W, "--"])
+    w.length === 1 ? u += w : (u.length > 2 && S.push(u), u = "");
+  return [...W, ...S].some((w) => {
+    let x = new RegExp("\\p{L}", "u").test(w) ? w.replace(/[013457@$]/g, (c) => ASE[c]) : w;
+    return [w, x, x.replace(/(.)\1{2,}/gu, "$1"), x.replace(/(.)\1{2,}/gu, "$1$1")].some((y) => ROPP.test(y) && !/^türan/.test(y) || ROPP2.test(y));
+  });
+}
+var juttu = (v) => JU[v].L.filter((q) => now() - q[1] < JAEG);
+function jutule(v, uued) {
+  let on = new Set(JU[v].L.map((q) => q[0])), L = uued.filter((q) => !on.has(q[0]) && now() - q[1] < JAEG);
+  if (!L.length) return;
+  JU[v].L = [...juttu(v), ...L].sort((a, b) => a[1] - b[1]).slice(-30);
+  let s = JSON.stringify({ a: "jutt", L });
+  for (let R of T.values()) if (R.v === v && R.ph === "ootab") for (let m of R.M.values()) saada(m, s);
+}
+var kiire = (A, n) => {
+  let t = now();
+  for (; A.length && t - A[0] > 1e4; ) A.shift();
+  return A.length >= n ? !0 : (A.push(t), !1);
+};
+function jutt(m, R, ws, t) {
+  if (R.ph !== "ootab" || typeof t != "string") return;
+  let ei = (x) => ws.send(JSON.stringify({ a: "jviga", m: x }));
+  if (t = [...t.normalize("NFC").replace(/[\p{C}\p{Z}\s]+/gu, " ").replace(new RegExp("\\p{M}{3,}", "gu"), "").trim()].slice(0, 140).join(""), !t) return;
+  if (LINK.test(t)) return ei("link");
+  if (ropp(t)) return ei("ropp");
+  for (let [k, A] of JIP) (!A.length || now() - A[A.length - 1] > 1e4) && JIP.delete(k);
+  if (JIP.has(ws.ip) || JIP.set(ws.ip, []), kiire(m.jt = m.jt || [], 5) || kiire(JIP.get(ws.ip), 15)) return ei("kiire");
+  let q = [randomBytes(4).toString("hex"), now(), m.pub, m.n, t];
+  jutule(R.v, [q]), DB && redis([["EVAL", LUA_J, 1, E + "c:" + R.v, JSON.stringify(q)]]).catch(viga), R.rt && !m.ok && now() - R.rt < 18e4 && (m.tl = now(), teata(R), DB && vaheta(R));
+}
 var ring = (m) => m.p ? Math.max(1, Math.min(RINGE, Math.floor(m.p[14]) + 1)) : 1, mitu = (R) => {
   for (let u of R.U.values()) if (now() - u.t < 9e3) return !0;
   return !1;
@@ -2818,8 +2852,8 @@ function vaheta(R) {
   })) : Promise.resolve();
 }
 async function vaheta_(R) {
-  let m2 = mitu(R), L = [...R.M.values()].map((m) => ({ id: m.id, pub: m.pub, j: m.j, n: m.n, nr: m.nr, b: m.b, k: m.k, off: m.off || 0, ph: m.ph, lahkus: m.lahkus || 0, fin: m.fin || 0, ok: m.ok || 0, tl: m.tl, e: ring(m), p: m2 && R.ph === "soit" && m.H.length ? m.H.splice(0) : void 0 })), add = ++kaske % 20 === 0 ? 20 : 0, [[n, h]] = await redis([["EVAL", LUA_V, 2, E + "r:" + R.id, paev(), INST, JSON.stringify({ t: now(), L }), add]]);
-  add && (paevas = +n);
+  let m2 = mitu(R), L = [...R.M.values()].map((m) => ({ id: m.id, pub: m.pub, j: m.j, n: m.n, nr: m.nr, b: m.b, k: m.k, off: m.off || 0, ph: m.ph, lahkus: m.lahkus || 0, fin: m.fin || 0, ok: m.ok || 0, tl: m.tl, e: ring(m), p: m2 && R.ph === "soit" && m.H.length ? m.H.splice(0) : void 0 })), add = ++kaske % 20 === 0 ? 20 : 0, J = JU[R.v], [[n, h, c]] = await redis([["EVAL", LUA_V, 3, E + "r:" + R.id, paev(), E + "c:" + R.v, INST, JSON.stringify({ t: now(), L }), add, R.ph === "ootab" ? J.tail : "-"]]);
+  add && (paevas = +n), c.length && (J.tail = c[c.length - 1], jutule(R.v, c.map((x) => JSON.parse(x))));
   let enne = JSON.stringify(nimekiri(R)), o = {};
   for (let i = 0; i < h.length; i += 2) o[h[i]] = JSON.parse(h[i + 1]);
   for (let k in o) if (k !== "_s" && k !== INST && now() - o[k].t < 9e3) {
@@ -2912,7 +2946,11 @@ async function tule(ws, q) {
       return ws.send('{"a":"viga","m":"tais"}'), null;
     m = { id, pub, j: old ? old.j : now(), ...info, ph: R.ph, ok: old && old.ok || 0, tl: old && old.tl || now(), p: null, H: [], fin: old && old.fin || 0 }, R.M.set(id, m);
   }
-  return m.ws = ws, m.off = 0, m.lahkus = 0, m.R = R, m.seen = now(), ws.m = m, valmis(R), teata(R), DB && vaheta(R), m;
+  if (m.ws = ws, m.off = 0, m.lahkus = 0, m.R = R, m.seen = now(), ws.m = m, valmis(R), teata(R), R.ph === "ootab") {
+    let L = juttu(v);
+    L.length && saada(m, { a: "jutt", L });
+  }
+  return DB && vaheta(R), m;
 }
 var server = http.createServer(async (req, res) => {
   let o = [[], []], soit = [[], []], jaga = (v, L, onSoit) => {
@@ -2951,7 +2989,7 @@ wss.on("connection", (ws, req) => {
     let k = IPD.get(ip) - 1;
     k > 0 ? IPD.set(ip, k) : IPD.delete(ip);
   }), c_ > 24) return ws.close();
-  ws.arv = 0, ws.akna = now(), ws.on("error", () => {
+  ws.ip = ip, ws.arv = 0, ws.akna = now(), ws.on("error", () => {
   }), ws.on("pong", () => {
     ws.m && (ws.m.seen = now());
   }), ws.on("message", async (d) => {
@@ -2984,6 +3022,7 @@ wss.on("connection", (ws, req) => {
       R.ph === "soit" && pakettOk(q.d) && (m.p = q.d, m.uus = 1, mitu(R) && m.H.length < 20 && m.H.push(q.d));
     else if (q.a === "go")
       R.ph === "ootab" && (m.ok = q.v === 0 ? 0 : 1, valmis(R), teata(R), DB && vaheta(R));
+    else if (q.a === "jutt") jutt(m, R, ws, q.t);
     else if (q.a === "fin") {
       let t = now() - R.go;
       R.ph === "soit" && !m.fin && t > RINGE * 5e4 && Number.isFinite(q.t) && (m.fin = Math.abs(q.t - t) < 4e3 ? Math.round(q.t) : t, teata(R), DB && vaheta(R));
