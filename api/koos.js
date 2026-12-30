@@ -2761,7 +2761,7 @@ var require_ws = __commonJS({
 });
 
 // koos.src.js
-var http = require("http"), { WebSocketServer } = require_ws(), { randomBytes, createHash } = require("crypto"), E = process.env.VERCEL_ENV === "production" ? "kk:" : "kkt:", INST = randomBytes(4).toString("hex"), MAX = 8, MIN = 2, RINGE = 3, PIK = 16, VARV = ["valge", "punane", "sinine", "roheline", "kollane", "must"], RIIE = ["pruun", "punane", "sinine", "roheline", "roosa", "must"], ROPP = /(vitt|putsi|munn(?!a)|türa|tyra|perse$|hoor(?!u)|^lits$|pede(?!r|l)|fuck|shit|cunt|nigg|bitch|whore|pussy|dick(?!s|e|i)|penis|porn|hitler|nazi|бля|хуй|пизд|ебан|ебат|^сука$|blyat|pizd|^huj)/i, PIIR = [2e6, 400, 200, 400, 20, 20, 20, 60, 5, 2, 10, 5, 1e6, 7, 9, 10], pakettOk = (d) => Array.isArray(d) && d.length === PIK && d.every((x, i) => Number.isFinite(x) && Math.abs(x) <= PIIR[i]) && d[12] >= 0 && Number.isInteger(d[12]) && d[13] >= 0 && Number.isInteger(d[13]), sha = (s) => createHash("sha256").update(s).digest("hex"), now = () => Date.now(), DB = !!(process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN);
+var http = require("http"), { WebSocketServer } = require_ws(), { randomBytes, createHash } = require("crypto"), E = process.env.VERCEL_ENV === "production" ? "kk:" : "kkt:", INST = randomBytes(4).toString("hex"), MAX = 8, MIN = 2, RINGE = 3, PIK = 16, OOTA = 6e4, VARV = ["valge", "punane", "sinine", "roheline", "kollane", "must"], RIIE = ["pruun", "punane", "sinine", "roheline", "roosa", "must"], ROPP = /(vitt|putsi|munn(?!a)|türa|tyra|perse$|hoor(?!u)|^lits$|pede(?!r|l)|fuck|shit|cunt|nigg|bitch|whore|pussy|dick(?!s|e|i)|penis|porn|hitler|nazi|бля|хуй|пизд|ебан|ебат|^сука$|blyat|pizd|^huj)/i, PIIR = [2e6, 400, 200, 400, 20, 20, 20, 60, 5, 2, 10, 5, 1e6, 7, 9, 10], pakettOk = (d) => Array.isArray(d) && d.length === PIK && d.every((x, i) => Number.isFinite(x) && Math.abs(x) <= PIIR[i]) && d[12] >= 0 && Number.isInteger(d[12]) && d[13] >= 0 && Number.isInteger(d[13]), sha = (s) => createHash("sha256").update(s).digest("hex"), now = () => Date.now(), DB = !!(process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN);
 async function redis(cmds) {
   let r = await fetch(process.env.KV_REST_API_URL.replace(/\/$/, "") + "/pipeline", { method: "POST", headers: { authorization: "Bearer " + process.env.KV_REST_API_TOKEN, "content-type": "application/json" }, body: JSON.stringify(cmds), signal: AbortSignal.timeout(4e3) });
   if (!r.ok) throw new Error("andmebaas " + r.status);
@@ -2796,7 +2796,7 @@ function koik(R) {
 }
 function nimekiri(R) {
   let L = koik(R).filter((m) => R.ord ? R.ord.includes(m.pub) : elus(m));
-  return R.ord && L.sort((a, b) => R.ord.indexOf(a.pub) - R.ord.indexOf(b.pub)), L.map((m, i) => [m.pub, m.n, m.nr, m.b, m.k, R.ord ? R.ord.indexOf(m.pub) : i, m.lahkus || !elus(m) ? 1 : 0, m.fin || 0]);
+  return R.ord && L.sort((a, b) => R.ord.indexOf(a.pub) - R.ord.indexOf(b.pub)), L.map((m, i) => [m.pub, m.n, m.nr, m.b, m.k, R.ord ? R.ord.indexOf(m.pub) : i, m.lahkus || !elus(m) ? 1 : 0, m.fin || 0, m.ok ? 1 : 0, R.rt && !m.ok ? Math.max(R.rt, m.tl || 0) + OOTA : 0]);
 }
 var saada = (m, o) => {
   m.ws && m.ws.readyState === 1 && m.ws.send(typeof o == "string" ? o : JSON.stringify(o));
@@ -2818,7 +2818,7 @@ function vaheta(R) {
   })) : Promise.resolve();
 }
 async function vaheta_(R) {
-  let m2 = mitu(R), L = [...R.M.values()].map((m) => ({ id: m.id, pub: m.pub, j: m.j, n: m.n, nr: m.nr, b: m.b, k: m.k, off: m.off || 0, ph: m.ph, lahkus: m.lahkus || 0, fin: m.fin || 0, p: m2 && R.ph === "soit" && m.H.length ? m.H.splice(0) : void 0 })), add = ++kaske % 20 === 0 ? 20 : 0, [[n, h]] = await redis([["EVAL", LUA_V, 2, E + "r:" + R.id, paev(), INST, JSON.stringify({ t: now(), L }), add]]);
+  let m2 = mitu(R), L = [...R.M.values()].map((m) => ({ id: m.id, pub: m.pub, j: m.j, n: m.n, nr: m.nr, b: m.b, k: m.k, off: m.off || 0, ph: m.ph, lahkus: m.lahkus || 0, fin: m.fin || 0, ok: m.ok || 0, tl: m.tl, p: m2 && R.ph === "soit" && m.H.length ? m.H.splice(0) : void 0 })), add = ++kaske % 20 === 0 ? 20 : 0, [[n, h]] = await redis([["EVAL", LUA_V, 2, E + "r:" + R.id, paev(), INST, JSON.stringify({ t: now(), L }), add]]);
   add && (paevas = +n);
   let enne = JSON.stringify(nimekiri(R)), o = {};
   for (let i = 0; i < h.length; i += 2) o[h[i]] = JSON.parse(h[i + 1]);
@@ -2835,7 +2835,7 @@ async function vaheta_(R) {
       break;
     }
   }
-  o._s && R.ph === "ootab" ? (soidab(R, o._s), teata(R)) : JSON.stringify(nimekiri(R)) !== enne && teata(R);
+  valmis(R), o._s && R.ph === "ootab" ? (soidab(R, o._s), teata(R)) : JSON.stringify(nimekiri(R)) !== enne && teata(R);
 }
 var uusTuba = (v, g) => ({ id: v + "." + g, v, g, ph: "ootab", go: 0, ord: null, M: /* @__PURE__ */ new Map(), U: /* @__PURE__ */ new Map(), J: [], sync: 0 });
 function soidab(R, s) {
@@ -2843,10 +2843,15 @@ function soidab(R, s) {
   for (let m of R.M.values())
     m.ph = "soit", m.H = [];
 }
+function valmis(R) {
+  if (R.ph !== "ootab") return;
+  let L = koik(R).filter(elus), n = L.filter((m) => m.ok).length;
+  L.length >= MIN && n === L.length ? start(R) : R.rt = n >= 2 ? R.rt || now() : 0;
+}
 async function start(R) {
   if (R.ph !== "ootab" || R.stardib) return;
   let L = koik(R).filter(elus);
-  if (L.length < MIN) return;
+  if (L.length < MIN || !L.every((m) => m.ok)) return;
   R.stardib = 1;
   let s = { ph: "soit", go: now() + 8e3 + Math.floor(Math.random() * 2500), ord: L.slice(0, MAX).map((m) => m.pub) };
   if (DB) try {
@@ -2863,7 +2868,7 @@ async function start(R) {
 }
 function lahku(m, kohe) {
   let R = m.R;
-  R && (m.ws = null, kohe && R.ph === "ootab" ? R.M.delete(m.id) : (m.off = now(), kohe && (m.lahkus = 1)), teata(R), DB && vaheta(R));
+  R && (m.ws = null, kohe && R.ph === "ootab" ? R.M.delete(m.id) : (m.off = now(), kohe && (m.lahkus = 1)), valmis(R), teata(R), DB && vaheta(R));
 }
 async function tule(ws, q) {
   let id = String(q.id || ""), v = q.v === 1 ? 1 : 0, n = typeof q.n == "string" ? q.n.normalize("NFC").replace(/\s+/g, " ").trim() : "";
@@ -2895,28 +2900,29 @@ async function tule(ws, q) {
     let L = koik(R).filter(elus), old = L.find((x) => x.id === id);
     if (!old && R.ph === "ootab" && L.length >= MAX)
       return ws.send('{"a":"viga","m":"tais"}'), null;
-    m = { id, pub, j: old ? old.j : now(), ...info, ph: R.ph, p: null, H: [], fin: old && old.fin || 0 }, R.M.set(id, m);
+    m = { id, pub, j: old ? old.j : now(), ...info, ph: R.ph, ok: old && old.ok || 0, tl: old && old.tl || now(), p: null, H: [], fin: old && old.fin || 0 }, R.M.set(id, m);
   }
-  return m.ws = ws, m.off = 0, m.lahkus = 0, m.R = R, m.seen = now(), ws.m = m, teata(R), DB && vaheta(R), m;
+  return m.ws = ws, m.off = 0, m.lahkus = 0, m.R = R, m.seen = now(), ws.m = m, valmis(R), teata(R), DB && vaheta(R), m;
 }
 var server = http.createServer(async (req, res) => {
-  let o = [0, 0];
+  let o = [[], []], rida = (m) => [m.n, m.nr, m.b];
   try {
     if (DB) {
       let [h] = await redis([["EVAL", LUA_O, 0, E]]);
       o = h.map((a) => {
-        let s = /* @__PURE__ */ new Set();
-        for (let i = 0; i < a.length; i += 2) if (a[i] !== "_s") {
+        let s = /* @__PURE__ */ new Map(), soit = 0;
+        for (let i = 0; i < a.length; i += 2) if (a[i] === "_s") soit = 1;
+        else {
           let u = JSON.parse(a[i + 1]);
-          if (now() - u.t < 9e3) for (let m of u.L) m.off || s.add(m.id);
+          if (now() - u.t < 9e3) for (let m of u.L) m.off || s.set(m.id, m);
         }
-        return s.size;
+        return soit ? [] : [...s.values()].sort((x, y) => x.j - y.j).map(rida);
       });
-    } else o = kohal.map((R) => R ? koik(R).filter(elus).length : 0);
+    } else o = kohal.map((R) => R ? koik(R).filter(elus).map(rida) : []);
   } catch (e) {
     viga(e);
   }
-  res.setHeader("content-type", "application/json"), res.setHeader("cache-control", /[?&]ootab\b/.test(req.url) ? "public, max-age=0, s-maxage=10" : "no-store"), res.end(JSON.stringify({ ootab: o }));
+  res.setHeader("content-type", "application/json"), res.setHeader("cache-control", /[?&]ootab\b/.test(req.url) ? "public, max-age=0, s-maxage=10" : "no-store"), res.end(JSON.stringify({ ootab: o.map((x) => x.length), kes: o }));
 }), wss = new WebSocketServer({ server, maxPayload: 2048, perMessageDeflate: !1, verifyClient: ({ origin, req }) => {
   try {
     return !origin || new URL(origin).host === (req.headers["x-forwarded-host"] || req.headers.host);
@@ -2961,7 +2967,8 @@ wss.on("connection", (ws, req) => {
     let R = m.R;
     if (q.a === "p")
       R.ph === "soit" && pakettOk(q.d) && (m.p = q.d, m.uus = 1, mitu(R) && m.H.length < 20 && m.H.push(q.d));
-    else if (q.a === "go") start(R);
+    else if (q.a === "go")
+      R.ph === "ootab" && (m.ok = q.v === 0 ? 0 : 1, valmis(R), teata(R), DB && vaheta(R));
     else if (q.a === "fin") {
       let t = now() - R.go;
       R.ph === "soit" && !m.fin && t > RINGE * 5e4 && Number.isFinite(q.t) && (m.fin = Math.abs(q.t - t) < 4e3 ? Math.round(q.t) : t, teata(R), DB && vaheta(R));
@@ -3004,7 +3011,17 @@ setInterval(() => {
       }
       lahku(m);
     }
-    for (let m of [...R.M.values()]) m.off && R.ph === "ootab" && t - m.off > 4e3 && (R.M.delete(m.id), teata(R));
+    for (let m of [...R.M.values()]) if (R.ph === "ootab" && (m.off ? t - m.off > 4e3 : R.rt && !m.ok && t > Math.max(R.rt, m.tl) + OOTA)) {
+      if (R.M.delete(m.id), m.ws) {
+        let w = m.ws;
+        w.m = null;
+        try {
+          w.send('{"a":"viga","m":"ootas"}'), w.close();
+        } catch {
+        }
+      }
+      valmis(R), teata(R), DB && vaheta(R);
+    }
     if (R.ph === "soit" && el.length) {
       let D = {}, n = 0;
       for (let m of R.M.values()) m.uus && (D[m.pub] = m.p, m.uus = 0, n++);
