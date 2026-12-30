@@ -6,6 +6,8 @@
 const { createHash, randomBytes } = require('crypto');
 const E = process.env.VERCEL_ENV === 'production' ? 'kr:' : 'krt:', TOP = 50;
 const VARV = ['valge', 'punane', 'sinine', 'roheline', 'kollane', 'must'], RIIE = ['pruun', 'punane', 'sinine', 'roheline', 'roosa', 'must'];
+// tühistatud ringid [nimi väikeste tähtedega, sõiduk, aeg ms]: tabelis ei näidata; sama sõitja uus aeg asendab selle. Tagasi panemiseks kustuta rida siit.
+const TYHI = [['markkop', 0, 60520]], tyhi = (id, v, t) => TYHI.some(q => q[0] === id && q[1] === v && q[2] === +t);
 const PEIDA = []; // siia väikeste tähtedega nimed, mida tabelis näidata ei tohi
 const ROPP = /(vitt|putsi|munn(?!a)|türa|tyra|perse$|hoor(?!u)|^lits$|pede(?!r|l)|fuck|shit|cunt|nigg|bitch|whore|pussy|dick(?!s|e|i)|penis|porn|hitler|nazi|бля|хуй|пизд|ебан|ебат|^сука$|blyat|pizd|^huj)/i;
 const RAADIUS = 130, SAMM = 32, FIN = [-339, 576]; // detsimeetrites
@@ -21,9 +23,9 @@ async function redis(cmds) {
   return (await r.json()).map(q => { if (q.error) throw new Error(q.error); return q.result; });
 }
 async function tabel() {
-  const z = await redis([0, 1].map(v => ['ZRANGE', E + 'z:' + v, 0, TOP - 1, 'WITHSCORES'])), nimed = z.map(a => a.filter((_, i) => !(i % 2)));
+  const z = await redis([0, 1].map(v => ['ZRANGE', E + 'z:' + v, 0, TOP - 1 + TYHI.length, 'WITHSCORES'])), nimed = z.map(a => a.filter((_, i) => !(i % 2)));
   const q = [0, 1].filter(v => nimed[v].length), h = q.length ? await redis(q.map(v => ['HMGET', E + 'h:' + v, ...nimed[v]])) : [];
-  return [0, 1].map(v => { const a = h[q.indexOf(v)] || []; return nimed[v].map((n, i) => { let d = {}; try { d = JSON.parse(a[i]) || {}; } catch (e) {} return { n: d.n || n, t: z[v][i * 2 + 1] / 1000, nr: d.nr || 0, b: d.b, k: d.k }; }).filter(r => !PEIDA.includes(r.n.toLowerCase())); });
+  return [0, 1].map(v => { const a = h[q.indexOf(v)] || []; return nimed[v].map((n, i) => { if (tyhi(n, v, z[v][i * 2 + 1])) return null; let d = {}; try { d = JSON.parse(a[i]) || {}; } catch (e) {} return { n: d.n || n, t: z[v][i * 2 + 1] / 1000, nr: d.nr || 0, b: d.b, k: d.k }; }).filter(r => r && !PEIDA.includes(r.n.toLowerCase())).slice(0, TOP); });
 }
 /* Kas jälg on päris ring? 10 punkti sekundis; kiirus usutav, kõik raja punktid järjest läbitud, algus ja lõpp finišis. */
 function ringOk(v, t, p) {
@@ -52,7 +54,7 @@ module.exports = async function (req, res) {
     if (!b || typeof b !== 'object') return vasta(400, { viga: 'server' });
     const nimi = typeof b.n === 'string' ? b.n.normalize('NFC').replace(/\s+/g, ' ').trim() : '', id = nimi.toLowerCase(), v = b.v === 1 ? 1 : 0;
     if (!/^[\p{L}\p{N}][\p{L}\p{N} ._-]{0,14}[\p{L}\p{N}]$/u.test(nimi) || ROPP.test(nimi.replace(/[ ._-]/g, '')) || PEIDA.includes(id)) return vasta(400, { viga: 'nimi' });
-    if (!ringOk(v, b.t, b.p)) return vasta(400, { viga: 'aeg' });
+    if (!ringOk(v, b.t, b.p) || tyhi(id, v, b.t)) return vasta(400, { viga: 'aeg' });
     const ip = sha('krossimang' + String(req.headers['x-forwarded-for'] || '').split(',')[0]), rl = E + 'rl:' + ip + ':' + Math.floor(Date.now() / 60000);
     let voti = (/(?:^|;\s*)krossi=([0-9a-f]{48})(?:;|$)/.exec(req.headers.cookie || '') || [])[1]; if (!voti) voti = randomBytes(24).toString('hex');
     const om = sha(voti), vana = typeof b.vana === 'string' ? b.vana.toLowerCase().slice(0, 16) : '';
@@ -65,9 +67,11 @@ module.exports = async function (req, res) {
       c.push(['HDEL', E + 'om', vana]); await redis(c);
     }
     const nr = Number.isInteger(b.nr) && b.nr > 0 && b.nr < 1000 ? b.nr : 0, rida = JSON.stringify({ n: nimi, nr, b: VARV.includes(b.b) ? b.b : VARV[0], k: RIIE.includes(b.k) ? b.k : RIIE[0], d: new Date().toISOString().slice(0, 10) });
+    if (enne !== null && tyhi(id, v, enne)) { await redis([['ZREM', E + 'z:' + v, id]]); enne = null; }
     if (enne === null || b.t <= +enne) await redis([['ZADD', E + 'z:' + v, 'LT', b.t, id], ['HSET', E + 'h:' + v, id, rida]]); // aeglasem ring ei muuda midagi
     const [koht, aeg] = await redis([['ZRANK', E + 'z:' + v, id], ['ZSCORE', E + 'z:' + v, id]]);
-    return vasta(200, { koht: koht + 1, t: aeg / 1000, s: await tabel() });
+    const s = await tabel(), kk = s[v].findIndex(q => q.n.toLowerCase() === id); // tühistatud read kohta ei võta
+    return vasta(200, { koht: kk >= 0 ? kk + 1 : koht + 1, t: aeg / 1000, s });
   } catch (e) { console.error('edetabel:', e && e.message); return vasta(503, { viga: 'server' }); }
 };
 module.exports.ringOk = ringOk;
