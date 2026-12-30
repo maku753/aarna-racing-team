@@ -116,6 +116,12 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:1
 .low .set{grid-template-columns:58px 134px minmax(0,1fr)}.low .sw{grid-column:2/4}.low label[for=nm]{display:none}.low .set>#nmS{grid-column:1/4}.low .go,.low .opt{min-height:46px}.low .foot .lnk{min-height:36px}.low #panel{padding-top:4px;padding-bottom:2px}
 .low h1{font-size:22px;margin-bottom:4px}.low .rek{margin-top:3px}
 .rek2{display:block;font-size:.85em;color:#fff;font-weight:500;opacity:.85}
+#klv{position:fixed;inset:0;z-index:4;background:#0b0a08;display:flex;flex-direction:column;gap:7px;padding:calc(6px + var(--st)) calc(10px + var(--sr)) calc(8px + var(--sb)) calc(10px + var(--sl));touch-action:none}#klv[hidden]{display:none}
+#klU{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 4px}#klU #juL{max-height:none;touch-action:pan-y}#klU #juL *{touch-action:pan-y}#klS{font-weight:600;font-size:16px;color:#cfc8ba}#klS:empty{display:none}
+#klR{display:flex;gap:8px;flex:none}#klX{width:46px;height:46px;border-radius:50%;padding:0;background:#ffffff1c;display:grid;place-items:center;flex:none}#klX svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+#klT{flex:1;min-width:0;height:46px;border-radius:12px;border:2px solid #fff;background:#1b1916;padding:0 14px;font:600 18px/42px Barlow,system-ui,sans-serif;white-space:pre;overflow:hidden}#klT .tyhi{color:#a9a294}#klT i{display:inline-block;width:2px;height:22px;margin:0 1px;vertical-align:-5px;background:var(--gold);animation:klc 1s steps(2) infinite}@keyframes klc{to{opacity:0}}
+#klK{flex:0 0 55%;display:flex;flex-direction:column;gap:6px}#klK>div{flex:1 1 0;min-height:0;display:flex;gap:5px}#klK button{flex:2 1 0;min-width:0;min-height:0;padding:0;border-radius:8px;background:#3d3a33;font:600 20px/1 Barlow,system-ui,sans-serif;touch-action:none}#klK svg{width:24px;height:24px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#klK .w{flex-grow:3;background:#26241f;font-size:17px}#klK .sp{flex-grow:12}#klK .ok{flex-grow:5;background:var(--gold);color:#0b0a08;font-weight:800;font-size:18px}#klK .sees{background:#fff;color:#14120e}#klK .lk{background:var(--gold);color:#14120e}#klK button.on{background:#fff;color:#14120e}#klK.ln button{font-size:26px;flex-grow:2}#klK.ln .ok{font-size:18px}
 /* ============ SÕIDA KOOS ============ */
 .row.r3 .go{flex:1 1 150px}#bKoos{flex:1 1 150px;background:#fff;color:#14120e;font-weight:800}#bKoos{position:relative}#koN{position:absolute;right:4px;top:-11px;padding:4px 9px;border-radius:12px;background:#1f7a37;color:#fff;font-size:14px;font-weight:600}#koN[hidden]{display:none}
 #koR{margin:12px 0 0;font-size:15px;color:#d9c79b}.koi{font-size:16px;line-height:1.4;margin:0 0 12px}.koS{margin:12px 0 14px;font-weight:600;color:#fff;min-height:1.4em}.koS.bad{color:#ffb199}
@@ -156,6 +162,7 @@ section[data-v=koos]:not([hidden]),#tul>div{display:flex;flex-direction:column;m
   <button data-k="gas">Gaas</button>
 </div>
 <div id="tul" hidden><div><h2 id="tulH">Tulemused</h2><ol class="tb" id="tulL"></ol><div class="row"><button class="go" id="tulU">Uus sõit</button><button class="opt" id="tulM">Peamenüü</button></div></div></div>
+<div id="klv" hidden><div id="klU"><p id="klS"></p></div><div id="klR"><button id="klX" aria-label="Sulge klaviatuur"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="klT" role="textbox"></div></div><div id="klK"></div></div>
 <div id="menu"><div id="panel">
 <section data-v="algus">
   <h1>Järve krossirada</h1>
@@ -220,7 +227,7 @@ section[data-v=koos]:not([hidden]),#tul>div{display:flex;flex-direction:column;m
 <script>
 window.__as=(async()=>{const l=document.getElementById('load'),bad=m=>{l.textContent=m;return new Promise(()=>{})};
 if(!(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('importmap')&&window.DecompressionStream))return bad('Mäng vajab uuemat brauserit. Uuenda telefoni või brauseri tarkvara ja proovi uuesti.');
-try{const r=await fetch('andmed.js?v=115de28df2');if(!r.ok)throw 0;const n=15693680,d=r.body.getReader(),p=[];let k=0;for(;;){const q=await d.read();if(q.done)break;p.push(q.value);k+=q.value.length;__ld('Laen rada… '+Math.min(99,Math.round(k/n*100))+' %',.02+.56*Math.min(1,k/n))}
+try{const r=await fetch('andmed.js?v=ae77ab8cc3');if(!r.ok)throw 0;const n=15760824,d=r.body.getReader(),p=[];let k=0;for(;;){const q=await d.read();if(q.done)break;p.push(q.value);k+=q.value.length;__ld('Laen rada… '+Math.min(99,Math.round(k/n*100))+' %',.02+.56*Math.min(1,k/n))}
 const u=URL.createObjectURL(new Blob(p,{type:'text/javascript'}));await new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.append(s)});URL.revokeObjectURL(u);__ld('Panen raja kokku…',.60)}
 catch(e){l.innerHTML='<div>Raja laadimine katkes.<br><button class="go" style="margin-top:14px" onclick="location.reload()">Proovi uuesti</button></div>';return new Promise(()=>{})}})();
 </script>
@@ -1599,7 +1606,7 @@ const RM=(()=>{const A=touch?640:1280,U_=A/16;
     for(const o of L){const k=o.material.kk,g=o.geometry;if(o.isSkinnedMesh){it.push({g,k,mp:o.skeleton.bones.map((q,i)=>B_(q,o.skeleton.boneInverses[i].clone()))});o.parent.remove(o)}else if(!o.matrixAutoUpdate){it.push({g,k,b:B_(o)});o.visible=false}else{o.updateMatrix();it.push({g,k,b:B_(o.parent),m:o.matrix.clone()});o.parent.remove(o)}}return{bones,inv,it}}
   const grid=(ix,p,c)=>{const m=new Map(),r=[],f=i=>{const k=Math.round(p.getX(i)/c)+','+Math.round(p.getY(i)/c)+','+Math.round(p.getZ(i)/c);if(!m.has(k))m.set(k,i);return m.get(k)};for(let i=0;i<ix.length;i+=3){const a=f(ix[i]),b=f(ix[i+1]),d=f(ix[i+2]);if(a!==b&&b!==d&&a!==d)r.push(a,b,d)}return r};
   function kokku(it,lod){const P=[],N=[],T=[],C=[],S=[],W=[],I=[],v=V3(),n=V3(),nm=new T3.Matrix3(),c=new T3.Color();let o=0;
-    for(const q of it){const g=q.g,at=g.attributes,gi=GEO.indexOf(g),mp=g.userData.mp,M=MM[q.k],tl=M[3]&&at.uv&&TL[q.k]||(q.k==='glove'?GL:WH),tx=tl!==WH&&tl!==GL;let ix=gi>=0?KA[gi][lod]:g.index?g.index.array:Uint32Array.from({length:at.position.count},(_,i)=>i);if(gi>=0&&mp)ix=ix.map(i=>mp[i]);if(gi<0)ix=grid(ix,at.position,lod?.05:touch?.012:.006);
+    for(const q of it){const g=q.g,at=g.attributes,gi=GEO.indexOf(g),mp=g.userData.mp,M=MM[q.k],tl=M[3]&&at.uv&&TL[q.k]||(q.k==='glove'?GL:WH),tx=tl!==WH&&tl!==GL;let ix=gi>=0?KA[gi][lod]:g.index?g.index.array:Uint32Array.from({length:at.position.count},(_,i)=>i);if(gi>=0&&mp)ix=ix.map(i=>mp[i]);if(gi<0)ix=grid(ix,at.position,lod?.02:touch?.012:.006);
       const to=new Int32Array(at.position.count).fill(-1);c.set(q.k==='glove'?0xffffff:M[0]);if(q.m)nm.getNormalMatrix(q.m);const met=M[2]>.7?.80:1,jr=q.k==='jersey';
       for(const i of ix){if(to[i]<0){to[i]=o++;v.fromBufferAttribute(at.position,i);n.fromBufferAttribute(at.normal,i);const a=at.color?at.color.getW(i):1,sh=(.74+.26*a)*(.6+.4*a)*met,md=clamp((.62-v.y)*.8,0,.42)*(.55+.45*Math.sin(i*12.9898)**2)*(q.b!==undefined||/boot|pants/.test(q.k)?1:0);if(q.m){v.applyMatrix4(q.m);n.applyMatrix3(nm).normalize()}
           P.push(v.x,v.y,v.z);N.push(n.x*127,n.y*127,n.z*127);const[x,y,w,h]=tl,u0=tx?clamp(at.uv.getX(i),.004,.996):.5,v0=tx?clamp(at.uv.getY(i),.004,.996):.5;T.push((x+u0*w)/16*65535,(1-(y+(1-v0)*h)/16)*65535);
@@ -1625,6 +1632,29 @@ const RM=(()=>{const A=touch?640:1280,U_=A/16;
     paint(){const j=jobs.shift();if(!j)return false;const[r,k,l,f]=j;if(r.liv!==k)return true;const o=[LIV.b,LIV.k,LIV.n];LIV.b=l.b;LIV.k=l.k;LIV.n=[String(l.nr),String(l.nr)];try{f()}finally{[LIV.b,LIV.k,LIV.n]=o}return true},
     get ootel(){return jobs.length}}})();
 
+/* OMA KLAVIATUUR. Kui telefon on püsti, aga pilt külili (iPhone, pööramine lukus), tuleks telefoni enda klaviatuur mängu suhtes risti ja veebileht seda pöörata ei saa.
+   Seepärast joonistab mäng siis klaviatuuri ise, mänguga ühtpidi. Kui telefon on päriselt külili, jääb telefoni enda klaviatuur. */
+const KLV=(()=>{const box=$('klv'),K=$('klK'),T=$('klT'),U=$('klU'),
+  SH='<svg viewBox="0 0 24 24"><path d="M12 4l8 8h-4.5v7h-7v-7H4z"/></svg>',BK='<svg viewBox="0 0 24 24"><path d="M9 6h11v12H9l-6-6zM12.5 9.5l5 5m0-5l-5 5"/></svg>',
+  L={abc:['qwertyuiopüõ','asdfghjklöä','^zxcvbnm,.<','#?_!*'],num:['1234567890','-/:;()&@"\'','+=šž👍😂🔥🏁<','#,_.*'],ln:['12345<','67890*'],nimi:['qwertyuiopüõ','asdfghjklöä','^zxcvbnm-.<','#_*'],nnum:['1234567890','šž-.<','#_*']};
+  let el=null,tx='',lay='abc',sh=0,ok_=null,rep=0,max=99;
+  const tahed=()=>lay==='abc'||lay==='nimi',nool=()=>{sh=tx?sh>1?2:0:sh||1},
+  joon=()=>{K.textContent='';K.className=lay;for(const r of L[lay]){const d=document.createElement('div');for(const c of r){const b=document.createElement('button');b.type='button';b.dataset.c=c;if(c==='^'||c==='<'){b.innerHTML=c==='^'?SH:BK;b.className='w'+(c==='^'&&sh?sh>1?' lk':' sees':'');b.setAttribute('aria-label',c==='^'?'Suurtäht':'Kustuta')}else if(c==='#'){b.textContent=tahed()?'123':'abc';b.className='w'}else if(c==='_'){b.className='sp';b.setAttribute('aria-label','Tühik')}else if(c==='*'){b.textContent=el.id==='juT'?'Saada':'Valmis';b.className='ok'}else b.textContent=sh&&tahed()?c.toUpperCase():c;d.append(b)}K.append(d)}},
+  /* suurtähe vahetus samadel nuppudel: nuppu, millel sõrm on, ei tohi lehelt ära võtta, muidu ei saa teada, millal sõrm tõusis */
+  suur=()=>{for(const b of K.querySelectorAll('button')){const c=b.dataset.c;if(c==='^')b.className='w'+(sh?sh>1?' lk':' sees':'');else if(/^\p{L}$/u.test(c))b.textContent=sh&&tahed()?c.toUpperCase():c}},
+  naita=()=>{T.textContent='';const a=document.createElement('span'),c=document.createElement('i');a.textContent=tx||el.placeholder;if(!tx){a.className='tyhi';T.append(c,a)}else T.append(a,c);T.scrollLeft=1e6},
+  vajuta=c=>{if(c==='^')sh=(sh+1)%3;else if(c==='#'){lay={abc:'num',num:'abc',nimi:'nnum',nnum:'nimi'}[lay];joon();return}else{if(c==='<')tx=[...tx].slice(0,-1).join('');else{const x=c==='_'?' ':sh&&tahed()?c.toUpperCase():c;if((tx+x).length<=max)tx+=x}nool();if(el.id==='juT')el.value=tx;naita()}suur()},
+  lahti=()=>{clearInterval(rep);rep=0;for(const b of K.querySelectorAll('.on'))b.classList.remove('on')};
+  K.onpointerdown=e=>{e.preventDefault();try{if(e.target.closest('button')&&e.target.closest('button').dataset.c!=='*')K.setPointerCapture(e.pointerId)}catch(x){}const b=e.target.closest('button');if(!b||b.dataset.c==='*')return;const c=b.dataset.c,r=[...K.children].indexOf(b.parentNode),n=[...b.parentNode.children].indexOf(b);vajuta(c);const q=K.children[r]&&K.children[r].children[n];lahti();if(q)q.classList.add('on');if(c==='<'){let k=0;rep=setInterval(()=>{if(++k>5){if(tx)vajuta('<');else lahti()}},80)}};
+  addEventListener('pointerup',lahti);addEventListener('pointercancel',lahti);
+  K.onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.c==='*'){const o=el,f=ok_;o.value=tx;kinni();f?f():o.dispatchEvent(new Event('change'))}};$('klX').onclick=()=>kinni();
+  function kinni(){if(!el)return;lahti();if(el.id==='juT')$('jutt').prepend($('juL'));el=null;box.hidden=true}
+  /* e = lahter, f = mida teha nupuga Saada (muidu loeb lahter ise, nagu oleks kirjutamine lõppenud) */
+  function ava(e,f){el=e;ok_=f;tx=e.id==='nr'?'':e.value;max=e.maxLength>0?e.maxLength:99;lay=e.id==='nr'?'ln':e.id==='nm'?'nimi':'abc';sh=tx?0:1;$('klS').textContent=e.id==='juT'?'':e.id==='nr'?'Sõidunumber (praegu '+e.value+')':'Sinu nimi';box.hidden=false;if(e.id==='juT'){U.append($('juL'));$('juL').scrollTop=1e6}joon();naita()}
+  /* lahter ei tohi telefoni klaviatuuri avada, kui mäng kasutab enda oma */
+  const seo=(e,f)=>{if(!touch)return;const lk=()=>{e.readOnly=ROT};e.addEventListener('pointerdown',lk);e.addEventListener('mousedown',q=>{if(ROT)q.preventDefault()});e.addEventListener('focus',()=>{if(ROT)e.blur()});e.addEventListener('click',q=>{if(ROT){q.preventDefault();ava(e,f)}});lk()};
+  seo($('nm'));seo($('nr'));return{ava,kinni,seo,get lahti(){return!!el}}})();
+
 {const host=location.hostname,url=/(^|\.)aarnaracingteam\.com$|\.vercel\.app$|^localhost$/.test(host)?(location.protocol==='https:'?'wss://':'ws://')+location.host+'/api/koos':null,N_=$('nimed'),pn=()=>performance.now();
  let id='';try{id=sessionStorage.getItem('jarve-koos')||''}catch(e){}if(!/^[0-9a-f]{24}$/.test(id)){id=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');try{sessionStorage.setItem('jarve-koos',id)}catch(e){}}
  const S=(m,bad)=>{const e=$('koS');if(e.textContent!==m)e.textContent=m;e.classList.toggle('bad',!!bad)},send=o=>{const s=typeof o==='string'?o:JSON.stringify(o);let n=0;for(const w of[MP.ws,MP.w0])if(w&&w.readyState===1){w.send(s);n++}return n},len=()=>TR.N*TR.ds;
@@ -1637,12 +1667,13 @@ const RM=(()=>{const A=touch?640:1280,U_=A/16;
   ytle(s){jS.textContent=s;clearTimeout(jt);jt=setTimeout(()=>jS.textContent='',5000)},
   saada(x){x=x.trim();if(!x)return false;const w=MP.ws;if(!w||w.readyState!==1||MP.ph!=='ootab'){JT.ytle('Ühendust ei ole. Proovi kohe uuesti.');return false}jV=x;jS.textContent='';w.send(JSON.stringify({a:'jutt',t:x}));jA=true;return true},
   /* telefonis katab klaviatuur poole ekraanist: kirjutamise ajal on jutt lühike ja vaba serva ääres */
-  klav(){const b=document.body;if(!b.classList.contains('ph')||document.activeElement!==jI){jP.classList.remove('kl');jP.style.cssText='';return}const v=window.visualViewport,h=v?v.height:innerHeight,o=v?v.offsetTop:0;jP.classList.add('kl');if(ROT)jP.style.cssText='left:'+(o+8)+'px;right:auto;top:calc(8px + var(--st));bottom:calc(8px + var(--sb));width:'+Math.min(h-16,VW()*.52)+'px';else jP.style.cssText='top:'+(o+6)+'px;bottom:auto;height:'+Math.min(h-12,VH()*.46)+'px';jL.scrollTop=1e6}};
- $('juF').onsubmit=e=>{e.preventDefault();if(JT.saada(jI.value)){jI.value='';if(touch)jI.blur()}};
- jI.onfocus=JT.klav;jI.onblur=()=>{JT.klav();scrollTo(0,0)};jI.onkeydown=e=>{if(e.key==='Escape')jI.blur()};if(window.visualViewport)for(const k of['resize','scroll'])visualViewport.addEventListener(k,()=>{if(document.activeElement===jI)JT.klav()});
+  klav(){const b=document.body;if(!b.classList.contains('ph')||document.activeElement!==jI){jP.classList.remove('kl');jP.style.cssText='';return}const v=window.visualViewport,h=v?v.height:innerHeight,o=v?v.offsetTop:0;jP.classList.add('kl');jP.style.cssText='top:'+(o+6)+'px;bottom:auto;height:'+Math.min(h-12,VH()*.46)+'px';jL.scrollTop=1e6}};
+ $('juF').querySelector('button').onmousedown=e=>e.preventDefault(); // muidu kaob enne vajutust klaviatuur ja nupp liigub sõrme alt ära
+ const jO=()=>{if(JT.saada(jI.value)){jI.value='';if(touch)jI.blur()}};KLV.seo(jI,jO);$('juF').onsubmit=e=>{e.preventDefault();if(touch&&ROT&&!jI.value.trim())KLV.ava(jI,jO);else jO()};
+ jI.onfocus=JT.klav;jI.onblur=()=>{JT.klav();scrollTo(0,0);if(touch)setTimeout(size,350)};jI.onkeydown=e=>{if(e.key==='Escape')jI.blur()};if(window.visualViewport)for(const k of['resize','scroll'])visualViewport.addEventListener(k,()=>{if(document.activeElement===jI)JT.klav()});
  Object.assign(MP,{JT,ws:null,w0:null,ph:'',r:null,me:'',L:[],R:new Map(),go:0,off:0,rt:1e9,rtT:0,c:0,fin:0,ringe:3,min:2,max:8,prog:0,sT:0,hT:0,tr:0,vahe:27e4,url,
   now:()=>pn()+MP.off,
-  open(){if(!LB.nm){const e=$('nmS');e.textContent='Kirjuta enne oma nimi, siis teavad teised, kes sa oled.';e.classList.add('bad');$('nm').focus();return}
+  open(){if(!LB.nm){const e=$('nmS');e.textContent='Kirjuta enne oma nimi, siis teavad teised, kes sa oled.';e.classList.add('bad');if(touch&&ROT)KLV.ava($('nm'));else $('nm').focus();return}
     nrOk();MP.on=true;MP.ph='';MP.r=null;MP.uksi=0;MP.tr=0;MP.L=[];MP.v=VEH;MP.alone=0;JT.tyhi();show('koos');MP.list();if(!url){S('Koos sõitmine töötab kodulehel aarnaracingteam.com/mang.');return}S('Ühendan…');RM.warm(VEH).then(()=>MP.riders());MP.conn();MP.kesT();MP.oota()},
   /* ühendus. Vercel sulgeb ühenduse 5 minuti järel, seepärast avatakse 4,5 minuti pealt vaikselt uus ja vana suletakse, kui uus töötab */
   conn(vahetus){if(!MP.on||!url)return;const w=new WebSocket(url+'?s='+Math.random().toString(36).slice(2));w.t0=pn();clearTimeout(MP.rT);if(!vahetus)MP.ws=w;w.onopen=()=>{w.send(JSON.stringify({a:'tere',v:MP.v,id,n:LB.nm,nr:+LIV.n[MP.v],b:LIV.b,k:LIV.k,r:MP.r||undefined}));for(let i=0;i<4;i++)setTimeout(()=>MP.ping(w),i*160)};
@@ -1667,7 +1698,7 @@ const RM=(()=>{const A=touch?640:1280,U_=A/16;
     for(const[k,r]of MP.R)if(!on.has(k)){RM.put(r);r.e.remove();MP.R.delete(k)}},
   /* start: igaüks oma kohal puu taga, puu kukub kõigil samal hetkel (serveri kell) */
   koht(i,n){const s=Math.min(VEH?1.80:1.62,12.4/Math.max(1,n-1));return(i-(n-1)/2)*s+(VEH?.42:0)},
-  start(){if(document.activeElement===jI)jI.blur();if(VEH!==MP.v){setVeh(MP.v);vUI()}MP.auto=false;MP.done=false;MP.fin=0;MP.c=0;MP.prog=-1;MP.uksi=0;$('tul').hidden=true;const i=Math.max(0,MP.L.findIndex(l=>l[0]===MP.me));
+  start(){KLV.kinni();if(document.activeElement===jI)jI.blur();if(VEH!==MP.v){setVeh(MP.v);vUI()}MP.auto=false;MP.done=false;MP.fin=0;MP.c=0;MP.prog=-1;MP.uksi=0;$('tul').hidden=true;const i=Math.max(0,MP.L.findIndex(l=>l[0]===MP.me));
     newRun();MP.rivi(MP.koht(i,MP.L.length));CN0=cnt=Math.max(.05,(MP.go-MP.now())/1000);for(const r of MP.R.values()){r.S=[];r.dl=.25}MP.riders();ride();document.body.classList.add('koos');say('Sõidate '+MP.L.length+'-kesi',MP.ringe+' ringi. Start, kui puu kukub',3);MP.hud(1);MP.tiitel(document.hidden?'START! ':'')},
   rivi(u){placeStart(GATE.i-3,u);const s=Math.sin(B.a),c=Math.cos(B.a),v=gateL(B.x,B.z)[1]+(VEH?VGF+.64:1.72);B.x-=s*v;B.z-=c*v;camSnap=true},
   tick(){if(MP.ph!=='soit')return;if(cnt>0)cnt=Math.max(1e-6,(MP.go-MP.now())/1000)},
@@ -1697,7 +1728,7 @@ const RM=(()=>{const A=touch?640:1280,U_=A/16;
       else if(p.length<17||p===r.p&&p[16]===undefined)p[16]=SAG();if(p[12]>1){const x=p[12];p[12]=Math.floor(x/1000)/1000;p[16]=(x%1000)/1000}
       root.position.set(p[1],p[2],p[3]);root.rotation.set(p[4],p[5],p[6]);const dx=p[1]-cam.position.x,dz=p[3]-cam.position.z,d=Math.hypot(dx,dz),front=dx*fx+dz*fz>-2||d<9||!race;root.visible=front;r.d=d;r.dt+=dt;r.spin=(r.spin||0)+p[7]*dt/.35;
       {/* kes on sinu ja kaamera vahel või sinuga kohakuti, muutub läbipaistvaks */const ex=p[1]-B.x,ez=p[3]-B.z,rl=ex*fx+ez*fz,q=Math.abs(ex*fz-ez*fx),k=Math.max(0,-rl),n=race&&!MP.done?(1-sst(.45+.12*k,1.05+.18*k,q))*(1-sst(.3,1.6,rl)):0;r.uF.value+=(1-.80*n-r.uF.value)*Math.min(1,dt*9)}
-      const lo=d>(touch?14:30)||touch&&r.rk>2;r.ms[0].visible=!lo;r.ms[1].visible=lo;const sh=d<(touch?12:40)&&!(touch&&r.rk>2)&&(!CAST||lvl<5);r.ms[0].castShadow=r.ms[1].castShadow=sh;
+      const lo=d>(touch?11:30)||touch&&r.rk>1;r.ms[0].visible=!lo;r.ms[1].visible=lo;const sh=d<(touch?12:40)&&!(touch&&r.rk>2)&&(!CAST||lvl<5);r.ms[0].castShadow=r.ms[1].castShadow=sh;
       if(front&&++r.n%(d<(touch?14:45)?1:d<60?2:4)===0){const air=p[13]&1;r.at=air?(r.at||0)+r.dt:0;const v=p[7],e=Math.sin(p[5]);r.b.pose({a:p[5],x:p[1],y:p[2],z:p[3],air,airT:r.at,ay:0,vf:v,steer:p[8],gas:Math.max(0,p[9]),br:Math.max(0,-p[9]),wh:p[10],turn:p[11],lean:p[15],pitch:-p[4],xf:p[12],xr:p[16],sag:SAG(),spin:r.spin,grd:p[13]&4?1:0,bx:0,by:0,wy:0,vs:0},Math.min(.1,r.dt));r.dt=0}
       if(race&&dt>0&&d<(touch?14:26)&&front&&!(p[13]&1)&&p[9]>.4&&p[7]>2){const s=Math.sin(p[5]),c=Math.cos(p[5]);r.ra=(r.ra||0)+dt*(touch?22:70);for(;r.ra>=1;r.ra--)roost(p[1]-s*.8+(Math.random()-.5)*.14,p[2]+.06,p[3]-c*.8,s*(p[7]*.55-4-Math.random()*3)+(Math.random()-.5),1.6+Math.random()*3,c*(p[7]*.55-4-Math.random()*3)+(Math.random()-.5),.014+Math.random()*Math.random()*.05);if(Math.random()<dt*14)puff(p[1]-s*.9,p[2]+.1,p[3]-c*.9,-s*p[7]*.1,.5+Math.random()*.6,-c*p[7]*.1,.6+p[7]*.03,1.2,.2)}
       nr.push(r)}
@@ -1705,7 +1736,7 @@ const RM=(()=>{const A=touch?640:1280,U_=A/16;
   V:V3(),
   paik(u,race){const s=Math.sin(B.a),c=Math.cos(B.a);if(!race){const x=B.x+c*u,z=B.z-s*u;return[x,ground(x,z,B.y+1),z,B.a]}const p=STL[GATE.i-3],a=Math.atan2(p.tx,p.tz),S_=Math.sin(a),C_=Math.cos(a);let x=p.x+C_*u,z=p.z-S_*u;const v=gateL(x,z)[1]+(VEH?VGF+.64:1.72);x-=S_*v;z-=C_*v;return[x,ground(x,z,B.y+2),z,a]},
   dots(dot){if(MP.ph!=='soit')return;for(const r of MP.R.values())if(r.p&&!(r.l[6]&&!r.l[7])){const c=BC[Object.hasOwn(BC,r.l[3])?r.l[3]:'valge'];dot(r.p[1],r.p[3],r.l[3]==='must'?'#8b8d94':hx(c.bd),10)}},
-  leave(){if(!MP.on)return;MP.tiitel('');send({a:'head'});MP.on=MP.auto=MP.done=false;MP.ph='';MP.r=null;clearTimeout(MP.rT);for(const w of[MP.ws,MP.w0])if(w){w.onclose=null;setTimeout(()=>{try{w.close()}catch(e){}},60)}MP.ws=MP.w0=null;for(const r of MP.R.values()){RM.put(r);r.e.remove()}MP.R.clear();MP.L=[];$('tul').hidden=true;document.body.classList.remove('koos')},
+  leave(){if(!MP.on)return;KLV.kinni();MP.tiitel('');send({a:'head'});MP.on=MP.auto=MP.done=false;MP.ph='';MP.r=null;clearTimeout(MP.rT);for(const w of[MP.ws,MP.w0])if(w){w.onclose=null;setTimeout(()=>{try{w.close()}catch(e){}},60)}MP.ws=MP.w0=null;for(const r of MP.R.values()){RM.put(r);r.e.remove()}MP.R.clear();MP.L=[];$('tul').hidden=true;document.body.classList.remove('koos')},
   uuesti(){MP.tahab=1;MP.auto=MP.done=false;$('tul').hidden=true;MP.L=[];MP.alone=0;for(const r of MP.R.values()){RM.put(r);r.e.remove()}MP.R.clear();const w=MP.ws&&MP.ws.readyState===1&&!MP.uksi;MP.ph='';MP.r=null;MP.uksi=0;mode='menu';stand();MC.n=0;ui();MP.list();S('Ühendan…');if(w)send({a:'uus'});else{const o=MP.ws;MP.ws=null;if(o){o.onclose=null;o.close()}MP.conn()}}});
  $('bKoos').onclick=()=>{if(touch)full();audio();MP.open()};$('koGo').onclick=()=>{if(touch)full();audio();send({a:'go',v:MP.ok?0:1})};
  $('tulU').onclick=()=>MP.uuesti();$('tulM').onclick=()=>{MP.leave();mode='menu';stand();MC.n=0;ui()};
