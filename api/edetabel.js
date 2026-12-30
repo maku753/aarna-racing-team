@@ -6,8 +6,10 @@
 const { createHash, randomBytes } = require('crypto');
 const E = process.env.VERCEL_ENV === 'production' ? 'kr:' : 'krt:', TOP = 50;
 const VARV = ['valge', 'punane', 'sinine', 'roheline', 'kollane', 'must'], RIIE = ['pruun', 'punane', 'sinine', 'roheline', 'roosa', 'must'];
-// tühistatud ringid [nimi väikeste tähtedega, sõiduk, aeg ms]: tabelis ei näidata; sama sõitja uus aeg asendab selle. Tagasi panemiseks kustuta rida siit.
-const TYHI = [['markkop', 0, 60520]], tyhi = (id, v, t) => TYHI.some(q => q[0] === id && q[1] === v && q[2] === +t);
+// tühistatud ringid [nimi väikeste tähtedega, sõiduk, aeg ms või puudub = kõik ajad]: tabelis ei näidata ega võeta vastu. Tagasi panemiseks kustuta rida siit.
+const TYHI = [['markkop', 0]], tyhi = (id, v, t) => TYHI.some(q => q[0] === id && q[1] === v && (q[2] === undefined || q[2] === +t));
+// mängu kell käib 1/240 s sammuga: muu aeg ei ole mängust tulnud
+const kellOk = t => Math.abs(t - Math.round(t * .24) / .24) < .51;
 const PEIDA = []; // siia väikeste tähtedega nimed, mida tabelis näidata ei tohi
 const ROPP = /(vitt|putsi|munn(?!a)|türa|tyra|perse$|hoor(?!u)|^lits$|pede(?!r|l)|fuck|shit|cunt|nigg|bitch|whore|pussy|dick(?!s|e|i)|penis|porn|hitler|nazi|бля|хуй|пизд|ебан|ебат|^сука$|blyat|pizd|^huj)/i;
 const RAADIUS = 130, SAMM = 32, FIN = [-339, 576]; // detsimeetrites
@@ -29,7 +31,7 @@ async function tabel() {
 }
 /* Kas jälg on päris ring? 10 punkti sekundis; kiirus usutav, kõik raja punktid järjest läbitud, algus ja lõpp finišis. */
 function ringOk(v, t, p) {
-  if (!Number.isInteger(t) || t < (v ? 60000 : 50000) || t > 600000) return false;
+  if (!Number.isInteger(t) || t < (v ? 60000 : 50000) || t > 600000 || !kellOk(t)) return false;
   if (!Array.isArray(p) || p.length % 2 || p.length > 6000 || !p.every(Number.isInteger)) return false;
   const n = p.length / 2, peab = Math.min(3000, t / 100);
   if (Math.abs(n - peab) > 6) return false;
