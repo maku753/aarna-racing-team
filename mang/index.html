@@ -591,6 +591,7 @@ await nap();
 const inst=(geo,mat,list,sh=true)=>{const m=new T3.InstancedMesh(geo,mat,list.length),d=new T3.Object3D(),c=new T3.Color();list.forEach((t,i)=>{d.position.set(t.x,t.y,t.z);d.rotation.set(t.rx||0,t.r||0,t.rz||0);d.scale.set(t.s,t.sy||t.s,t.s);d.updateMatrix();m.setMatrixAt(i,d.matrix);m.setColorAt(i,c.set(t.c||0xffffff))});m.castShadow=sh;m.receiveShadow=true;m.frustumCulled=false;sc.add(m);return m};
 const fnt0=(g,s)=>{g.font=`800 ${s}px Barlow,Arial,sans-serif`;g.textAlign='center';g.textBaseline='middle'};
 const label=(t,w,h,s,bg='#0b0a08',fg='#d0ab5c')=>canvas(w,h,g=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=fg;g.font=`italic 800 ${s}px Barlow,Arial,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(t,w/2,h/2+s*.05,w*.94);for(let i=0;i<w*h/900;i++){g.fillStyle=`rgba(120,90,60,${rnd()*.16})`;g.beginPath();g.arc(rnd()*w,h-rnd()*rnd()*h,1+rnd()*3,0,7);g.fill()}});
+const TYR=[]; // rehvivirnade asukohad: kokkupõrge logic.js rehvid()
 { // finišikaar (täispuhutav), bännerid, rehvid, vaiad
   const q=TR.S[TR.fin],g=new T3.Group();g.position.set(q.x,grid(q.x,q.z),q.z);g.rotation.y=Math.atan2(q.tx,q.tz);sc.add(g);
   const pts=[[-5,-.4],[-5,3.6],[-4.3,4.9],[-3,5.35],[3,5.35],[4.3,4.9],[5,3.6],[5,-.4]].map(p=>V3(p[0],p[1],0)),cv=new T3.CatmullRomCurve3(pts,false,'catmullrom',.18);
@@ -601,7 +602,7 @@ const label=(t,w,h,s,bg='#0b0a08',fg='#d0ab5c')=>canvas(w,h,g=>{g.fillStyle=bg;g
   const names=['AARNA RACING TEAM','JÄRVE KROSSIRADA','LEGE KAADER'],alu=lam(0x9aa0a4,{metalness:.8,roughness:.4});
   for(let i=0;i<11;i++){const p=TR.S[(TR.fin+(i-5)*15+TR.N*2)%TR.N];if(i===5||p.z<50)continue;const x=p.x,z=p.z+HW+2.6,y=grid(x,z);const pg=new T3.PlaneGeometry(4.6,.95,24,4),pp=pg.attributes.position;for(let k=0;k<pp.count;k++)pp.setZ(k,.05*Math.sin(pp.getX(k)*2.1+i)*(1-Math.abs(pp.getY(k)))+.02*Math.sin(pp.getX(k)*7+pp.getY(k)*4));pg.computeVertexNormals();
     const s=new T3.Group();s.position.set(x,y+.68,z);s.rotation.y=Math.atan2(p.tx,p.tz)+Math.PI/2+(p.tx>0?Math.PI:0);const tm=label(names[(i+2)%3],768,160,104,i%2?'#d0ab5c':'#0d0c0b',i%2?'#0b0a08':'#f3efe6');for(const sd of[0,Math.PI]){const b=new T3.Mesh(pg,lam(0xffffff,{map:tm,roughness:.75}));b.rotation.y=sd;b.castShadow=b.receiveShadow=true;s.add(b)}for(const k of[-2.35,0,2.35]){const c=new T3.Mesh(new T3.CylinderGeometry(.018,.018,1.4,8),alu);c.position.set(k,-.1,-.03);c.castShadow=true;s.add(c)}sc.add(s)}
-  const ti=[],st=[];TR.S.forEach((p,i)=>{if(i%9===0&&Math.abs(p.k)>.07&&!p.deck){const o=Math.sign(p.k)*(HW+.75),x=p.x-p.tz*o+rnd()*.12,z=p.z+p.tx*o+rnd()*.12;if(distAt(x,z)>.35)for(let k=0;k<2;k++)ti.push({x:x+rnd()*.07,z:z+rnd()*.07,y:grid(x,z)+.10+k*.21,r:rnd()*6,s:1,c:rnd()>.82?0xcfcac0:0x2a2826})}
+  const ti=[],st=[];TR.S.forEach((p,i)=>{if(i%9===0&&Math.abs(p.k)>.07&&!p.deck){const o=Math.sign(p.k)*(HW+.75),x=p.x-p.tz*o+rnd()*.12,z=p.z+p.tx*o+rnd()*.12;if(distAt(x,z)>.35&&TYR.push({x,z,y:grid(x,z)}))for(let k=0;k<2;k++)ti.push({x:x+rnd()*.07,z:z+rnd()*.07,y:grid(x,z)+.10+k*.21,r:rnd()*6,s:1,c:rnd()>.82?0xcfcac0:0x2a2826})}
     else if(i%22===0&&!p.deck)for(const s of[-1,1]){const x=p.x-p.tz*s*(HW+1),z=p.z+p.tx*s*(HW+1);if(distAt(x,z)>.6)st.push({x,z,y:grid(x,z)+.26,s:1,r:rnd()*3,rx:(rnd()-.5)*.16,rz:(rnd()-.5)*.16,c:0xa78a62})}});
   const pr=[];for(let i=0;i<=16;i++){const a=i/16*Math.PI*1.72-Math.PI*.86;pr.push(new T3.Vector2(.235+Math.cos(a)*.085+(Math.abs(a)>1.9?.02:0),Math.sin(a)*.105))}const tg=new T3.LatheGeometry(pr,30);{const p=tg.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),r=Math.hypot(x,z);if(r>.30){const k=1+.012*Math.sign(Math.sin(Math.atan2(z,x)*30));p.setX(i,x*k);p.setZ(i,z*k)}}tg.computeVertexNormals()}
   inst(tg,new T3.MeshStandardMaterial({roughness:.92,side:2}),ti);inst(new T3.BoxGeometry(.045,.75,.03),new T3.MeshStandardMaterial({roughness:.9}),st);
@@ -1222,7 +1223,7 @@ function step(dt,auto){const SC=VEH===1;
   const cg=B.air?1:Math.cos(B.gp||0),vh=B.vf*cg;if(B.air){const w=Math.min(1.3,Math.abs(B.wh));B.vf-=(DRAG()*B.vf*Math.hypot(B.vf,B.vy)+w*.075*B.vf)*dt;B.vy-=w*1.0*dt} // külili ratas püüab tuult ja kaotab natuke hoogu
   const nx=B.x+(Math.sin(B.a)*vh-Math.cos(B.a)*B.vs)*dt,nz=B.z+(Math.cos(B.a)*vh+Math.sin(B.a)*B.vs)*dt;
   if(ground(nx,nz,B.y+.3)-B.y>.62){if(v>8)crash();B.vf*=.2;B.vs*=-.2}else{B.x=nx;B.z=nz}
-  if(!auto&&!rev&&B.st)gateHit(fx,fz);
+  if(!auto&&!rev&&B.st)gateHit(fx,fz);if(!auto&&!B.st&&!crashT)rehvid(fx,fz);
   if(B.y>DECK-.6&&onDeck(B.x,B.z)){const dx=B.x-BR.x,dz=B.z-BR.z,l=-dx*BR.tz+dz*BR.tx,ds=SC?fx*BR.tx+fz*BR.tz>0?1:-1:0,m=clamp(l,ds<0?-1.95:-2.7,ds>0?1.95:2.7)-l;B.x-=BR.tz*m;B.z+=BR.tx*m}
   // vedrustus
   const cp=Math.cos(B.pitch),sp=Math.sin(B.pitch),wx=Math.sin(B.a)*VHW*cp,wz=Math.cos(B.a)*VHW*cp;
@@ -1268,6 +1269,7 @@ function step(dt,auto){const SC=VEH===1;
   if(mode==='ride'&&!crashT&&!hold&&v>.6)for(const[on,sg,s0]of[[xf>.01,1,.7],[xr>.01,-1,1]]){const X=B.x+wx*sg-Math.cos(B.a)*0,Z=B.z+wz*sg;if(on)dig(X,Z,dt*(v*(s0+B.br*.5+Math.min(Math.abs(B.yaw),.5)*1.2)+(sg<0?B.wsp*.22:0)),B.y)}
   if(SC&&mode==='ride'&&!crashT&&!hold&&!B.air&&v>.6&&B.sx!==undefined)dig(B.sx,B.sz,dt*v*.6,B.y);
   let bi=B.i,bd=1e9;for(let k=B.st?-24:-8;k<=(B.st?70:26);k++){const q=TR.S[(B.i+k+TR.N)%TR.N],d=Math.hypot(q.x-B.x,q.z-B.z);if(d<bd){bd=d;bi=(B.i+k+TR.N)%TR.N}}
+  if(!auto&&!rev&&!B.st&&!crashT&&loige(bi))return;
   const o0=TR.off(B.i,TR.fin),o1=TR.off(bi,TR.fin);B.i=bi;B.lat=B.st?99:bd;if(B.st){const e=TR.S[bi],ah=TR.off(bi,SJ());if(bd<3&&ah>-1||ah>8&&bd<8)B.st=false;else{B.i=SJ();if(!auto){const[k,m]=nearSt(B.x,B.z);if(m>STL[k].hw+6&&!crashT){awayT+=dt;if(awayT>1.2&&msgT<=0)say('Tagasi rajale!','',.5);if(awayT>3){respawn(0);camSnap=true}}else awayT=0}return}}
   if(!auto){if(o0<0&&o1>=0&&o1<20)finish();if(o0>=0&&o0<20&&o1<0)lapOn=false;
     const q=TR.S[bi];if(bd>8.5&&!crashT){awayT+=dt;if(awayT>1.2&&msgT<=0)say('Tagasi rajale!','',.5);if(awayT>3){place(bi);camSnap=true}}else awayT=0;
@@ -1289,6 +1291,21 @@ function rajal(p, n) {
   }
   return R[K - 1] >= 0 || R[K - 2] >= 0;
 }
+/* REHVID on kõvad. Ratas on kapsel esirattast tagarattani, külgvankril lisaks külgratas. Riivamine lükkab kõrvale ja võtab hoogu, otse sisse sõit lõpeb kukkumisega. */
+function rehvid(fx,fz){for(const t of TYR){const dx=t.x-B.x,dz=t.z-B.z;if(dx*dx+dz*dz>4.5||B.y>t.y+.44)continue;
+    for(let j=0;j<=VEH;j++){const ox=j?-fz*1.03-fx*.55:0,oz=j?fx*1.03-fz*.55:0,h=j?.30:VHW+.08,u=clamp((dx-ox)*fx+(dz-oz)*fz,-h,h),ex=B.x+ox+fx*u-t.x,ez=B.z+oz+fz*u-t.z,d=Math.hypot(ex,ez),R_=j?.42:.45;if(d>=R_||d<1e-4)continue;
+      const nx=ex/d,nz=ez/d;B.x+=nx*(R_-d);B.z+=nz*(R_-d);const vx=fx*B.vf-fz*B.vs,vz=fz*B.vf+fx*B.vs,vn=vx*nx+vz*nz;if(vn>=0)continue;
+      if(vn<-8){crash();return}const J=-1.25*vn,ax=vx+nx*J,az=vz+nz*J;B.vf=Math.max(0,(ax*fx+az*fz)*.96);B.vs=clamp(-ax*fz+az*fx,-3.5,3.5);B.a+=clamp((nx*fz-nz*fx)*(u+(j?-.55:0))*-vn*.10*(j?.6:1),-.30,.30);if(vn<-.8){shake=Math.max(shake,Math.min(.9,-vn/6));thump=Math.max(thump,Math.min(1,-vn/6));for(let i=0;i<3;i++)puff(t.x+(Math.random()-.5)*.5,t.y+.3,t.z+(Math.random()-.5)*.5,(Math.random()-.5)*1.5,.6+Math.random(),(Math.random()-.5)*1.5,.7,1,.22)}}}}
+/* LÕIKAMINE. Raja serv on 3,4 m keskjoonest, veel 0,6 m on vaba. Kes sõidab kaugemale, selle teed võrreldakse lühima ausa teega (piki sisekurvi serva):
+   kui ta on edasi jõudnud üle 2 m lihtsamalt, pannakse ta tagasi sinna, kust ta maha sõitis. Laiali sõitmine ja sama koha peal tagasi tulek ei maksa midagi. */
+const CU={on:false,i:0,b:0,r:0,d:0,x:0,z:0},SISE=4;let EL=null;
+function loige(bi){if(!EL){EL=[0];for(const q of TR.S)EL.push(EL[EL.length-1]+TR.ds*Math.max(0,1-Math.abs(q.k)*SISE))}
+  const q=TR.S[bi],l=Math.abs(-(B.x-q.x)*q.tz+(B.z-q.z)*q.tx);
+  if(!CU.on){if(l>SISE&&!(B.y>DECK-1.1&&onDeck(B.x,B.z)))Object.assign(CU,{on:true,i:bi,b:bi,r:0,d:0,x:B.x,z:B.z});return false}
+  const s=Math.hypot(B.x-CU.x,B.z-CU.z);if(s>3){CU.on=false;return false}CU.d+=s;CU.x=B.x;CU.z=B.z; // s > 3: ratas pandi vahepeal mujale
+  if(bi!==CU.b){let e=EL[bi]-EL[CU.b];if(Math.abs(bi-CU.b)>TR.N/2)e+=EL[TR.N]*(bi<CU.b?1:-1);CU.r+=e;CU.b=bi}
+  if(CU.r-CU.d>2){CU.on=false;place(CU.i-2);camSnap=true;say('Lõikasid rada!','Jätka sealt, kust maha sõitsid',2);return true}
+  if(l<SISE-.4)CU.on=false;return false}
 function finish(){
   if(lapOn){const t=lapT;laps++;const kf=rajal(i=>[rec[i][0],rec[i][2]],rec.length);if(kf)LB.lap(VEH,{t,g:rec});if(!kf)say(fmt(t),'Sõitsid rajast mööda, ring ei loe',3);else if(!best||t<best){const d=best?(best-t):0;best=t;bestG=rec;store.set(key(),{t,g:rec});say(fmt(t),d?'Uus rekord, '+d.toFixed(2)+' s kiirem':'Esimene ring käes',3)}else say(fmt(t),'+'+(t-best).toFixed(2)+' s parimast',3);bestT()}const t_=lapOn?lapT:0;lapOn=true;lapT=0;rec=[];LB.algus();if(MP.on)MP.ring(t_)}
 /* ============ MAAPINNA SÜVENEMINE ============ rööbas süveneb iga ringiga (kuni 14 cm), muld tõuseb servadesse; roopas on rohkem pidamist */
