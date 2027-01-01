@@ -1336,8 +1336,9 @@ function dig(x,z,a,y){if(y>DECK-1.1&&onDeck(x,z)||B.st&&onGrid(x,z))return;const
     if(i<FR.a)FR.a=i;if(i>FR.b)FR.b=i;if(j<FR.c)FR.c=j;if(j>FR.d)FR.d=j}}
 let WP=null;
 function terrainSync(){const s=Math.sin(B.a)*VHW,c=Math.cos(B.a)*VHW,p=[[B.x+s,B.z+c,B.xf>.01],[B.x-s,B.z-c,B.xr>.01]],ok=mode==='ride'&&!crashT&&cnt<=0&&!(B.y>DECK-1.1&&onDeck(B.x,B.z));
-  if(ok&&WP)p.forEach((q,i)=>{const o=WP[i];if(q[2]&&o[2])RUTS.add(o[0],o[1],q[0],q[1],.17+Math.abs(B.yaw)*.25,(i?.20:.12)*(1+B.br*.6+(i?B.wsp*.05:0)))});WP=ok?p:null;RUTS.flush();
+  if(ok&&WP)p.forEach((q,i)=>{const o=WP[i];if(q[2]&&o[2])RUTS.add(o[0],o[1],q[0],q[1],.17+Math.abs(B.yaw)*.25,(i?.20:.12)*(1+B.br*.6+(i?B.wsp*.05:0)))});WP=ok?p:null;if(touch&&++rutN&3)return;RUTS.flush();
   ftFlush()}
+let rutN=0;
 /* ============ 4-TAKTILINE 250F ============
    Üks silinder, süüde iga teise pöörde järel. Heli on 9 pöörde ja 2 koormuse kaupa valmis arvutatud (snd/eng.py) ning kõla on sobitatud
    päris krossiratta mõõdetud sageduskõveraga. Kõik ringid mängivad samas faasis, seega sulavad pöörded kokku ilma värinata. */
@@ -1408,11 +1409,11 @@ function draw_(dt){
   const g=ghost.root;g.visible=false;if(MP.on)MP.draw(dt);else if(mode==='ride'&&lapOn&&bestG){const u=lapT*10,i=Math.floor(u),a=bestG[i],b=bestG[i+1];if(a&&b){const f=u-i;g.position.set(lerp(a[0],b[0],f),lerp(a[1],b[1],f),lerp(a[2],b[2],f));g.rotation.set(-lerp(a[4],b[4],f),a[3]+wrap(b[3]-a[3])*f,lerp(a[5],b[5],f));g.visible=Math.hypot(g.position.x-B.x,g.position.z-B.z)>(camMode?4:2);if(g.visible){gS.lean=g.rotation.z;gS.pitch=a[4];gS.spin+=dt*30;ghost.pose(gS,dt)}}}
   r.updateMatrixWorld(true);camera(dt);U.time.value+=dt;U.cpos.value.copy(cam.position);
   const S=2*SHR/SMS*8;sun.target.position.set(Math.round((B.x+Math.sin(ca)*11)/S)*S,Math.round(B.y),Math.round((B.z+Math.cos(ca)*11)/S)*S);sun.position.copy(sun.target.position).addScaledVector(SUN,95);
-  if(mode!=='menu'){$('now').textContent=fmt(lapT);$('kmh').textContent=Math.round(B.vf*3.6);mc.clearRect(0,0,264,264);mc.drawImage(mapBg,0,0);const dot=(x,z,c,q)=>{mc.beginPath();mc.arc(MX(x),MZ(z),q,0,7);mc.fillStyle='#000';mc.fill();mc.beginPath();mc.arc(MX(x),MZ(z),q-3,0,7);mc.fillStyle=c;mc.fill()};if(g.visible)dot(g.position.x,g.position.z,'#bbb',9);if(MP.on)MP.dots(dot);dot(B.x,B.z,'#d0ab5c',12)}
+  if(mode!=='menu'&&!(performance.now()-draw_.h<48)){draw_.h=performance.now();$('now').textContent=fmt(lapT);$('kmh').textContent=Math.round(B.vf*3.6);mc.clearRect(0,0,264,264);mc.drawImage(mapBg,0,0);const dot=(x,z,c,q)=>{mc.beginPath();mc.arc(MX(x),MZ(z),q,0,7);mc.fillStyle='#000';mc.fill();mc.beginPath();mc.arc(MX(x),MZ(z),q-3,0,7);mc.fillStyle=c;mc.fill()};if(g.visible)dot(g.position.x,g.position.z,'#bbb',9);if(MP.on)MP.dots(dot);dot(B.x,B.z,'#d0ab5c',12)}
   if(!draw_.s){draw_.s=1;staticShadows()}
   sc.environmentIntensity=mode==='menu'?VEH?.85:.55:.44; // menüüs natuke rohkem taevavalgust: külgvankrit näeb varjupoolelt
   post?post.render(mode==='ride'?clamp(B.vf/20,0,1)**1.5:0):R.render(sc,cam)}
-let acc_=0,last=0,slow=0,lvl=0;
+let acc_=0,last=0,lvl=0;
 /* Füüsika käib 240 korda sekundis, pilt aga ekraani sagedusega. Joonistame alati kahe viimase sammu vahepealse asendi,
    muidu tuleb igasse kaadrisse eri arv samme ja pilt tõmbleb. */
 const IK=['x','y','z','pitch','lean','yaw','wh','wy','xf','xr','spin','spinR','bx','by','steer'],IP={},IS={};let ia=1;
@@ -1430,18 +1431,47 @@ function tick(dt){pollPad();if(mode==='pause')return;if(mode==='menu'){IP.ok=0;c
 const GQ=[['Automaatne',1.25,4096,1,1,4],['Madal',1,1024,.35,0,0],['Keskmine',1.25,2048,.6,1,4],['Kõrge',1.75,4096,1,1,4],['Ultra',2.5,4096,1.25,1,4]];
 let gq=touch?0:Math.max(0,Math.min(4,store.get('jarve-gfx')|0));const FLD=[GRASS,...GRASS2],FLN=FLD.map(f=>f.geometry.instanceCount),FLM=FLD.map(f=>f.geometry.attributes.aI.count);
 /* Lihtsamad varjud: liikuvasse varjukaarti jäävad ainult tsikkel ja sõitja, muu vari tuleb liikumatust kaardist. Valgusteid EI TOHI sõidu ajal sisse-välja lülitada: siis kompileeritakse kõik varjutajad uuesti ja mäng seisab sekundeid. */
+for(const o of[...BIKES.map(b=>b.root),...GHOSTS.map(b=>b.root)])o.updateMatrixWorld=function(f){if(this.visible)T3.Object3D.prototype.updateMatrixWorld.call(this,f||this.hid_);this.hid_=!this.visible};
 let CAST=null;const cast=on=>{if(!CAST){if(on)return;CAST=[];sc.traverse(o=>{if(o.castShadow&&o.isMesh){let p=o;while(p&&p!==BIKES[0].root&&p!==BIKES[1].root)p=p.parent;if(!p)CAST.push(o)}})}CAST.forEach(o=>o.castShadow=on)};
-function setGfx(k){gq=k;const[,p,sm,gr,ao,ms]=GQ[k];lvl=0;slow=0;eL=0;pr=Math.min(devicePixelRatio||1,touch?1.6:p);if(k===4)pr=Math.max(pr,Math.min(2,(devicePixelRatio||1)*1.25));FLD.forEach((f,i)=>f.geometry.instanceCount=Math.min(FLM[i],Math.floor(FLN[i]*gr)));
+function setGfx(k){gq=k;const[,p,sm,gr,ao,ms]=GQ[k];lvl=0;eL=0;pr=Math.min(devicePixelRatio||1,touch?1.6:p);if(k===4)pr=Math.max(pr,Math.min(2,(devicePixelRatio||1)*1.25));FLD.forEach((f,i)=>f.geometry.instanceCount=Math.min(FLM[i],Math.floor(FLN[i]*gr)));
   cast(true);if(!touch){if(sun.shadow.mapSize.x!==sm){sun.shadow.mapSize.set(sm,sm);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}post&&post.q(ao,ms)}R.setPixelRatio(pr);size();$('bGfx').textContent='Graafika: '+GQ[k][0].toLowerCase()}
 $('bGfx').onclick=e=>{setGfx((gq+1)%5);store.set('jarve-gfx',gq);e.currentTarget.blur()};
 /* Automaatne graafika: kõigepealt see, mis graafikakaardilt kõige rohkem aega võtab ja silma kõige vähem hakkab; pildi teravus viimasena. */
-let fS=0,fN=0,eM=0,eN=0,eL=0,eS=0,paint=0;const fmNew=()=>{fS=0;fN=-4};
-function ease(){const fm=fN>5?fS/fN:slow;fmNew();if(eL){if(fm<eL*1.25)return;eL=0}
-  if(eS&&!GPU.tm()){eS=0;eN=fm>eM*.93?eN+1:0;if(eN>1){const L=lvl-2;setGfx(0);for(let i=0;i<L;i++)easier();eL=fm;eN=0;return}} // kaks sammu ei andnud midagi: need võetakse tagasi
-  if(mode!=='ride'&&lvl>1)return;eM=fm;eS=1;easier()}
-function easier(){if(gq>0)return;lvl++;const gr=k=>{for(const f of FLD)f.geometry.instanceCount=Math.floor(f.geometry.instanceCount*k)};
-  if(lvl===1){pr=Math.min(pr,1);post&&post.q(1,2)}
-  else if(lvl===2){gr(.6);if(!touch)for(const g of GEO)if(g.userData.l){g.setIndex(g.userData.l());g.userData.l=null}post&&post.q(0,2)}
+let eM=0,eN=0,eL=0,eS=0,eB=0,paint=0;const LMAX=touch?7:9;
+/* SUJUVUS. Mõõdab, mitu kaadrit hilineb, ja hoiab 60 kaadrit sekundis: kui üle 10% hilineb, läheb pilt kohe kergemaks (raskemas seadmes mitu sammu korraga).
+   Leitud tase jääb meelde ja järgmine kord alustatakse sealt. Kui seade ka kõige kergema pildiga ei jõua, joonistatakse iga teine kaader: ühtlane 30 on silmale sujuvam kui hüplev 40.
+   Kiirel ekraanil (90-165 Hz) joonistatakse telefonis ja nõrgemas arvutis ühtlaselt 60-82 korda sekundis. */
+const PC={a:new Float32Array(120),n:0,lt:0,ri:1/60,div:1,s30:false,c:0,s:0,l:0,u:0,rest:1,bad:0,ue:0,good:0,prb:false,noUp:false,sv:-1,tr:0,v:0,key:[touch?1:0,Math.round((devicePixelRatio||1)*100),Math.max(screen.width,screen.height)].join('-'),
+  new(w=.5){this.c=this.s=this.l=this.u=0;this.rest=Math.max(this.rest,w)},
+  // ekraani sagedus: kõige tavalisem vahe kiiremate kaadrite seast
+  hz(q){q.sort((a,b)=>a-b);const k=q[Math.floor(q.length*.2)];let s=0,n=0;for(const x of q)if(x>k*.75&&x<k*1.35){s+=x;n++}const h=n/s;let b=0;for(const f of[30,60,72,75,90,100,120,144,165,180,240])if(Math.abs(h/f-1)<Math.abs(h/b-1)||!b)b=f;return Math.abs(h/b-1)<.07?b:h},
+  raw(d){this.a[this.n++%120]=d;if(this.n<60||this.n%60)return;const h=this.hz([...this.a.subarray(0,Math.min(this.n,120))]);if(h>45)this.s30=false;const ri=1/Math.max(h,60);if(Math.abs(ri/this.ri-1)>.05){this.ri=ri;this.div=touch?Math.max(1,Math.floor(1/60/ri+.05)):1;this.new()}},
+  tg(){return this.s30?1/30:Math.max(1/60,this.ri*this.div)},
+  run(rd){if(rd>=.22){if(++this.v>4&&mode!=='pause'){this.v=0;if(!gq)this.to(LMAX)}}else this.v=0;if(rd>=.5){this.new(1);return}if(this.rest>0){this.rest-=rd;return}const tg=this.tg(),ev=this.ri*this.div;this.c++;this.s+=rd;if(rd>tg*1.45)this.l++;if(rd>ev*1.5)this.u++;
+    if(this.s<(mode==='ride'?1.7:1.2)||this.c<10)return;const m=this.s/this.c,p=this.l/this.c,e=this.u/this.c,w=this.s;this.c=this.s=this.l=this.u=0;
+    if(p>.10||m>tg*1.22){this.good=0;this.bad++;const hard=GPU.hard(tg);if(hard?this.bad>1||p>.3||m>tg*1.3:this.bad>2)this.ease(m,m>tg*2.4?3:m>tg*1.55?2:1,hard&&GPU.tm());return}
+    this.bad=0;eN=eS=0;this.good+=w;
+    if(!this.s30&&!gq&&this.good>6&&this.sv!==lvl){this.sv=lvl;store.set('jarve-auto',{l:lvl,p:pr,k:this.key})}
+    if(mode==='ride'&&lvl>0&&!this.noUp&&this.good>40&&p<.02)this.prb=true;
+    if(e>.15){if(++this.ue>1&&this.ri*(this.div+1)<=1/58){this.ue=0;this.div++;this.new()}}else this.ue=0;
+    if(this.good>4&&GPU.room())this.new()},
+  ease(m,n,sure){if(this.tr&&performance.now()-this.tr<30000){this.noUp=true}this.tr=0;if(gq>0){if(this.bad>2)this.pace();return}
+    if(eL){if(m<eL*1.25){if(this.bad>3)this.pace();return}eL=0}
+    if(eS){eS=0;eN=m>eM*.93?eN+1:0;if(eN>2){const L=eB;setGfx(0);this.to(L);eL=m;eN=0;this.new(1);return}if(eN)n=2;else eB=lvl}else if(!eN)eB=lvl; // kolm korda ei andnud midagi: põhjus on mujal, sammud võetakse tagasi
+    const mx=mode==='ride'?LMAX:3;if(lvl>=mx){if(mode==='ride')this.pace();return}eM=m;eS=sure?0:1;while(n-->0&&lvl<mx)easier();GPU.new();this.new()},
+  to(L){while(lvl<L)easier()},
+  pace(){if(!this.s30&&this.ri*(this.div+1)<=1/28){this.div++;this.bad=0;this.new()}},
+  // eelmine sõit oli täiesti sujuv: proovib stardi ajal ühe sammu ilusamat pilti; kui ei jõua, läheb tagasi ja rohkem ei proovi
+  up(){if(!this.prb||gq>0)return;this.prb=false;const L=lvl-1;setGfx(0);this.to(L);this.good=0;this.tr=performance.now();GPU.new();this.new(1)},
+  // enne esimest pilti: kui brauser annab tühjal lehel 30 kaadrit sekundis, on telefon säästurežiimis ja pildi kergemaks tegemine ei aita
+  async start(){const q=[];let a=await new Promise(f=>requestAnimationFrame(f));for(let i=0;i<14;i++){const b=await new Promise(f=>requestAnimationFrame(f));q.push((b-a)/1000);a=b}q.splice(0,2);if(!document.hidden){const h=this.hz(q);this.tip=this.s30=h>26&&h<34&&q.every(x=>x>.028&&x<.04)}
+    try{const g=R.getContext(),e=g.getExtension('WEBGL_debug_renderer_info');this.sw=/swiftshader|llvmpipe|software|basic render/i.test(g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER));if(this.sw)this.tip=true}catch(e){}
+    const v=store.get('jarve-auto');if(!gq&&v&&v.k===this.key&&v.l>0){this.to(Math.min(LMAX,v.l|0));if(v.p<pr){pr=Math.max(.6,+v.p||1);R.setPixelRatio(pr);size()}this.sv=lvl}}};
+function easier(){if(gq>0)return;lvl++;const gr=k=>{for(const f of FLD)f.geometry.instanceCount=Math.floor(f.geometry.instanceCount*k)},vk=n=>{if(sun.shadow.mapSize.x>n){sun.shadow.mapSize.set(n,n);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}};
+  if(touch){if(lvl===1)cast(false);else if(lvl===2)gr(.6);else if(lvl===4){gr(.6);vk(1024)}pr=Math.min(pr,[1.6,1.35,1.15,1,.88,.76,.67,.6][lvl])}
+  else if(lvl===1){pr=Math.min(pr,1);post&&post.q(1,2)}
+  else if(lvl===2){gr(.6);for(const g of GEO)if(g.userData.l){g.setIndex(g.userData.l());g.userData.l=null}post&&post.q(0,2)}
+  else if(lvl===3){vk(2048);pr=Math.min(pr,.92)}
   else if(lvl===4){gr(.6);post&&post.q(0,0)}
   else if(lvl===5){cast(false);pr=Math.min(pr,.85)}
   else pr=Math.max(.6,pr*(GPU.ms>0?clamp(Math.sqrt(12/GPU.ms),.72,.93):.88));R.setPixelRatio(pr);size()}
@@ -1449,13 +1479,14 @@ function easier(){if(gq>0)return;lvl++;const gr=k=>{for(const f of FLD)f.geometr
 const GPU=(()=>{const g=R.getContext();let x=touch?null:g.getExtension('EXT_disjoint_timer_query_webgl2'),q=null,w=0,n=0,bad=0,up=0;const o={ms:-1,js:0,c:0,new(){o.ms=-1;o.c=0},ok:()=>o.c>9,tm:()=>!!x,
   on(){if(!x||q||n++%4)return false;q=g.createQuery();g.beginQuery(x.TIME_ELAPSED_EXT,q);return true},off(){g.endQuery(x.TIME_ELAPSED_EXT);w=0},
   poll(){if(!q)return;if(g.getQueryParameter(q,g.QUERY_RESULT_AVAILABLE)){if(!g.getParameter(x.GPU_DISJOINT_EXT)){const m=g.getQueryParameter(q,g.QUERY_RESULT)/1e6;if(m>0){if(++o.c>3)o.ms=o.ms<0?m:lerp(o.ms,m,.2);bad=0}else if(++bad>40)x=null}g.deleteQuery(q);q=null}else if(++w>120){g.deleteQuery(q);q=null;if(++bad>5)x=null}},
-  hard(){return !x||o.ok()&&(o.ms>12.5||o.js>10)},
+  hard(tg){return !x||o.ok()&&(o.ms>tg*720||o.js>tg*600)},
   room(){if(gq>0||!x||lvl<3||pr>=1||up>5||!o.ok()||o.ms>8.5)return false;up++;pr=Math.min(1,pr*clamp(Math.sqrt(10.5/o.ms),1.1,1.3));R.setPixelRatio(pr);size();o.new();return true}};return o})();
 let fav=1/60,fdr=0;
-function frame(t){requestAnimationFrame(frame);if(window.__hold)return;const rd=(t-last)/1000||.016;last=t;
+function frame(t){requestAnimationFrame(frame);const d_=(t-PC.lt)/1000;PC.lt=t;if(d_>.002&&d_<.25&&!document.hidden)PC.raw(d_);if(PC.div>1&&t-last<(PC.div-.5)*PC.ri*1000)return; // ühtlane samm kiirel ekraanil
+  const rd=(t-last)/1000||.016;last=t;if(PC.dv!==PC.div){PC.dv=PC.div;fav=PC.ri*PC.div;fdr=0}
   // kaadri kestus silutakse: üksik hilinenud kaader ei tee hüpet, viga jaotatakse järgmistele laiali
   let dt=Math.min(.05,rd);if(rd<.1){fav=lerp(fav,rd,.06);fdr+=rd-fav;const f=clamp(fdr*.12,-.002,.002);fdr-=f;dt=Math.min(.05,fav+f);fdr=clamp(fdr,-.05,.05)}else fdr=0;
-  if(paint>0){paint--;bootT=t;slow=Math.min(slow,.0167);fmNew()}else if(!document.hidden&&rd<.5){if(++fN>0)fS+=rd;slow=lerp(slow,rd,.03);if(slow>(mode==='ride'?.030:.0235)&&t-bootT>(mode==='ride'?6000:1600)){if(GPU.hard()){ease();GPU.new()}else GPU.room();bootT=t;slow=.016}else if(t-bootT>5000&&GPU.room())bootT=t}
+  if(paint>0){paint--;PC.new(.4)}else if(mode==='pause'||document.hidden)PC.new();else PC.run(rd);if(PC.prb&&mode==='ride'&&cnt>2.5)PC.up();if(PC.tip&&mode==='ride'&&cnt<=0&&(PC.sw||lapT>3)&&hintT<=0){PC.tip=false;if(PC.sw||PC.s30)hint(PC.sw?'Brauseris on graafikakiirendus välja lülitatud, seepärast mäng hakib. Lülita see brauseri seadetes sisse.':touch?'Telefon on säästurežiimis, seepärast on pilt poole aeglasem. Lülita see välja, siis on sujuvam.':'Brauser on energiasäästus, seepärast on pilt poole aeglasem. Ühenda laadija või lülita sääst välja.',6)}
   GPU.poll();if(livTick()||MP.on&&(mode==='menu'||cnt>1.5)&&RM.paint()){GPU.new();paint=2}const j0=performance.now();tick(dt);const gq_=GPU.on();draw(mode==='pause'?0:dt);if(gq_)GPU.off();sound(dt);GPU.js=lerp(GPU.js,performance.now()-j0,.05)}
 function size(){RC=null;if(touch&&document.activeElement&&document.activeElement.tagName==='INPUT')return; // klaviatuur ees: paigutus ei muutu
   if(touch){ROT=innerHeight>innerWidth;const b=document.body,w=VW(),h=VH();b.classList.toggle('rot',ROT);b.classList.toggle('ph',Math.min(w,h)<=560);b.classList.toggle('low',Math.min(w,h)<352);b.style.width=w+'px';b.style.height=h+'px';b.style.transform=ROT?`translate(${innerWidth}px,0) rotate(90deg)`:''}
@@ -1464,7 +1495,6 @@ addEventListener('resize',size);if(touch){addEventListener('orientationchange',(
 R.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();const d=document.createElement('div');d.id='load';d.innerHTML='<div>Seadme mälu sai täis.<br><button class="go" style="margin-top:14px">Laadi uuesti</button></div>';d.querySelector('button').onclick=()=>location.reload();document.body.append(d)});
 
 
-let bootT=1e12;
 /* ============ JUHTIMINE ============ */
 /* KLAHVID: [tegevus, nimi, vaikimisi klahvid]. Igal tegevusel kuni kaks klahvi, mängija saab need Seadetes muuta (jarve-klahvid). Esc on alati paus. */
 const KEYS=[['gas','Gaas','KeyW'],['brake','Pidur','Space','KeyS'],['left','Pööra vasakule','KeyA'],['right','Pööra paremale','KeyD'],['clutch','Sidur','ShiftLeft','ShiftRight'],['bfwd','Keha ette','ArrowUp'],['bback','Keha taha','ArrowDown'],['bleft','Keha vasakule','ArrowLeft'],['bright','Keha paremale','ArrowRight'],['view','Vaade','KeyC'],['resp','Tagasi rajale','KeyR'],['pause','Paus','KeyP']];
@@ -1758,7 +1788,7 @@ const KLV=(()=>{const box=$('klv'),K=$('klK'),T=$('klT'),U=$('klU'),
  setTimeout(oota,1200);setInterval(oota,11000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&MP.ph==='soit')MP.tiitel('');if(!document.hidden&&MP.ph==='ootab')MP.list();if(!document.hidden&&MP.on&&!MP.ws&&!MP.uksi&&url){MP.tr=0;MP.conn()}if(!document.hidden)oota()});
  addEventListener('pagehide',()=>{if(MP.on)send({a:'head'})});
  // kutse lingiga: /mang/?koos=0 (krossikas) või ?koos=1 (külgvanker)
- const kq=/[?&]koos=([01])/.exec(location.search);if(kq){const v=+kq[1];if(v!==VEH){setVeh(v);stand();mcSet();vUI();rekT()}try{history.replaceState(null,'',location.pathname)}catch(e){}{const t=setInterval(()=>{if($('load')||window.__hold)return;clearInterval(t);MP.open()},200)}}}
+ const kq=/[?&]koos=([01])/.exec(location.search);if(kq){const v=+kq[1];if(v!==VEH){setVeh(v);stand();mcSet();vUI();rekT()}try{history.replaceState(null,'',location.pathname)}catch(e){}{const t=setInterval(()=>{if($('load'))return;clearInterval(t);MP.open()},200)}}}
 /* Kõik varjutajad, pildid ja võrgud valmis ENNE mängu, taustal (KHR_parallel_shader_compile). Mängu ajal ei tohi midagi kompileeruda: test lk.py. */
 {const LD=__ld,nap=ms=>new Promise(r=>setTimeout(r,ms));
 setGfx(gq);LD('Valmistan graafikat…',.70);await nap(30);
@@ -1769,8 +1799,7 @@ LD('Kohe valmis…',.98);await nap(30);const TX=new Set();sc.traverse(o=>{for(co
 draw(.016);await nap(0);
 // üks kaader, kus on kõik korraga näha (ka stardi, kiivrivaate ja kauged asjad): puhvrid ja pildid jõuavad graafikakaardile siin, mitte keset sõitu
 const V=[];sc.traverse(o=>{V.push([o,o.visible,o.frustumCulled]);if(!o.isLight){o.visible=true;o.frustumCulled=false}});BIKES.forEach(b=>b.fp(true));post?post.render(0):R.render(sc,cam);BIKES.forEach(b=>b.fp(false));post?post.render(0):R.render(sc,cam);for(const[o,v,f]of V){o.visible=v;o.frustumCulled=f}
-await nap(0);draw(.016);$('load').remove();bootT=last=performance.now();requestAnimationFrame(frame)}
-if(window.__hold)window.__t={B,TUNE,TUNE_DEFAULTS,RL,step,tick,draw,H,H0,FD,fdAt,sync:terrainSync,get TR(){return TR},set(m){mode=m;ui()},newRun,keys,pilot,st:()=>({mode,lapT,lapOn,best,laps,crashT,cnt,awayT}),cam:v=>{camMode=v;camSnap=true},R,place,cam3:cam,sc,get post(){return post},audio,sound,get eng(){return eng},get AC(){return AC},BANDS,rst(){newRun();cnt=0}};
+RUTS.add(0,0,.6,.6,.1,0);RUTS.flush();await nap(0);await PC.start();draw(.016);$('load').remove();last=PC.lt=performance.now();requestAnimationFrame(frame)}
 </script>
 </body>
 </html>
