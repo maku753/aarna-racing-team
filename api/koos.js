@@ -2761,7 +2761,31 @@ var require_ws = __commonJS({
 });
 
 // koos.src.js
-var http = require("http"), { WebSocketServer } = require_ws(), { randomBytes, createHash } = require("crypto"), E = process.env.VERCEL_ENV === "production" ? "kk:" : "kkt:", INST = randomBytes(4).toString("hex"), MAX = 8, MIN = 2, RINGE = 3, PIK = 16, OOTA = 6e4, VARV = ["valge", "punane", "sinine", "roheline", "kollane", "must"], RIIE = ["pruun", "punane", "sinine", "roheline", "roosa", "must"], ROPP = /(vitt|putsi|munn(?!a)|türa|tyra|perse$|hoor(?!u)|^lits$|pede(?!r|l)|fuck|shit|cunt|nigg|bitch|whore|pussy|dick(?!s|e|i)|penis|porn|hitler|nazi|бля|хуй|пизд|ебан|ебат|^сука$|blyat|pizd|^huj)/i, PIIR = [2e6, 400, 200, 400, 20, 20, 20, 60, 5, 2, 10, 5, 1e6, 7, 9, 10], pakettOk = (d) => Array.isArray(d) && d.length === PIK && d.every((x, i) => Number.isFinite(x) && Math.abs(x) <= PIIR[i]) && d[12] >= 0 && Number.isInteger(d[12]) && d[13] >= 0 && Number.isInteger(d[13]), sha = (s) => createHash("sha256").update(s).digest("hex"), now = () => Date.now(), DB = !!(process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN);
+var http = require("http"), { WebSocketServer } = require_ws(), { randomBytes, createHash } = require("crypto"), E = process.env.VERCEL_ENV === "production" ? "kk:" : "kkt:", INST = randomBytes(4).toString("hex"), MAX = [14, 8], MIN = 2, RINGE = 3, PIK = 16, OOTA = 6e4, VARV = ["valge", "punane", "sinine", "roheline", "kollane", "must"], RIIE = ["pruun", "punane", "sinine", "roheline", "roosa", "must"], ROPP = /(vitt|putsi|munn(?!a)|türa|tyra|perse$|hoor(?!u)|^lits$|pede(?!r|l)|fuck|shit|cunt|nigg|bitch|whore|pussy|dick(?!s|e|i)|penis|porn|hitler|nazi|бля|хуй|пизд|ебан|ебат|^сука$|blyat|pizd|^huj)/i, PIIR = [2e6, 400, 200, 400, 20, 20, 20, 60, 5, 2, 10, 5, 1e6, 7, 9, 10], pakettOk = (d) => Array.isArray(d) && d.length === PIK && d.every((x, i) => Number.isFinite(x) && Math.abs(x) <= PIIR[i]) && d[12] >= 0 && Number.isInteger(d[12]) && d[13] >= 0 && Number.isInteger(d[13]), BK = 35, lahtiPakk = (b) => [b.readInt32BE(1), b.readInt16BE(5) / 80, b.readInt16BE(9) / 250, b.readInt16BE(7) / 80, b.readInt16BE(11) / 1e3, b.readInt16BE(13) / 1e3, b.readInt16BE(15) / 1e3, b.readInt16BE(17) / 100, b.readInt8(19) / 40, b.readInt8(20) / 50, b.readInt16BE(21) / 1e3, b.readInt16BE(23) / 1e3, b.readUInt16BE(25) * 1e3 + b.readUInt16BE(27), b.readUInt8(29), b.readInt32BE(30) / 1e4, b.readInt16BE(34) / 1e3], i16 = (b, v, o) => b.writeInt16BE(Math.max(-32768, Math.min(32767, Math.round(v))), o), i8 = (b, v, o) => b.writeInt8(Math.max(-127, Math.min(127, Math.round(v))), o);
+function kokkuPakk(p) {
+  let b = Buffer.alloc(BK);
+  b.writeInt32BE(Math.round(p[0]), 0), i16(b, p[1] * 80, 4), i16(b, p[3] * 80, 6), i16(b, p[2] * 250, 8);
+  for (let j = 0; j < 3; j++) i16(b, p[4 + j] * 1e3, 10 + j * 2);
+  return i16(b, p[7] * 100, 16), i8(b, p[8] * 40, 18), i8(b, p[9] * 50, 19), i16(b, p[10] * 1e3, 20), i16(b, p[11] * 1e3, 22), b.writeUInt16BE(Math.min(65535, Math.floor(p[12] / 1e3)), 24), b.writeUInt16BE(Math.round(p[12]) % 1e3, 26), b.writeUInt8(p[13], 28), b.writeInt32BE(Math.round(p[14] * 1e4), 29), i16(b, p[15] * 1e3, 33), b;
+}
+var ahel = (a, b) => {
+  let d = Math.hypot(a[1] - b[1], a[3] - b[3]);
+  return d < 40 ? 0 : d < 100 ? 105 : 230;
+};
+function kiri(R, m, t) {
+  let sd = m.ws.sd || (m.ws.sd = /* @__PURE__ */ new Map()), o = [];
+  for (let x of R.M.values()) {
+    if (x === m || !x.p) continue;
+    let w = sd.get(x.pub);
+    w && (w.p === x.p || t - w.t < (m.p ? ahel(m.p, x.p) : 0)) || (sd.set(x.pub, { p: x.p, t }), x.raw !== x.p && (x.raw = x.p, x.buf = kokkuPakk(x.p)), o.push(x));
+  }
+  if (!o.length) return null;
+  let b = Buffer.allocUnsafe(1 + o.length * (BK + 4));
+  return b[0] = 2, o.forEach((x, i) => {
+    b.writeUInt32BE(parseInt(x.pub, 16), 1 + i * (BK + 4)), x.buf.copy(b, 5 + i * (BK + 4));
+  }), b;
+}
+var sha = (s) => createHash("sha256").update(s).digest("hex"), now = () => Date.now(), DB = !!(process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN);
 async function redis(cmds) {
   let r = await fetch(process.env.KV_REST_API_URL.replace(/\/$/, "") + "/pipeline", { method: "POST", headers: { authorization: "Bearer " + process.env.KV_REST_API_TOKEN, "content-type": "application/json" }, body: JSON.stringify(cmds), signal: AbortSignal.timeout(4e3) });
   if (kaske += cmds.length, !r.ok) throw new Error("andmebaas " + r.status);
@@ -2811,7 +2835,7 @@ var saada = (m, o) => {
 };
 function teata(R) {
   let L = nimekiri(R);
-  for (let m of R.M.values()) saada(m, { a: "tuba", r: R.id, v: R.v, ph: R.ph, me: m.pub, go: R.go, s: now(), max: MAX, min: MIN, ringe: RINGE, kodu: R.kodu, L });
+  for (let m of R.M.values()) saada(m, { a: "tuba", r: R.id, v: R.v, ph: R.ph, me: m.pub, go: R.go, s: now(), max: MAX[R.v], min: MIN, ringe: RINGE, kodu: R.kodu, L });
 }
 var JU = [{ L: [], tail: "" }, { L: [], tail: "" }], JAEG = 6e5, JIP = /* @__PURE__ */ new Map(), LINK = /https?:|www\.|[\p{L}\p{N}-]\.(com|ee|net|org|ru|info|io|gg|me|tv|xyz|eu|fi|lv|link|site|online|app)(?![\p{L}\p{N}])/iu, ROPP2 = /^(vitu(?!al)|persse|pers(e|est|es)$|lits(i|id|iks)?$|türa(?!n))/, ASE = { 0: "o", 1: "i", 3: "e", 4: "a", 5: "s", 7: "t", "@": "a", $: "s" };
 function ropp(t) {
@@ -2921,7 +2945,7 @@ async function start(R) {
   let L = koik(R).filter(elus);
   if (L.length < MIN || !L.every((m) => m.ok)) return;
   R.stardib = 1;
-  let s = { ph: "soit", go: now() + 8e3 + Math.floor(Math.random() * 2500), ord: L.slice(0, MAX).map((m) => m.pub) };
+  let s = { ph: "soit", go: now() + 8e3 + Math.floor(Math.random() * 2500), ord: L.slice(0, MAX[R.v]).map((m) => m.pub) };
   if (DB) try {
     let [ok, x] = await redis([["HSETNX", E + "r:" + R.id, "_s", JSON.stringify(s)], ["HGET", E + "r:" + R.id, "_s"], ["SET", E + "g:" + R.v, R.g + 1]]);
     ok || (s = JSON.parse(x));
@@ -2981,7 +3005,7 @@ async function tule(ws, q) {
     R.ph === "ootab" && Object.assign(m, info);
   } else {
     let L = koik(R).filter(elus), old = L.find((x) => x.id === id);
-    if (!old && R.ph === "ootab" && L.length >= MAX && !ruumi(R, L, ws.ip))
+    if (!old && R.ph === "ootab" && L.length >= MAX[R.v] && !ruumi(R, L, ws.ip))
       return ws.send('{"a":"viga","m":"tais"}'), null;
     m = { id, pub, j: old ? old.j : now(), ...info, ph: R.ph, ok: old && old.ok || 0, tl: old && old.tl || now(), p: null, H: [], fin: old && old.fin || 0 }, R.M.set(id, m);
   }
@@ -3027,14 +3051,17 @@ wss.on("connection", (ws, req) => {
   if (IPD.set(ip, c_), ws.on("close", () => {
     let k = IPD.get(ip) - 1;
     k > 0 ? IPD.set(ip, k) : IPD.delete(ip);
-  }), c_ > 24) return ws.close();
-  ws.ip = ip, ws.send('{"a":"osa","i":"' + INST + '"}'), ws.arv = 0, ws.akna = now(), ws.on("error", () => {
+  }), c_ > 60) return ws.close();
+  ws.ip = ip, ws.send('{"a":"osa","bin":1,"i":"' + INST + '"}'), ws.arv = 0, ws.akna = now(), ws.on("error", () => {
   }), ws.on("pong", () => {
     ws.m && (ws.m.seen = now());
-  }), ws.on("message", async (d) => {
+  }), ws.on("message", async (d, kahend) => {
     if (now() - ws.akna > 1e3 && (ws.akna = now(), ws.arv = 0), ++ws.arv > 40) return ws.close();
     let q;
-    try {
+    if (kahend) {
+      if (d.length !== BK + 1 || d[0] !== 2) return ws.close();
+      q = { a: "p", d: lahtiPakk(d) };
+    } else try {
       q = JSON.parse(d);
     } catch {
       return ws.close();
@@ -3044,7 +3071,7 @@ wss.on("connection", (ws, req) => {
       return ws.m && (ws.m.seen = now()), ws.send(JSON.stringify({ a: "pong", c: q.c, s: now() }));
     if (q.a === "tere") {
       if (ws.m || ws.tuleb) return;
-      ws.tuleb = 1;
+      ws.tuleb = 1, ws.bin = q.bin === 1;
       try {
         await tule(ws, q);
       } catch (e) {
@@ -3121,10 +3148,10 @@ setInterval(() => {
     if (R.ph === "soit" && el.length) {
       let D = {}, n = 0;
       for (let m of R.M.values()) m.uus && (D[m.pub] = m.p, m.uus = 0, n++);
-      let J = R.J.splice(0);
-      if (n || J.length) {
-        let s = JSON.stringify(J.length ? { a: "p", D, J } : { a: "p", D });
-        for (let m of el) m.ws.bufferedAmount < 6e4 && saada(m, s);
+      let J = R.J.splice(0), vanu = el.some((m) => !m.ws.bin), s = vanu && n || J.length ? JSON.stringify(J.length ? { a: "p", D: vanu ? D : {}, J } : { a: "p", D }) : "";
+      for (let m of el) if (m.ws.bufferedAmount < 6e4 && (s && (J.length || !m.ws.bin) && saada(m, s), m.ws.bin)) {
+        let b = kiri(R, m, t);
+        b && m.ws.readyState === 1 && m.ws.send(b);
       }
     }
     el.length ? R.tyhi = 0 : t - (R.tyhi = R.tyhi || t) > 3e4 && kohal[R.v] !== R && T.delete(R.id), el.length && DB && t - R.sync > samm(R) && vaheta(R);
